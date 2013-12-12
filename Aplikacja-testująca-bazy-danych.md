@@ -1,5 +1,3 @@
-## Aplikacja testująca bazy danych
-
 ### Założenia ogólne
 Stworzony przez nas benchmark składa się z aplikacji napisanej w Ruby On Rails, posiadającej interfejs pozwalający przeglądać, odsłuchiwać oraz pobierać pliki audio.
 Aplikacja zbudowana została w standardzie REST, posiada ona 3 zasoby reprezentujące pliki audio, każdy odpowiadający odrębnej bazie danych.
