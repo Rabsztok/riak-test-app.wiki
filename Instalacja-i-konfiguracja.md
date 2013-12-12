@@ -1,8 +1,6 @@
-# Instalacja i konfiguracja
-
 Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu, instrukcje instalacji na innych systemach operacyjnych są szczegółowo opisane na stronie http://docs.basho.com/riak/latest/
 
-## Instalacja bazy Riak
+### Instalacja bazy Riak
 
 Pierwszym krokiem instalacji projektu jest zainstalowanie pakietów niezbędnych do używania bazy Riak.
 Do ich instalacji użyty został menedżer pakietów systemu debian apt-get:
@@ -22,7 +20,7 @@ To czy instalacja przebiegła pomyślnie, można sprawdzić uruchamiając testow
     $ riak ping
     => pong
 
-## Konfiguracja bazy Riak
+### Konfiguracja bazy Riak
 
 Konfigurację przeprowadzamy w katalogu w którym wcześniej kompilowaliśmy Riaka, korzystając z programu Rebar stworzymy klaster składający się z 5 węzłów.
 
@@ -46,6 +44,8 @@ Następnie uruchamiamy każdy węzeł z osobna:
 Podczas tworzenia węzłów możemy otrzymać komunikat zalecający zwiększenie limitu otwartych deskryptorów (ulimit). Zgodnie z zaleceniem zwiększamy limit:
 
     $ ulimit -n 4096
+
+### Tworzenie klastra
 
 Tworzymy następnie klaster - dołączamy węzły od 2 do 5 do pierwszego węzła:
 
