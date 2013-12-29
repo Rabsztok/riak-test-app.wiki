@@ -24,10 +24,10 @@ Paweł Drożański:
 
 Platformę github wykorzystywaliśmy przede wszystkim jako system kontroli wersji. Pozwoliło to nam na bieżąco kontrolować jakość kodu. Ponadto Strony Wiki utworzonego repozytorium posłużyły jako miejsce w którym na bieżąco pisaliśmy kolejne fragmenty dokumentacji oraz pracy inżynierskiej.
 
-![github](http://riak.betamerch.pl/doc/github.png)
+![github](images/github.png)
 
 #### Trello
 
 Od początku projektu postęp naszej pracy śledziliśmy korzystając z platformy Trello, pozwalało to w prosty i klarowny sposób śledzić stopień zaawansowania prac w trakcie trwania projektu. 
 
-![Trello](http://riak.betamerch.pl/doc/trello.png)
+![Trello](images/trello.png)
