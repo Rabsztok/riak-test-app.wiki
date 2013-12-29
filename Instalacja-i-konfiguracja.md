@@ -1,3 +1,5 @@
+Instalacja oraz konfiguracja
+
 Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu, instrukcje instalacji na innych systemach operacyjnych są szczegółowo opisane na stronie http://docs.basho.com/riak/latest/
 
 ### Instalacja bazy Riak

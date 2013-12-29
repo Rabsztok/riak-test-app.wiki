@@ -1,3 +1,5 @@
+## Wstęp
+
 ### Co? Przedmiot, problem
 
 Dzisiejszy internet stawia przed dostarczycielami usług sieciowych o wiele większe wymagania niż jeszcze kilka lat temu. Sprzyja temu zjawisku zwiększenie przepustowości łącz oraz upowszechnienie się usług wymagających ciągłego i szybkiego dostępu do sieci - odtwarzanie filmów, słuchanie muzyki, przetwarzanie dokumentów w chmurze, obsługa milionów zapytań na sekundę, gry sieciowe.Problemy, które za sobą pociągają i z którymi programiści, administratorzy oraz szeroko pojęty “biznes” musi się mierzyć każdego dnia, są zgoła inne. Narzędzia, które jeszcze kilka lat temu były bardzo wydajne, dzisiaj już nie są.

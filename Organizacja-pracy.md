@@ -1,3 +1,5 @@
+## Organizacja pracy
+
 ### Podział pracy
 
 Nasz projekt rozpoczęliśmy od przedyskutowania zakresu obowiązków podczas tworzenia aplikacji oraz jej testowania.
