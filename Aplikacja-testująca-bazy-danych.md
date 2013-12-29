@@ -51,4 +51,4 @@ Do utworzenia pierwszej wersji aplikacji zastosowaliśmy wygenerowane pliki scaf
 #### Framework
 Do stworzenia estetycznego frontendu użyliśmy frameworku Twitter Bootstrap. Co pozwoliło osiągnąć w niedługim czasie zadowalający efekt wizualny.
 
-[Indeks aplikacji](https://www.diigo.com/item/image/4jnaf/rnm7)
+![indeks](https://s3.amazonaws.com/diigo/7628445_193404965_12358523?AWSAccessKeyId=0R7FMW7AXRVCYMAPTPR2&Expires=1388326162&Signature=f9ECprIAqAmWATh7ZJ04cfrtEwU%3D)
