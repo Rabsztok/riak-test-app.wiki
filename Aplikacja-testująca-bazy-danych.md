@@ -51,4 +51,4 @@ Do utworzenia pierwszej wersji aplikacji zastosowaliśmy wygenerowane pliki scaf
 #### Framework
 Do stworzenia estetycznego frontendu użyliśmy frameworku Twitter Bootstrap. Co pozwoliło osiągnąć w niedługim czasie zadowalający efekt wizualny.
 
-[Indeks aplikacji](https://docs.google.com/file/d/0B2pSL7PU_oZHaXg3ejdlcTRlbk0/edit?usp=drivesdk)
+[Indeks aplikacji](https://www.diigo.com/item/image/4jnaf/rnm7)
