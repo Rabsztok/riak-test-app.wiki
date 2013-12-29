@@ -42,6 +42,10 @@ Polecenie to przekazuje wygenerowany tekst do syntezatora mowy espeak, opcja -s 
 
 W rezultacie wykonania skryptu otrzymujemy utworzony obiekt jednego z modeli testowej aplikacji wraz z załączonym do niego plikiem audio w formacie wav.
 
+#### Zadania w tle
+
+Do wykonywania obciążających zadań takich jak testowanie aplikacji, czy generowanie plików audio użyliśmy gema Sidekiq. Korzystając z bazy danych Redis oraz wykonując zadania współbeżnie pozwala na kilkukrotne zwiększenie tempa zapełniania bazy danych. 
+
 ### Frontend
 
 #### Użyte technologie
