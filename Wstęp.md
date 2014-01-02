@@ -1,3 +1,11 @@
+Akademia Górniczo-Hutnicza
+im. Stanisława Staszica w Krakowie
+
+---
+
+Wydział Elektrotechniki, Automatyki, Informatyki i Inżynierii Biomedycznej
+KATEDRA INFORMATYKI STOSOWANEJ
+
 ## Wstęp
 
 ### Co? Przedmiot, problem
