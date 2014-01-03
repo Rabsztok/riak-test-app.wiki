@@ -4,15 +4,14 @@ Do naszych testów wykorzystaliśmy dedykowany serwer developerski 8merch.com, a
 
 ### Specyfikacja sprzętowa
 
-ToDo
 
 ### Architektura
 
-Na potrzeby projektu wydzieliliśmy na serwerze 3 kontenery LXC oparte o system Debian Wheeze. Każdy kontener zapisany został na własnym systemie plików o formacie ext4 o rozmiarze 500GB.
+Na potrzeby projektu wydzieliliśmy na serwerze 3 kontenery LXC oparte o system Debian Wheezy. Każdy kontener zapisany został na własnym systemie plików o formacie ext4 o rozmiarze 500GB.
 
 Wydzieliliśmy następujące kontenery:
 
-  * application - kontener zawierający aplikację ruby on rails, bazę MySQL oraz pliki audio powiązane z bazą MySQL
+  * application - kontener zawierający aplikację Ruby on Rails, bazę MySQL oraz pliki audio powiązane z bazą MySQL
   * riak - kontener zawierający klaster bazy danych Riak
   * mongodb - kontener zawierający bazę danych MongoDB
 
