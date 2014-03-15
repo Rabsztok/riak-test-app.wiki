@@ -1,0 +1,1 @@
+pandoc --chapters -s -t latex rozdziały/1.\ Wstęp.md rozdziały/2.\ Organizacja-pracy.md rozdziały/3.\ Geneza-problemu.md rozdziały/4.\ Platforma-sprzętowa.md rozdziały/5.\ Aplikacja-testująca-bazy-danych.md rozdziały/6.\ Testowanie.md rozdziały/7.\ Instalacja-i-konfiguracja.md -o praca_inzynierska.tex --template=praca_inzynierska_template.tex; pdflatex praca_inzynierska.tex

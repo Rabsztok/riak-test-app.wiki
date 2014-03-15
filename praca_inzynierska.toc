@@ -1,0 +1,53 @@
+\select@language {polish}
+\contentsline {chapter}{\numberline {1}Wst\IeC {\k e}p}{7}
+\contentsline {section}{\numberline {1.1}Co? Przedmiot, problem}{7}
+\contentsline {section}{\numberline {1.2}Jak? (Metoda , kr\IeC {\'o}tko)}{7}
+\contentsline {section}{\numberline {1.3}Dlaczego? \IeC {\'Z}r\IeC {\'o}d\IeC {\l }a problemu badawczego}{8}
+\contentsline {section}{\numberline {1.4}Po co? Implikacje, konsekwencje, walory}{9}
+\contentsline {chapter}{\numberline {2}Organizacja pracy}{11}
+\contentsline {section}{\numberline {2.1}Podzia\IeC {\l } pracy}{11}
+\contentsline {section}{\numberline {2.2}U\IeC {\.z}yte narz\IeC {\k e}dzia}{11}
+\contentsline {subsection}{\numberline {2.2.1}Github}{11}
+\contentsline {subsection}{\numberline {2.2.2}Trello}{11}
+\contentsline {chapter}{\numberline {3}Geneza Problemu}{15}
+\contentsline {section}{\numberline {3.1}8Merch.com}{15}
+\contentsline {section}{\numberline {3.2}Skalowalno\IeC {\'s}\IeC {\'c}}{15}
+\contentsline {section}{\numberline {3.3}Niezawodno\IeC {\'s}\IeC {\'c}}{15}
+\contentsline {chapter}{\numberline {4}Architektura serwera}{17}
+\contentsline {section}{\numberline {4.1}Specyfikacja sprz\IeC {\k e}towa}{17}
+\contentsline {section}{\numberline {4.2}Architektura}{17}
+\contentsline {chapter}{\numberline {5}Aplikacja testuj\IeC {\k a}ca bazy danych}{19}
+\contentsline {section}{\numberline {5.1}Za\IeC {\l }o\IeC {\.z}enia og\IeC {\'o}lne}{19}
+\contentsline {section}{\numberline {5.2}Obs\IeC {\l }uga plik\IeC {\'o}w}{19}
+\contentsline {section}{\numberline {5.3}Architektura}{19}
+\contentsline {section}{\numberline {5.4}Generowanie zawarto\IeC {\'s}ci}{20}
+\contentsline {section}{\numberline {5.5}Zadania w tle}{20}
+\contentsline {section}{\numberline {5.6}Frontend}{20}
+\contentsline {section}{\numberline {5.7}Framework}{21}
+\contentsline {chapter}{\numberline {6}Testowanie}{23}
+\contentsline {section}{\numberline {6.1}Riak}{23}
+\contentsline {subsection}{\numberline {6.1.1}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{23}
+\contentsline {subsection}{\numberline {6.1.2}Dodanie w\IeC {\k e}z\IeC {\l }a}{23}
+\contentsline {subsection}{\numberline {6.1.3}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{23}
+\contentsline {subsection}{\numberline {6.1.4}Proces \IeC {\l }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w}{24}
+\contentsline {section}{\numberline {6.2}Problem}{25}
+\contentsline {section}{\numberline {6.3}Hipoteza}{25}
+\contentsline {section}{\numberline {6.4}\IeC {\'S}rodowisko testowe}{25}
+\contentsline {subsection}{\numberline {6.4.1}Sytuacje testowe}{26}
+\contentsline {section}{\numberline {6.5}Dane wynikowe}{26}
+\contentsline {section}{\numberline {6.6}Wnioski}{27}
+\contentsline {section}{\numberline {6.7}Rola w\IeC {\k a}tk\IeC {\'o}w w aplikacjach sieciowych}{27}
+\contentsline {section}{\numberline {6.8}Testowanie aplikacji sieciowych}{28}
+\contentsline {section}{\numberline {6.9}Rails, a wielow\IeC {\k a}tkowo\IeC {\'s}\IeC {\'c}}{28}
+\contentsline {section}{\numberline {6.10}Gotowe narz\IeC {\k e}dzia}{29}
+\contentsline {subsection}{\numberline {6.10.1}Siege}{29}
+\contentsline {subsection}{\numberline {6.10.2}Httperf}{30}
+\contentsline {subsection}{\numberline {6.10.3}ApacheBench (AB)}{31}
+\contentsline {section}{\numberline {6.11}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{32}
+\contentsline {section}{\numberline {6.12}Wyniki test\IeC {\'o}w}{32}
+\contentsline {subsection}{\numberline {6.12.1}Wy\IeC {\l }\IeC {\k a}czanie i w\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w bazy Riak}{32}
+\contentsline {subsection}{\numberline {6.12.2}Pomiary czas\IeC {\'o}w dost\IeC {\k e}pu dla r\IeC {\'o}\IeC {\.z}nych baz}{32}
+\contentsline {chapter}{\numberline {7}Instalacja oraz konfiguracja}{39}
+\contentsline {section}{\numberline {7.1}Instalacja bazy Riak}{39}
+\contentsline {section}{\numberline {7.2}Konfiguracja bazy Riak}{39}
+\contentsline {section}{\numberline {7.3}Tworzenie klastra}{40}
