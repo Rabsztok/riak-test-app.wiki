@@ -33,10 +33,10 @@
 \shortauthor{M. Walusiak, P. Drożański}
 
 \titlePL{Przechowywanie plików audio~w oparciu~o rozproszoną bazę danych Riak}
-\titleEN{Thesis in \LaTeX}
+%\titleEN{Thesis in \LaTeX}
 
 \shorttitlePL{Przechowywanie plików audio~w oparciu o rozproszoną bazę danych Riak}
-\shorttitleEN{Thesis in \LaTeX}
+%\shorttitleEN{Thesis in \LaTeX}
 
 \thesistype{Praca dyplomowa inżynierska}
 %\thesistype{Master of Science Thesis}
@@ -66,34 +66,30 @@
 \clearpage
 \chapter{Wstęp}\label{wstux119p}
 
-\section{Co? Przedmiot, problem}\label{co-przedmiot-problem}
-
-Dzisiejszy internet stawia przed dostarczycielami usług sieciowych o
-wiele większe wymagania niż jeszcze kilka lat temu. Sprzyja temu
-zjawisku zwiększenie przepustowości łącz oraz upowszechnienie się usług
-wymagających ciągłego i szybkiego dostępu do sieci - odtwarzanie filmów,
-słuchanie muzyki, przetwarzanie dokumentów w chmurze, obsługa milionów
-zapytań na sekundę, gry sieciowe. Problemy, które za sobą pociągają i z
-którymi programiści, administratorzy oraz szeroko pojęty ``biznes''
-muszą się mierzyć każdego dnia są zupełnie różne. Narzędzia, które
-jeszcze kilka lat temu były bardzo wydajne, dzisiaj już nie są. Przyrost
-ilości informacji, który podlega prawu Moore'a, zmusza analityków oraz
-programistów do korzystania z coraz to nowszych i wydajniejszych
-rozwiązań do przechowywania i serwowania informacji. Informacje, ze
-względu na ich ilość, przechowywane są m.in. w bazach danych. Nie każda
-baza danych pozwala w jednakowy sposób spełnić określone cele biznesowe.
-Do zapisu i odczytu danych graczy w sieciowej grze komputerowej, nie
-można użyć bazy o niskiej przepustowości i wysokiej niezawodności.
-Relacyjne bazy danych, które datuje się na 1970 rok, używane do
-przechowywania danych są bardzo wydajne oraz niezawodne - przy
-stosunkowo niewielkich ilościach danych. Szeroko pojęty przemysł spotkał
-w pewnym momencie barierę przepustowości, którą relacyjne bazy danych
-nie były w stanie pokonać. Zostały podjęte próby poradzenia sobie z tym
-wąskim gardłem. Zainteresowanie bazami nieralacyjnymi NoSQL było duże.
-Bazy, które jak się okazało, są o wiele wydajniejsze w nowoczesnych
-zastosowaniach - Web 2.0.
-
-\section{Jak? (Metoda , krótko)}\label{jak-metoda-kruxf3tko}
+Dzisiejszy internet stawia przed dostawcami usług sieciowych o wiele
+większe wymagania niż jeszcze kilka lat temu. Sprzyja temu zjawisku
+zwiększenia przepustowości łącz oraz upowszechnienie się usług
+wymagających ciągłego i szybkiego dostępu do sieci -- odtwarzanie
+filmów, słuchanie muzyki, przetwarzanie dokumentów w chmurze, obsługa
+milionów zapytań na sekundę, gry sieciowe. Problemy, które za sobą
+pociągają i z którymi programiści, administratorzy oraz szeroko pojęty
+``biznes'' muszą się mierzyć każdego dnia są zupełnie różne. Narzędzia,
+które jeszcze kilka lat temu były bardzo wydajne, dzisiaj już nie są.
+Przyrost ilości informacji, który podlega prawu Moore'a, zmusza
+analityków oraz programistów do korzystania z coraz to nowszych i
+wydajniejszych rozwiązań do przechowywania i serwowania informacji.
+Informacje, ze względu na ich ilość, przechowywane są m.in. w bazach
+danych. Nie każda baza danych pozwala w jednakowy sposób spełnić
+określone cele biznesowe. Do zapisu i odczytu danych graczy w sieciowej
+grze komputerowej, nie można użyć bazy o niskiej przepustowości i
+wysokiej niezawodności. Relacyjne bazy danych, które datuje się na 1970
+rok, używane do przechowywania danych są bardzo wydajne oraz niezawodne
+- przy stosunkowo niewielkich ilościach danych. Szeroko pojęty przemysł
+spotkał w pewnym momencie barierę przepustowości, którą relacyjne bazy
+danych nie były w stanie pokonać. Zostały podjęte próby poradzenia sobie
+z tym wąskim gardłem. Zainteresowanie bazami nieralacyjnymi NoSQL było
+duże. Bazy, które jak się okazało, są o wiele wydajniejsze
+w~nowoczesnych zastosowaniach -- Web 2.0.
 
 Przedmiotem pracy inżynierskiej będzie aplikacja i implementacja bazy
 danych Riak do przechowywania plików audio oraz porównanie tego
@@ -102,7 +98,7 @@ rozwiązać, to stworzenie rozwiązania które zapewnia ciągłą dostępność
 zapisu i odczytu danych, odporność na awarie węzłów z danymi oraz jak
 najlepszą skalowalność ze względu na ciągły i gwałtowny przyrost plików
 audio w systemie. Rozwiązanie jakie proponujemy, to aplikacja sieciowa w
-paradygmacie SOA napisana w języku Ruby i framework'u Rails.
+paradygmacie SOA napisana w języku Ruby i frameworku Rails.
 
 Aplikacja będzie składała się z dwóch modułów:
 
@@ -121,15 +117,12 @@ Przeglądarka będzie komunikowała się z naszą aplikacją przy pomocy
 protokołu HTTP w standardzie REST. Dane zapisane w bazie będą w postaci
 BLOB (Binary Large Object).
 
-\section{Dlaczego? Źródła problemu
-badawczego}\label{dlaczego-ux17aruxf3dux142a-problemu-badawczego}
-
 W dzisiejszych czasach istnieje bardzo duży problem z dostępnością do
 danych, zarówno pod kątem niezawodności jak i czasu dostępu. Platforma
 blogowa EklaBlog, umożliwiająca użytkownikom zakładanie blogów,
 wgrywanie plików muzycznych oraz ich ściąganie przez innych
 użytkowników, bardzo szybko zaczęła dostrzegać problemy z wydajnością
-przy wzrastającej ilości danych. Inżynierowie w EklaBlog szybko
+przy wzrastającej ilości danych. Programiści w~EklaBlog szybko
 zauważyli, że ich ówczesna architektura. bardzo szybko będzie wąskim
 gardłem. Potrzebowali narzędzia, które nigdy nie utraci danych, będzie
 skalowało się szybko i łatwo z ciągłą niską latencją. Po wielu próbach z
@@ -139,35 +132,32 @@ posiadający model danych klucz/wartość, dostarcza łatwy interfejs do
 serwowania dużych wolumenów danych plików graficznych, muzyki oraz
 dokumentów.
 
-Coraz więcej internetowych startup'ów , jak i dużych firm zaczyna
+Coraz więcej internetowych startupów, jak i dużych firm zaczyna
 korzystać z rozwiązania jakie dają nierelacyjne bazy danych, w tym Riak:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Moz - dostarcza oprogramowanie analityczne do śledzenia ruchu wewnątrz
-  i do wewnątrz portali internetowych (bazy: początkowo MySQL, następnia
-  Cassandra). Aktualnie uzywają Riak'a - 11 nodów w klastrze, 27000
-  klientów. Pojemność klastra 8 TB, 700 GB per node,
+  Moz -- dostarcza oprogramowanie analityczne do śledzenia ruchu
+  wewnątrz i do wewnątrz portali internetowych (11 wezłów w klastrze,
+  27000 klientów, pojemność klastra 8 TB, 700 GB per node),
 \item
-  ooVoo - webinaria przez sieć. 85 mln unikalnych użytkowników na
+  ooVoo -- webinaria przez sieć (85 mln unikalnych użytkowników na
   świecie, 2.5 mln użytkowników produkuje 300 mln minut materiałów wideo
-  każdego dnia i 1000 wiadomości / sek. Codziennie dodawane jest 40 GB
-  danych do nodów,
+  każdego dnia i 1000 wiadomości / sek),
 \item
-  Superfeedr - dostarcza API do odczytu danych dot. RSS w czasie
-  rzeczywistym (podobne do Google Reader). 23 miliardy wiadomości, 1 mln
-  wiadomości publikowany codziennie i 6 nodów w klastrze Rovio (autorzy
-  gry Angry Birds). Na dzień 1 marca 2013, ich gry zostały ściągnięte
-  1.7 miliarda razy przez miliony aktywnych użytkowników.
+  Superfeedr -- dostarcza API do odczytu danych dot. RSS w czasie
+  rzeczywistym (23 miliardy wiadomości, 1 mln wiadomości publikowany
+  codziennie i 6 wezłów w klastrze),
 \item
-  Flywheel - platforma mobilna, z której korzysta ponad połowa taksówek
-  w San Francisco i taksówki w Los Angeles. 8 nodów w każdym klastrze,
-  25000-30000 żądań zapisu i 50000-60000 odczytu każdego dnia.
+  Rovio -- producent gier komputerowych, autorzy gry Angry Birds (na
+  dzień 1 marca 2013, ich gry zostały ściągnięte 1.7 miliarda razy przez
+  miliony aktywnych użytkowników),
+\item
+  Flywheel -- platforma mobilna, z której korzysta ponad połowa taksówek
+  w San Francisco Los Angeles (8 węzłów w każdym klastrze, 25000-30000
+  żądań zapisu i 50000-60000 odczytu każdego dnia).
 \end{itemize}
-
-\section{Po co? Implikacje, konsekwencje,
-walory}\label{po-co-implikacje-konsekwencje-walory}
 
 Zaprojektowanie i wykonanie bazy danych do przechowywania plików
 muzycznych będzie miało zastosowanie w projekcie 8merch.com -
@@ -181,39 +171,17 @@ Optymalną architekturę dla systemu cechują następujące walory:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  niski koszt (preferowany open source)
+  niski koszt (preferowany open source),
 \item
-  prosta implementacja i wdrożenie
+  prosta implementacja i wdrożenie,
 \item
-  wysoka wydajność
+  wysoka wydajność,
 \item
-  wysoka skalowalność
+  wysoka skalowalność,
 \item
-  niezawodność
+  niezawodność,
 \item
-  zdolność do zmiany schematu danych `online'
-\end{itemize}
-
-Przykłady firm o modelu ``data driven'':
-
-\begin{itemize}
-\itemsep1pt\parskip0pt\parsep0pt
-\item
-  Facebook
-\item
-  Twitter
-\item
-  LinkedIn
-\item
-  Zynga
-\item
-  Groupon
-\item
-  Quora
-\item
-  Apple
-\item
-  FourSquare
+  zdolność do zmiany schematu danych `online'.
 \end{itemize}
 
 \chapter{Organizacja pracy}\label{organizacja-pracy}
@@ -229,15 +197,15 @@ Maciej Walusiak:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Udostępnienie platformy sprzętowej.
+  udostępnienie platformy sprzętowej,
 \item
-  Stworzenie oraz konfiguracja środowiska systemowego.
+  stworzenie oraz konfiguracja środowiska systemowego,
 \item
-  Utworzenie aplikacji Ruby on Rails wraz z integracją baz danych.
+  utworzenie aplikacji Ruby on Rails wraz z integracją baz danych,
 \item
-  Stworzenie i skonfigurowanie baz danych.
+  stworzenie i skonfigurowanie baz danych,
 \item
-  Organizacja pracy poprzez utworzenie projektu na platformie github
+  organizacja pracy poprzez utworzenie projektu na platformie github
   oraz trello.
 \end{itemize}
 
@@ -246,16 +214,16 @@ Paweł Drożański:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Napisanie wstępu do pracy inżynierskiej.
+  napisanie wstępu do pracy inżynierskiej,
 \item
-  Zbadanie możliwości testowania wydajności aplikacji w zależności od
-  wybranej bazy danych.
+  zbadanie możliwości testowania wydajności aplikacji w zależności od
+  wybranej bazy danych,
 \item
-  Zaimplementowanie skryptów testujących aplikację.
+  zaimplementowanie skryptów testujących aplikację,
 \item
-  Wykonanie testów porównujących wydajność baz danych.
+  wykonanie testów porównujących wydajność baz danych,
 \item
-  Sporządzenie raportu z wykonanych testów.
+  sporządzenie raportu z wykonanych testów.
 \end{itemize}
 
 \section{Użyte narzędzia}\label{uux17cyte-narzux119dzia}
@@ -340,15 +308,15 @@ Wydzieliliśmy następujące kontenery:
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   application - kontener zawierający aplikację Ruby on Rails, bazę MySQL
-  oraz pliki audio powiązane z bazą MySQL
+  oraz pliki audio powiązane z bazą MySQL,
 \item
-  riak - kontener zawierający klaster bazy danych Riak
+  riak - kontener zawierający klaster bazy danych Riak,
 \item
-  mongodb - kontener zawierający bazę danych MongoDB
+  mongodb - kontener zawierający bazę danych MongoDB.
 \end{itemize}
 
 Wirtualizacja użyta w przypadku baz danych Riak oraz MongoDB ma
-charakter tymczasowy. W wypadku zaakceptowania jednej z wymienionych
+charakter tymczasowy. W~wypadku zaakceptowania jednej z wymienionych
 opcji, planujemy wdrożenie jej korzystając z osobnego serwera
 dedykowanego specjalnie do przechowywania plików.
 
@@ -392,11 +360,11 @@ rozpiszemy architekturę aplikacji:
   \begin{itemize}
   \itemsep1pt\parskip0pt\parsep0pt
   \item
-    MysqlAudio
+    MysqlAudio,
   \item
-    RiakAudio
+    RiakAudio,
   \item
-    MongodbAudio
+    MongodbAudio.
   \end{itemize}
 \item
   Kontrolery
@@ -404,7 +372,7 @@ rozpiszemy architekturę aplikacji:
   \begin{itemize}
   \itemsep1pt\parskip0pt\parsep0pt
   \item
-    AudiosController
+    AudiosController.
   \end{itemize}
 \item
   Akcje
@@ -412,13 +380,13 @@ rozpiszemy architekturę aplikacji:
   \begin{itemize}
   \itemsep1pt\parskip0pt\parsep0pt
   \item
-    index
+    index,
   \item
-    download
+    download,
   \item
-    new
+    new,
   \item
-    destroy
+    destroy.
   \end{itemize}
 \end{itemize}
 
@@ -433,7 +401,7 @@ rozrost modeli, który prowadziłby do zmniejszenia czytelności kodu.
 Do stworzenia plików audio wykorzystywanych w testach użyliśmy skryptu,
 wykonywanego asynchronicznie przez SideKiq. Pozwoliło to na generowanie
 dowolnie dużego zbioru danych w formacie wav, w zależności od chwilowej
-potrzeby. Skrypt polega na generowaniu losowego tekstu o długości 6 zdań
+potrzeby. Skrypt polega na generowaniu losowego tekstu o długości 6~zdań
 a następnie wywołania polecenia w powłoce UNIX
 
 \begin{verbatim}
@@ -442,13 +410,13 @@ a następnie wywołania polecenia w powłoce UNIX
 
 Polecenie to przekazuje wygenerowany tekst do syntezatora mowy espeak,
 opcja -s odwołuje się do prędkości z jaką wyczytywany jest tekst przez
-lektora --stdout powoduje przekierowanie wyjścia z programu do powłoki
+lektora --stdout powoduje przekierowanie wyjścia z~programu do powłoki
 systemu. Polecenie jest tworzone w oparciu o dwie zmienne aplikacji:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  \textbf{lyrics} oznacza wygenerowany wcześniej tekst utworu.
+  \textbf{lyrics} oznacza wygenerowany wcześniej tekst utworu,
 \item
   \textbf{file.path} ścieżkę do tymczasowego pliku audio w którym
   zostanie zapisany utwór.
@@ -642,15 +610,15 @@ z następujących komponentów
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  aplikacja testowa napisana przy użyciu framework'a Rails
+  aplikacja testowa napisana przy użyciu framework'a Rails,
 \item
-  bazy danych MySQL
+  bazy danych MySQL,
 \item
-  bazy danych MongoDB
+  bazy danych MongoDB,
 \item
-  bazy danych Riak
+  bazy danych Riak,
 \item
-  zestaw skryptów w języku Ruby
+  zestaw skryptów w języku Ruby.
 \end{itemize}
 
 W celu sprawdzenia bezwzględnej wydajności poszczególnych baz danych,
@@ -711,22 +679,22 @@ Mongodb, a tym samym uzasadnione stosowanie bazy Riak.
 \section{Rola wątków w aplikacjach
 sieciowych}\label{rola-wux105tkuxf3w-w-aplikacjach-sieciowych}
 
-Wątek (ang. thread) -- część programu wykonywana współbieżnie w obrębie
-jednego procesu; w jednym procesie może istnieć wiele wątków. Różnica
-między zwykłym procesem a wątkiem polega na współdzieleniu przez
-wszystkie wątki działające w danym procesie przestrzeni adresowej oraz
-wszystkich innych struktur systemowych (np. listy otwartych plików,
-gniazd itp.). Procesy w przeciwieństwie do wątków posiadają niezależne
-zasoby. Ta cecha ma dwie ważne konsekwencje:
+Wątek (ang. thread) --- część programu wykonywana współbieżnie w~obrębie
+jednego procesu, natomiast w ramach jednego procesu może współdziałać
+wiele wątków. Różnica między zwykłym procesem, a wątkiem polega na
+współdzieleniu przez wszystkie wątki działające w danym procesie
+przestrzeni adresowej oraz wszystkich innych struktur systemowych (np.
+listy otwartych plików, gniazd itp.). Procesy w przeciwieństwie do
+wątków posiadają niezależne zasoby. Ta cecha ma dwie ważne konsekwencje:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Wątki wymagają mniej zasobów do działania i też mniejszy jest czas ich
-  tworzenia.
+  wątki wymagają mniej zasobów do działania i też mniejszy jest czas ich
+  tworzenia,
 \item
-  Dzięki współdzieleniu przestrzeni adresowej (pamięci) wątki jednego
+  dzięki współdzieleniu przestrzeni adresowej (pamięci) wątki jednego
   zadania mogą się między sobą komunikować w bardzo łatwy sposób,
   niewymagający pomocy ze strony systemu operacyjnego. Przekazanie
   dowolnie dużej ilości danych wymaga przesłania jedynie wskaźnika, zaś
@@ -747,16 +715,16 @@ pamiętać o problemach takich jak zakleszczenie, zagłodzenie lub
 \def\labelenumi{\arabic{enumi}.}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Zakleszczenie (deadlock) -- występuję gdy wątek A czeka aż wątek B
-  skończy swoją operację a wątek B czeka aż wątek A zakończy akcję. W
-  takiej sytuacji oczywiście algorytm nigdy nie skończy operacji,
-  ponieważ wątki czekają na siebie nawzajem.
+  zakleszczenie (deadlock) -- występuję gdy wątek \emph{A} czeka aż
+  wątek \emph{B} skończy swoją operację, a wątek \emph{B} czeka aż wątek
+  \emph{A} zakończy akcję. W takiej sytuacji oczywiście algorytm nigdy
+  nie skończy operacji, ponieważ wątki czekają na siebie nawzajem,
 \item
-  Zagłodzenie (starvation). Mamy kilka wątków i jeśli algorytm lub
+  zagłodzenie (starvation). Mamy kilka wątków i jeśli algorytm lub
   architektura pozwala na to, że jeden proces nigdy nie będzie miał
-  szansy wykonania się, wtedy mówimy o zagłodzeniu procesu.
+  szansy wykonania się, wtedy mówimy o zagłodzeniu procesu,
 \item
-  Livelock -- stanowi specjalny przypadek zagłodzenia. Występuje gdy
+  livelock -- stanowi specjalny przypadek zagłodzenia. Występuje gdy
   obydwa procesy aby uniknąć deadlock'a zatrzymują wykonywanie kodu aby
   dać szansę innym wątkom na wykonanie się.
 \end{enumerate}
@@ -842,7 +810,7 @@ zdefiniowany i załadowany, np. w wyniku umieszczenia go w innym
 kontrolerze. W przypadku gdy zmienna klasowa
 \textbf{\emph{@dependency\_loading}} byłaby ustawiona na
 \textbf{\emph{true}}, aplikacja spróbowałaby wyszukać stałej User w
-kodzie. Ponieważ zakładamy, że kod nie jest wątkowo bezpieczny, a więc
+kodzie. Ponieważ zakładamy, że kod nie jest wątkowo bezpieczny, a~więc
 cały został załadowany, to nie może zdarzyć się sytuacja że jakiś model
 nie został jeszcze załadowany. W takiej sytuacji, aplikacja rzuci
 wyjątkiem. Opcja \textbf{@allow\_concurrency} odpowiada za użycie
@@ -856,7 +824,7 @@ wiele żądań.
 \section{Gotowe narzędzia}\label{gotowe-narzux119dzia}
 
 Istnieje kilka narzędzi do testowania aplikacji sieciowych. w niniejszej
-pracy przedstawimy kilka z nich opisując ich główne cechy.
+pracy przedstawimy kilka z~nich opisując ich główne cechy.
 
 \textbf{Siege} i \textbf{Httperf} to narzędzia do testowania serwerów
 www. Poddają one serwer dużemu obciążeniu, co pozwala nam sprawdzić jak
@@ -868,7 +836,7 @@ zachowuje się nasza aplikacja w takich warunkach.
 dużemu obciążeniu i mierząca parametry określające jego wydajność.
 Przykładowe zastosowanie: siege --time=60S http://localhost/strona/ Co
 spowoduje przeprowadzenie 60 sekundowego testu polegającego na wysyłaniu
-żadań i odbieranie strony o podanym adresie URL. W efekcie otrzymamy
+żądań i odbieranie strony o~podanym adresie URL. W efekcie otrzymamy
 wynik w postaci:
 
 \begin{verbatim}
@@ -889,18 +857,18 @@ Shortest transaction:           0.01
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Transactions - Ilość wywołań serwera
+  Transactions - ilość wywołań serwera,
 \item
-  Availability - Procentowy udział połączeń na gnieździe, które zostały
+  Availability - procentowy udział połączeń na gnieździe, które zostały
   poprawnie obsłużone przez serwerem. Nie uwzględnia błędów 400 i 500
-  (uwzględniane w ``Failed transactions'')
+  (uwzględniane w ``Failed transactions''),
 \item
-  Elapsed time - Czas trwania testu
+  Elapsed time - czas trwania testu,
 \item
-  Data transferred - Ilość danych odebranych przez każdego symulowanego
-  użytkownika
+  Data transferred - ilość danych odebranych przez każdego symulowanego
+  użytkownika,
 \item
-  Response time - Średni czas odpowiedzi serwera na żądanie
+  Response time - Średni czas odpowiedzi serwera na żądanie.
 \end{itemize}
 
 \subsection{Httperf}\label{httperf}
@@ -982,20 +950,20 @@ Narzędzie AB jest godne uwagi i proste w użyciu. Posiada dużą wadę w
 postaci dużego zużycia zasobów oraz brak możliwości skorzystania z
 architektur SMP lub CMP, które korzystają z wielowątkowych zarządców.
 Dzieje się tak, ponieważ AB (jak wiele innych, m.in. Siege) używają
-tylko jednego wątka i przestarzałego trybu polling. AB został napisany
+tylko jednego wątka i~przestarzałego trybu polling. AB został napisany
 kiedy jeszcze przed erą procesorów wielordzeniowych (przed 2001). Co
 sprawia, że wyniki są kompletnie nieprzydatne.
 
-Podczas testowania gotowych narzędzi napotkałem na dwa główne problemy.
+Podczas testowania gotowych narzędzi napotkałem na dwa główne problemy:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   aplikacje testujące przerywały działanie z bliżej nieokreślonego
-  powodu. Wyjątki były słabo opisane.
+  powodu, a wyjątki były słabo opisane,
 \item
-  jednowątkowe aplikacje nie są w stanie dać rzetelnych wyników testów
+  jednowątkowe aplikacje nie są w stanie dać rzetelnych wyników testów.
 \end{enumerate}
 
 \section{Skrypty testujące
