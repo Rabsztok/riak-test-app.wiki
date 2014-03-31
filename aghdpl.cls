@@ -85,7 +85,7 @@ Supervisor: & {\itshape \@supervisor}\\
 \begin{center}
 \vspace*{1.5cm}
 
-\includegraphics[scale=0.6]{agh}
+\includegraphics[width=70pt]{agh}
 
 \vspace*{2mm}
 
