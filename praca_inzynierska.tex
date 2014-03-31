@@ -29,6 +29,8 @@
            {Ż}{{\.Z}}1
 }
 
+\setkeys{Gin}{width=\linewidth}
+
 \author{Maciej Walusiak, Paweł Drożański}
 \shortauthor{M. Walusiak, P. Drożański}
 
@@ -64,9 +66,9 @@
 \titlepages
 \tableofcontents
 \clearpage
-\chapter{Wstęp}\label{wstux119p}
+\chapter{Wstęp}
 
-\section{Co? Przedmiot, problem}\label{co-przedmiot-problem}
+\section{Co? Przedmiot, problem}
 
 Dzisiejszy internet stawia przed dostarczycielami usług sieciowych o
 wiele większe wymagania niż jeszcze kilka lat temu. Sprzyja temu
@@ -93,7 +95,7 @@ wąskim gardłem. Zainteresowanie bazami nieralacyjnymi NoSQL było duże.
 Bazy, które jak się okazało, są o wiele wydajniejsze w nowoczesnych
 zastosowaniach - Web 2.0.
 
-\section{Jak? (Metoda , krótko)}\label{jak-metoda-kruxf3tko}
+\section{Jak? (Metoda , krótko)}
 
 Przedmiotem pracy inżynierskiej będzie aplikacja i implementacja bazy
 danych Riak do przechowywania plików audio oraz porównanie tego
@@ -121,8 +123,7 @@ Przeglądarka będzie komunikowała się z naszą aplikacją przy pomocy
 protokołu HTTP w standardzie REST. Dane zapisane w bazie będą w postaci
 BLOB (Binary Large Object).
 
-\section{Dlaczego? Źródła problemu
-badawczego}\label{dlaczego-ux17aruxf3dux142a-problemu-badawczego}
+\section{Dlaczego? Źródła problemu badawczego}
 
 W dzisiejszych czasach istnieje bardzo duży problem z dostępnością do
 danych, zarówno pod kątem niezawodności jak i czasu dostępu. Platforma
@@ -166,8 +167,7 @@ korzystać z rozwiązania jakie dają nierelacyjne bazy danych, w tym Riak:
   25000-30000 żądań zapisu i 50000-60000 odczytu każdego dnia.
 \end{itemize}
 
-\section{Po co? Implikacje, konsekwencje,
-walory}\label{po-co-implikacje-konsekwencje-walory}
+\section{Po co? Implikacje, konsekwencje, walory}
 
 Zaprojektowanie i wykonanie bazy danych do przechowywania plików
 muzycznych będzie miało zastosowanie w projekcie 8merch.com -
@@ -216,9 +216,9 @@ Przykłady firm o modelu ``data driven'':
   FourSquare
 \end{itemize}
 
-\chapter{Organizacja pracy}\label{organizacja-pracy}
+\chapter{Organizacja pracy}
 
-\section{Podział pracy}\label{podziaux142-pracy}
+\section{Podział pracy}
 
 Nasz projekt rozpoczęliśmy od przedyskutowania zakresu obowiązków
 podczas tworzenia aplikacji oraz jej testowania. Ostatecznie podział
@@ -258,9 +258,9 @@ Paweł Drożański:
   Sporządzenie raportu z wykonanych testów.
 \end{itemize}
 
-\section{Użyte narzędzia}\label{uux17cyte-narzux119dzia}
+\section{Użyte narzędzia}
 
-\subsection{Github}\label{github}
+\subsection{Github}
 
 Platformę Github wykorzystywaliśmy przede wszystkim jako system kontroli
 wersji. Pozwoliło to nam na bieżąco kontrolować jakość kodu. Ponadto
@@ -274,7 +274,7 @@ inżynierskiej.
 \caption{github}
 \end{figure}
 
-\subsection{Trello}\label{trello}
+\subsection{Trello}
 
 Od początku projektu postęp naszej pracy śledziliśmy korzystając z
 platformy Trello, pozwalało to w prosty i klarowny sposób śledzić
@@ -286,16 +286,16 @@ stopień zaawansowania prac w trakcie trwania projektu.
 \caption{Trello}
 \end{figure}
 
-\chapter{Geneza Problemu}\label{geneza-problemu}
+\chapter{Geneza Problemu}
 
-\section{8Merch.com}\label{merch.com}
+\section{8Merch.com}
 
 8Merch.com jest serwisem internetowym umożliwiającym niezależnym muzykom
 stworzenie sklepu internetowego wraz z obsługą serwisów
 społecznościowych. Jedną z kluczowych funkcji oferowanych przez
 platformę jest możliwość streamingu plików audio w sklepach muzyków.
 
-\section{Skalowalność}\label{skalowalnoux15bux107}
+\section{Skalowalność}
 
 W związku z powstawaniem kolejnych sklepów i co za tym idzie bazy plików
 audio, postanowiliśmy zmienić dotychczasową architekturę na oferującą
@@ -306,7 +306,7 @@ bazie danych mysql - czyli bazę obecnie stosowaną w aplikacji 8merch.
 Nasze obawy przede wszystkim dotyczą opóźnień w dostępie do danych,
 prowadzących do rosnącego niezadowolenia użytkowników.
 
-\section{Niezawodność}\label{niezawodnoux15bux107}
+\section{Niezawodność}
 
 Elementem motywującym do migracji plików do bazy danych Riak, jest także
 fakt zapewnienia przez nią dużo lepszej ochrony danych oraz możliwość
@@ -320,15 +320,15 @@ przestrzeni dyskowej. Uzyskanie dostępu do plików przechowywanych na
 kilku maszynach wymaga dedykowanego rozwiązania, które Riak oferuje w
 standardzie.
 
-\chapter{Architektura serwera}\label{architektura-serwera}
+\chapter{Architektura serwera}
 
 Do naszych testów wykorzystaliśmy dedykowany serwer developerski
 8merch.com, aby otrzymać rezultaty najbardziej zgodne z rzeczywistością
 oraz platformą docelową.
 
-\section{Specyfikacja sprzętowa}\label{specyfikacja-sprzux119towa}
+\section{Specyfikacja sprzętowa}
 
-\section{Architektura}\label{architektura}
+\section{Architektura}
 
 Na potrzeby projektu wydzieliliśmy na serwerze 3 kontenery LXC oparte o
 system Debian Wheezy. Każdy kontener zapisany został na własnym systemie
@@ -355,10 +355,9 @@ dedykowanego specjalnie do przechowywania plików.
 Dodatkowym walorem tego rozwiązania jest brak ingerencji w system
 operacyjny serwera oraz przejrzystość architektury.
 
-\chapter{Aplikacja testująca bazy
-danych}\label{aplikacja-testujux105ca-bazy-danych}
+\chapter{Aplikacja testująca bazy danych}
 
-\section{Założenia ogólne}\label{zaux142oux17cenia-oguxf3lne}
+\section{Założenia ogólne}
 
 Stworzony przez nas benchmark składa się z aplikacji napisanej w Ruby On
 Rails, posiadającej interfejs pozwalający przeglądać, odsłuchiwać oraz
@@ -366,7 +365,7 @@ pobierać pliki audio. Aplikacja zbudowana została w standardzie REST,
 posiada ona 3 zasoby reprezentujące pliki audio, każdy odpowiadający
 odrębnej bazie danych.
 
-\section{Obsługa plików}\label{obsux142uga-plikuxf3w}
+\section{Obsługa plików}
 
 Za obsługę wysyłania plików w aplikacji odpowiada gem Carrierwave. Jego
 niezaprzeczalną zaletą jest wsparcie dla dużej ilości metod składowania
@@ -376,7 +375,7 @@ dzięki czemu istnieje możliwość korzystania w pełni z poszczególnych
 zalet testowanych baz danych, jednocześnie udostępniając publicznie
 jednolite metody dostępu do danych.
 
-\section{Architektura}\label{architektura-1}
+\section{Architektura}
 
 Dzięki temu rozwiązaniu możliwym stała się obsługa wszystkich trzech
 modelów danych za pomocą jednego kontrolera. Rozwiązanie to wynika z
@@ -428,7 +427,7 @@ zawiera akcesory do nazwy i url pliku mzyucznego. Dzięki temu
 rozwiązaniu już na początku tworzenia aplikacji ograniczyliśmy zbędny
 rozrost modeli, który prowadziłby do zmniejszenia czytelności kodu.
 
-\section{Generowanie zawartości}\label{generowanie-zawartoux15bci}
+\section{Generowanie zawartości}
 
 Do stworzenia plików audio wykorzystywanych w testach użyliśmy skryptu,
 wykonywanego asynchronicznie przez SideKiq. Pozwoliło to na generowanie
@@ -458,14 +457,14 @@ W rezultacie wykonania skryptu otrzymujemy utworzony obiekt jednego z
 modeli testowej aplikacji wraz z załączonym do niego plikiem audio w
 formacie wav.
 
-\section{Zadania w tle}\label{zadania-w-tle}
+\section{Zadania w tle}
 
 Do wykonywania obciążających zadań takich jak testowanie aplikacji, czy
 generowanie plików audio użyliśmy gema Sidekiq. Korzystając z bazy
 danych Redis oraz wykonując zadania współbeżnie pozwala na kilkukrotne
 zwiększenie tempa zapełniania bazy danych.
 
-\section{Frontend}\label{frontend}
+\section{Frontend}
 
 Do utworzenia pierwszej wersji aplikacji zastosowaliśmy wygenerowane
 pliki scaffold, korzystając z wbudowanych generatorów Ruby on Rails oraz
@@ -477,7 +476,7 @@ paginowany widok listy plików. Odpowiadający dzięki odpowiedniemu
 routingowi na jednoczesną obsługę wszystkich trzech zasobów aplikacji
 bez znaczących modyfikacji.
 
-\section{Framework}\label{framework}
+\section{Framework}
 
 Do stworzenia estetycznego frontendu użyliśmy frameworku Twitter
 Bootstrap. Co pozwoliło osiągnąć w niedługim czasie zadowalający efekt
@@ -489,18 +488,18 @@ wizualny.
 \caption{indeks}
 \end{figure}
 
-\chapter{Testowanie}\label{testowanie}
+\chapter{Testowanie}
 
-\section{Riak}\label{riak}
+\section{Riak}
 
-\subsection{Włączanie węzła}\label{wux142ux105czanie-wux119zux142a}
+\subsection{Włączanie węzła}
 
 W momencie uruchamiania nowego węzła, szukany jest opis klastra w
 katalogu danych. Jeżeli taki nie istnieje, tworzony jest nowy w oparciu
 o konfigurację \emph{ring\_creation\_size}. Po tym kroku węzeł jest
 gotowy do obsługi żądań.
 
-\subsection{Dodanie węzła}\label{dodanie-wux119zux142a}
+\subsection{Dodanie węzła}
 
 Po włączeniu węzła, może być on dodany do klastra. Ten krok może być
 pominięty dla pierwszego węzła w klastrze, ponieważ na nim bazuje
@@ -523,8 +522,7 @@ Success: staged join request for 'riak@192.168.2.5' to 'riak@192.168.2.2'
 Czynność należy powtórzyć dla każdego węzła, który chcemy włączyć do
 klastra.
 
-\subsection{Łączenie węzłów w
-klaster}\label{ux142ux105czenie-wux119zux142uxf3w-w-klaster}
+\subsection{Łączenie węzłów w klaster}
 
 Proces łączenia węzłów w klaster jest złożony z kilku kroków.
 
@@ -576,15 +574,14 @@ polecenia
 riak-admin cluster commit
 \end{verbatim}
 
-\subsection{Proces łączenie
-węzłów}\label{proces-ux142ux105czenie-wux119zux142uxf3w}
+\subsection{Proces łączenie węzłów}
 
 W momencie wysłania żądania dołączenia nowego węzła do klastra, nowy
 węzeł prosi główny węzeł (ang. \emph{seed node}) o informacje o stanie
 klastra. Po otrzymaniu stanu klastra, nowy węzeł nadpisuje swój stan na
 identyczny z otrzymanym. Następnie zaczyna się proces
 
-\section{Problem}\label{problem}
+\section{Problem}
 
 Aktualnie wszystkie utwory muzyczne przechowywane są dysku w postaci
 plików audio. Generuje to następujące problemy
@@ -614,7 +611,7 @@ Wobec problemów jakie mamy w 8merch.com, stoimy przed problemem migracji
 danych z dysku do bardziej wydajnego, stabilnego i łatwego do
 przenoszenia sposobu przechowywania danych muzycznych.
 
-\section{Hipoteza}\label{hipoteza}
+\section{Hipoteza}
 
 Wydaje nam się, że o wiele lepszym środkiem przechowywania danych
 muzycznych, będzie rozproszona baza danych Riak. Pozwoli nam ona
@@ -634,7 +631,7 @@ rozwiązać następujące problemy:
   zarządzającej dostępem do plików na dysku.
 \end{itemize}
 
-\section{Środowisko testowe}\label{ux15brodowisko-testowe}
+\section{Środowisko testowe}
 
 Środowisko testowe w jakim będziemy testować naszą aplikację składa się
 z następujących komponentów
@@ -669,7 +666,7 @@ czynniki, mogące zaburzyć pomiary. Do grupy czynników zaliczamy:
   czas dostępu do interfejsu sieciowego hosta baz.
 \end{itemize}
 
-\subsection{Sytuacje testowe}\label{sytuacje-testowe}
+\subsection{Sytuacje testowe}
 
 Możliwe są dwie sytuacje, którym poddana jest nasza aplikacja. Pierwsza,
 gdy pod wpływem sytuacji losowej (np. brak prądu) brakuje dostępu do
@@ -695,21 +692,20 @@ W każdej iteracji tworzonych jest odpowiednio 1, 2, 4, 8, 16, 32, 64,
 współbieżnie odpytują bazę o losową piosenkę. Ma to na celu jak
 największe urzeczywistnienie symulacji.
 
-\section{Dane wynikowe}\label{dane-wynikowe}
+\section{Dane wynikowe}
 
 Dane jakie interesują nas to czas dostępu do bazy poszczególnych wątków.
 Pozwoli nam to ocenić w jakich zastosowaniach rozproszona baza danych
 sprawdzi się u nas w firmie.
 
-\section{Wnioski}\label{wnioski}
+\section{Wnioski}
 
 Spodziewamy się, że do pewnego poziomu requestów MySQL oraz Mongodb będą
 w stanie obsłużyć większą ilość zapytań niż Riak. Natomiast od pewnego
 progu będzie widać problemy z przetwarzaniem zapytań w bazie MySQL i
 Mongodb, a tym samym uzasadnione stosowanie bazy Riak.
 
-\section{Rola wątków w aplikacjach
-sieciowych}\label{rola-wux105tkuxf3w-w-aplikacjach-sieciowych}
+\section{Rola wątków w aplikacjach sieciowych}
 
 Wątek (ang. thread) -- część programu wykonywana współbieżnie w obrębie
 jednego procesu; w jednym procesie może istnieć wiele wątków. Różnica
@@ -777,11 +773,9 @@ jednocześnie operacje we współdzielonej przestrzeni adresowej. W
 rzeczywistości każdy wątek ma dostęp do pamięci wszystkich pozostałych
 wątków.
 
-\section{Testowanie aplikacji
-sieciowych}\label{testowanie-aplikacji-sieciowych}
+\section{Testowanie aplikacji sieciowych}
 
-\section{Rails, a
-wielowątkowość}\label{rails-a-wielowux105tkowoux15bux107}
+\section{Rails, a wielowątkowość}
 
 Framework Ruby on Rails nie może zagwarantować kodu ``thread-safe'',
 ponieważ programista może napisać kod, który nie jest
@@ -853,7 +847,7 @@ wykonanie kodu kontrolera wielokrotnie. W przypadku usunięcia tej
 warstwy pośredniej, kod kontrolera może być wykonany równolegle przez
 wiele żądań.
 
-\section{Gotowe narzędzia}\label{gotowe-narzux119dzia}
+\section{Gotowe narzędzia}
 
 Istnieje kilka narzędzi do testowania aplikacji sieciowych. w niniejszej
 pracy przedstawimy kilka z nich opisując ich główne cechy.
@@ -862,7 +856,7 @@ pracy przedstawimy kilka z nich opisując ich główne cechy.
 www. Poddają one serwer dużemu obciążeniu, co pozwala nam sprawdzić jak
 zachowuje się nasza aplikacja w takich warunkach.
 
-\subsection{Siege}\label{siege}
+\subsection{Siege}
 
 \textbf{Siege} to \textbf{jednowątkowa} aplikacja poddająca serwer
 dużemu obciążeniu i mierząca parametry określające jego wydajność.
@@ -903,7 +897,7 @@ Shortest transaction:           0.01
   Response time - Średni czas odpowiedzi serwera na żądanie
 \end{itemize}
 
-\subsection{Httperf}\label{httperf}
+\subsection{Httperf}
 
 \textbf{Httperf} pozwala na uzyskanie bardziej szczegółowych informacji.
 Oto przykładowy wynik:
@@ -957,7 +951,7 @@ powoduje, że istotne dane są pominięte, a wyniki zaburzone. Ponieważ
 dane testowe są bardzo często `intensywnymi', ale krótkimi seriami
 żądań.
 
-\subsection{ApacheBench (AB)}\label{apachebench-ab}
+\subsection{ApacheBench (AB)}
 
 ApacheBench wchodzi w skład pakietu \textbf{apache2-utils}
 (Ubuntu/Debian). Przykładowe użycie może wyglądać tak:
@@ -998,8 +992,7 @@ Podczas testowania gotowych narzędzi napotkałem na dwa główne problemy.
   jednowątkowe aplikacje nie są w stanie dać rzetelnych wyników testów
 \end{enumerate}
 
-\section{Skrypty testujące
-wydajność}\label{skrypty-testujux105ce-wydajnoux15bux107}
+\section{Skrypty testujące wydajność}
 
 Gotowe narzędzia opisane powyżej nie dały satysfakcjonujących wyników.
 Wobec czego postanowiliśmy napisać skrypty do testowania baz danych:
@@ -1018,18 +1011,16 @@ Wobec czego postanowiliśmy napisać skrypty do testowania baz danych:
   analizując logi z aplikacji testowej.
 \end{enumerate}
 
-\section{Wyniki testów}\label{wyniki-testuxf3w}
+\section{Wyniki testów}
 
-\subsection{Wyłączanie i włączanie węzłów bazy
-Riak}\label{wyux142ux105czanie-i-wux142ux105czanie-wux119zux142uxf3w-bazy-riak}
+\subsection{Wyłączanie i włączanie węzłów bazy Riak}
 
 Przetestowaliśmy zachowanie bazy w przypadku wyłączenia oraz jego
 dołączenia do klastra. Okazało się, że baza wogóle nie zareagowała na
 problemy z węzłem. W takim przypadku użytkownicy nie odczują żadnych
 problemów, co daje nam czas na spokojne naprawienie usterki.
 
-\subsection{Pomiary czasów dostępu dla różnych
-baz}\label{pomiary-czasuxf3w-dostux119pu-dla-ruxf3ux17cnych-baz}
+\subsection{Pomiary czasów dostępu dla różnych baz}
 
 \textbf{MySQL}
 
@@ -1090,14 +1081,13 @@ taka sama jak 1 wątku MongoDB. Niektóre iteracje bazy Riak
 charakteryzują się ogromną niestabilnością w porównaniu do dwóch
 pozostałych baz.
 
-\chapter{Instalacja oraz
-konfiguracja}\label{instalacja-oraz-konfiguracja}
+\chapter{Instalacja oraz konfiguracja}
 
 Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu,
 instrukcje instalacji na innych systemach operacyjnych są szczegółowo
 opisane na stronie http://docs.basho.com/riak/latest/
 
-\section{Instalacja bazy Riak}\label{instalacja-bazy-riak}
+\section{Instalacja bazy Riak}
 
 Pierwszym krokiem instalacji projektu jest zainstalowanie pakietów
 niezbędnych do używania bazy Riak. Do ich instalacji użyty został
@@ -1126,7 +1116,7 @@ $ riak ping
 => pong
 \end{verbatim}
 
-\section{Konfiguracja bazy Riak}\label{konfiguracja-bazy-riak}
+\section{Konfiguracja bazy Riak}
 
 Konfigurację przeprowadzamy w katalogu w którym wcześniej kompilowaliśmy
 Riaka, korzystając z programu Rebar stworzymy klaster składający się z 5
@@ -1164,7 +1154,7 @@ zwiększamy limit:
 $ ulimit -n 4096
 \end{verbatim}
 
-\section{Tworzenie klastra}\label{tworzenie-klastra}
+\section{Tworzenie klastra}
 
 Tworzymy następnie klaster - dołączamy węzły od 2 do 5 do pierwszego
 węzła:
@@ -1189,6 +1179,36 @@ działa on poprawnie komendą:
 \begin{verbatim}
 $ dev1/bin/riak-admin member-status
 \end{verbatim}
+
+\chapter{Bibliografia}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  Basho Technologies. Riak for Operators.
+  http://docs.basho.com/riak/latest/
+\item
+  Basho Technologies. Riak on Rails. http://vimeo.com/13924929 Sierpień
+  2010
+\item
+  Basho Technologies. Schema Design in Riak -- Introduction.
+  http://basho.com/schema-design-in-riak-introduction/ Marzec 2010
+\item
+  Harold Hannon. Riak Performance Analysis: Bare Metal v. Virtual.
+  http://blog.softlayer.com/2013/riak-performance-analysis-bare-metal-v-virtual
+  Lipiec 2013
+\item
+  Harold Hannon. MongoDB Performance Analysis: Bare Metal v. Virtual.
+  http://blog.softlayer.com/2012/mongodb-performance-analysis-bare-metal-v-virtual/
+  Grudzień 2012
+\item
+  Dave Martorana. Taking the Riak plunge.
+  http://tech.flyclops.com/taking-the-riak-plunge-356 Lipiec 2013
+\item
+  Suhail Doshi. How do Riak and MongoDB compare?
+  http://www.quora.com/How-do-Riak-and-MongoDB-compare Luty 2011
+\end{enumerate}
 
 
 
