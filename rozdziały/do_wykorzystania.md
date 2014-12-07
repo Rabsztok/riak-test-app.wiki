@@ -1,5 +1,3 @@
-Problem jaki należy rozwiązać, to stworzenie rozwiązania które zapewnia ciągłą dostępność zapisu i odczytu danych, odporność na awarie węzłów z danymi oraz jak najlepszą skalowalność ze względu na ciągły i gwałtowny przyrost plików audio w systemie.
-
 Rozwiązanie jakie proponujemy, to aplikacja sieciowa w paradygmacie SOA napisana w języku Ruby i frameworku Rails.
 
 Aplikacja będzie składała się z dwóch modułów:
