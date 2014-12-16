@@ -1,0 +1,55 @@
+\contentsline {chapter}{\numberline {1}Wst\IeC {\k e}p}{7}
+\contentsline {section}{\numberline {1.1}Podzia\IeC {\l } pracy}{8}
+\contentsline {section}{\numberline {1.2}U\IeC {\.z}yte narz\IeC {\k e}dzia}{8}
+\contentsline {subsection}{\numberline {1.2.1}Github}{8}
+\contentsline {subsection}{\numberline {1.2.2}Trello}{9}
+\contentsline {chapter}{\numberline {2}Geneza Problemu}{11}
+\contentsline {section}{\numberline {2.1}Przyk\IeC {\l }ady stosowania baz danych}{12}
+\contentsline {chapter}{\numberline {3}Podstawy teoretyczne}{15}
+\contentsline {section}{\numberline {3.1}Riak}{15}
+\contentsline {subsection}{\numberline {3.1.1}W\IeC {\k e}ze\IeC {\l }}{15}
+\contentsline {subsection}{\numberline {3.1.2}Klaster}{15}
+\contentsline {section}{\numberline {3.2}Ruby on Rails}{16}
+\contentsline {subsection}{\numberline {3.2.1}Modu\IeC {\l }owa budowa aplikacji}{16}
+\contentsline {subsection}{\numberline {3.2.2}ActiveRecord}{16}
+\contentsline {section}{\numberline {3.3}LXC}{16}
+\contentsline {chapter}{\numberline {4}Architektura serwera}{17}
+\contentsline {section}{\numberline {4.1}Specyfikacja sprz\IeC {\k e}towa}{17}
+\contentsline {section}{\numberline {4.2}Obecna architektura}{17}
+\contentsline {section}{\numberline {4.3}Architektura testowa}{17}
+\contentsline {section}{\numberline {4.4}Architektura docelowa}{18}
+\contentsline {chapter}{\numberline {5}Aplikacja testuj\IeC {\k a}ca bazy danych}{19}
+\contentsline {section}{\numberline {5.1}Za\IeC {\l }o\IeC {\.z}enia og\IeC {\'o}lne}{19}
+\contentsline {section}{\numberline {5.2}Obs\IeC {\l }uga plik\IeC {\'o}w}{19}
+\contentsline {section}{\numberline {5.3}Architektura}{19}
+\contentsline {section}{\numberline {5.4}Generowanie zawarto\IeC {\'s}ci}{20}
+\contentsline {section}{\numberline {5.5}Zadania w tle}{21}
+\contentsline {section}{\numberline {5.6}Interfejs u\IeC {\.z}ytkownika}{21}
+\contentsline {section}{\numberline {5.7}Framework}{21}
+\contentsline {chapter}{\numberline {6}Testowanie}{23}
+\contentsline {section}{\numberline {6.1}Problem}{23}
+\contentsline {section}{\numberline {6.2}\IeC {\'S}rodowisko testowe}{24}
+\contentsline {section}{\numberline {6.3}Scenariusze testowe}{24}
+\contentsline {subsection}{\numberline {6.3.1}Testy funkcjonalne}{24}
+\contentsline {subsection}{\numberline {6.3.2}Testy niefunkcjonalne}{25}
+\contentsline {section}{\numberline {6.4}Dane wynikowe}{25}
+\contentsline {section}{\numberline {6.5}Hipoteza}{25}
+\contentsline {section}{\numberline {6.6}Gotowe narz\IeC {\k e}dzia}{26}
+\contentsline {subsection}{\numberline {6.6.1}Siege}{26}
+\contentsline {subsection}{\numberline {6.6.2}Httperf}{27}
+\contentsline {subsection}{\numberline {6.6.3}ApacheBench (AB)}{28}
+\contentsline {section}{\numberline {6.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{29}
+\contentsline {section}{\numberline {6.8}Wyniki test\IeC {\'o}w}{29}
+\contentsline {subsection}{\numberline {6.8.1}Wy\IeC {\l }\IeC {\k a}czanie i w\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w bazy Riak}{29}
+\contentsline {subsection}{\numberline {6.8.2}Pomiary za pomoc\IeC {\k a} skryptu}{29}
+\contentsline {chapter}{\numberline {7}Instalacja oraz konfiguracja}{31}
+\contentsline {section}{\numberline {7.1}Instalacja bazy Riak}{31}
+\contentsline {section}{\numberline {7.2}Konfiguracja bazy Riak}{32}
+\contentsline {section}{\numberline {7.3}Tworzenie klastra}{32}
+\contentsline {section}{\numberline {7.4}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{33}
+\contentsline {section}{\numberline {7.5}Dodanie w\IeC {\k e}z\IeC {\l }a}{33}
+\contentsline {section}{\numberline {7.6}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{33}
+\contentsline {chapter}{\numberline {8}Podsumowanie i wnioski}{35}
+\contentsline {section}{\numberline {8.1}Podsumowanie}{35}
+\contentsline {section}{\numberline {8.2}Wnioski}{36}
+\contentsline {chapter}{\numberline {9}Bibliografia}{37}
