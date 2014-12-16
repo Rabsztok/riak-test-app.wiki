@@ -232,8 +232,9 @@ Ponadto:
   komercyjnych
 \end{itemize}
 
-\section{Przykłady stosowania baz
-danych}\label{przykux142ady-stosowania-baz-danych}
+\section{Przykłady wykorzystania nierelacyjnych baz danych do
+przechowywania
+plików}\label{przykux142ady-wykorzystania-nierelacyjnych-baz-danych-do-przechowywania-plikuxf3w}
 
 W dzisiejszych czasach istnieje bardzo duży problem z dostępnością do
 danych, zarówno pod kątem niezawodności jak i czasu dostępu. Platforma
@@ -280,9 +281,19 @@ i Riak:
 \section{Riak}\label{riak}
 
 Riak jest rozproszoną, otwartą bazą danych napisaną w języku Erlang.
+Został on stworzony z myślą o zapewnieniu możliwie najwyższej
+dostępności do danych. Możliwe jest to dzięki architekturze klastrów --
+gdy jeden z połączonych ze sobą węzłów przechowujących dane przestanie
+odpowiadać, użytkownik uzyska te same dane, z jednego z pozostałych
+węzłów klastra. Klaster, to zbiór węzłów współdzielących ze sobą ten sam
+zbiór danych. Węzeł to pojedyńcza kopia bazy danych, połączone ze sobą w
+klaster są wobec siebie równe i niezależne. Ta jednorodność stanowi
+podwaliny skalowalności i niezawodności bazy Riak.
+
 Używa on prostego modelu klucz/wartość do przechowywania obiektów. Można
-w niej przechowywać zarówno tekst jak i pliki. Baza danych cechuje się
-przede wszystkim:
+w niej przechowywać zarówno tekst jak i pliki.
+
+Baza danych cechuje się przede wszystkim:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
@@ -301,22 +312,16 @@ przede wszystkim:
   zwiększeniem pojemności.
 \end{itemize}
 
-\subsection{Węzeł}\label{wux119zeux142}
-
-Pojedyńcza kopia bazy danych. Węzły połączone ze sobą w klaster są wobec
-siebie równe i niezależne. Ta jednorodność stanowi podwaliny
-skalowalności i niezawodności bazy Riak.
-
-\subsection{Klaster}\label{klaster}
-
-Zbiór węzłów współdzielących ze sobą dane. W obrębie klastra występuje
-replikacja gwarantując dostęp do nich gdy jest aktywny co najmniej jeden
-z węzłów danego klastra.
-
 \section{Ruby on Rails}\label{ruby-on-rails}
 
-Ruby on Rails jest otwartym frameworkiem stworzonym w oparciu o język
-skryptowy Ruby. Stworzony został z użyciem architektury MVC. Jego główne
+Ruby on Rails jest otwartym frameworkiem webowym, stworzonym w oparciu o
+język skryptowy Ruby oraz architekturę MVC. Dzięki intensywnemu
+rozwojowi bibliotek dostępnych na wolnych licencjach, Ruby on Rails
+oferuje wsparcie dla niemal każdego rodzaju aplikacji internetowych. Z
+powodzeniem można w nim tworzyć nie tylko serwisy internetowe, lecz
+także zaplecze dla aplikacji mobilnych, czy aplikacje SASS. Framework
+ten jest obecnie jednym z wiodących narzędzi do tworzenia aplikacji
+internetowych oraz główną siłą napędową samego języka Ruby. Jego główne
 założenia to:
 
 \begin{itemize}
@@ -332,20 +337,16 @@ założenia to:
   Ruby.
 \end{itemize}
 
-\subsection{Modułowa budowa
-aplikacji}\label{moduux142owa-budowa-aplikacji}
-
 Główną zaletą Ruby on Rails jest prostota w rozszerzaniu aplikacji o
 dodatkowe, gotowe komponenty i narzędzia. Wystarczy zdefiniować listę
 Gemów z których chcemy skorzystać w aplikacji w pliku konfiguracyjnym
 Gemfile, a następnie uruchomić narzędzie Bundler, które automatycznie
 pobierze wszelkie niezbędne paczki oprogramowania.
 
-\subsection{ActiveRecord}\label{activerecord}
-
-Jest to mechanizm ORM (Object-Relational Mapping), który dostarcza
-jednorodny interfejs komunikacji z bazami danych poprzez modele --
-obiekty reprezentujące zasoby przechowywane w bazie danych. Ciekawym
+Do komunikacji z bazą danych, domyślnie wykorzystywany jest ActiveRecord
+-- mechanizm ORM (Object-Relational Mapping), który dostarcza jednorodny
+interfejs komunikacji z bazami danych poprzez modele -- obiekty
+reprezentujące zasoby przechowywane w bazie danych. Ciekawym
 rozwiązaniem w ActiveRecord jest także mechanizm migracji. Bazę danych
 tworzy się z pomocą tak zwanych migracji -- pojedyńczych zbiorów poleceń
 modyfikujących strukturę bazy danych, które wykonywane sekwencyjnie
