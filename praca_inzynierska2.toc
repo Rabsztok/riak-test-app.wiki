@@ -17,27 +17,27 @@
 \contentsline {chapter}{\numberline {5}Aplikacja testuj\IeC {\k a}ca bazy danych}{17}
 \contentsline {section}{\numberline {5.1}Za\IeC {\l }o\IeC {\.z}enia og\IeC {\'o}lne}{17}
 \contentsline {section}{\numberline {5.2}Obs\IeC {\l }uga plik\IeC {\'o}w}{17}
-\contentsline {section}{\numberline {5.3}Architektura}{17}
-\contentsline {section}{\numberline {5.4}Generowanie zawarto\IeC {\'s}ci}{18}
-\contentsline {section}{\numberline {5.5}Zadania w tle}{19}
-\contentsline {section}{\numberline {5.6}Interfejs u\IeC {\.z}ytkownika}{19}
-\contentsline {section}{\numberline {5.7}Framework}{19}
+\contentsline {section}{\numberline {5.3}Architektura}{18}
+\contentsline {section}{\numberline {5.4}Zadania w tle}{19}
+\contentsline {section}{\numberline {5.5}Interfejs u\IeC {\.z}ytkownika}{19}
+\contentsline {section}{\numberline {5.6}Frontend aplikacji}{19}
 \contentsline {chapter}{\numberline {6}Testowanie}{21}
 \contentsline {section}{\numberline {6.1}Problem}{21}
 \contentsline {section}{\numberline {6.2}\IeC {\'S}rodowisko testowe}{22}
-\contentsline {section}{\numberline {6.3}Scenariusze testowe}{22}
-\contentsline {subsection}{\numberline {6.3.1}Testy funkcjonalne}{22}
-\contentsline {subsection}{\numberline {6.3.2}Testy niefunkcjonalne}{23}
-\contentsline {section}{\numberline {6.4}Dane wynikowe}{23}
-\contentsline {section}{\numberline {6.5}Hipoteza}{23}
-\contentsline {section}{\numberline {6.6}Gotowe narz\IeC {\k e}dzia}{24}
-\contentsline {subsection}{\numberline {6.6.1}Siege}{24}
-\contentsline {subsection}{\numberline {6.6.2}Httperf}{25}
-\contentsline {subsection}{\numberline {6.6.3}ApacheBench (AB)}{26}
-\contentsline {section}{\numberline {6.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{27}
-\contentsline {section}{\numberline {6.8}Wyniki test\IeC {\'o}w}{27}
-\contentsline {subsection}{\numberline {6.8.1}Wy\IeC {\l }\IeC {\k a}czanie i w\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w bazy Riak}{27}
-\contentsline {subsection}{\numberline {6.8.2}Pomiary za pomoc\IeC {\k a} skryptu}{27}
+\contentsline {section}{\numberline {6.3}Generowanie zawarto\IeC {\'s}ci}{22}
+\contentsline {section}{\numberline {6.4}Scenariusze testowe}{23}
+\contentsline {subsection}{\numberline {6.4.1}Testy funkcjonalne}{23}
+\contentsline {subsection}{\numberline {6.4.2}Testy niefunkcjonalne}{23}
+\contentsline {section}{\numberline {6.5}Dane wynikowe}{24}
+\contentsline {section}{\numberline {6.6}Hipoteza}{24}
+\contentsline {section}{\numberline {6.7}Gotowe narz\IeC {\k e}dzia}{24}
+\contentsline {subsection}{\numberline {6.7.1}Siege}{24}
+\contentsline {subsection}{\numberline {6.7.2}Httperf}{25}
+\contentsline {subsection}{\numberline {6.7.3}ApacheBench (AB)}{26}
+\contentsline {section}{\numberline {6.8}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{27}
+\contentsline {section}{\numberline {6.9}Wyniki test\IeC {\'o}w}{27}
+\contentsline {subsection}{\numberline {6.9.1}Wy\IeC {\l }\IeC {\k a}czanie i w\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w bazy Riak}{27}
+\contentsline {subsection}{\numberline {6.9.2}Pomiary za pomoc\IeC {\k a} skryptu}{28}
 \contentsline {chapter}{\numberline {7}Instalacja oraz konfiguracja}{29}
 \contentsline {section}{\numberline {7.1}Instalacja bazy Riak}{29}
 \contentsline {section}{\numberline {7.2}Konfiguracja bazy Riak}{30}
