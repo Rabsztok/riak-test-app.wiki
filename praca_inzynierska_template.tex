@@ -1,12 +1,14 @@
 \documentclass[11pt]{aghdpl}
 \usepackage[polish]{babel}
-%\usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 % dodatkowe pakiety
 \usepackage{enumerate}
 \usepackage{listings}
 \usepackage[parfill]{parskip}
 \lstloadlanguages{TeX}
+\usepackage{tikz}
+
+\let\cleardoublepage\clearpage
 
 \lstset{
   literate={ą}{{\k{a}}}1
@@ -29,6 +31,10 @@
            {Ż}{{\.Z}}1
 }
 
+\lstset{
+	breaklines=true
+}
+
 \setkeys{Gin}{width=\linewidth}
 
 \author{Maciej Walusiak, Paweł Drożański}
@@ -49,7 +55,7 @@
 \degreeprogramme{Informatyka}
 %\degreeprogramme{Computer Science}
 
-\date{2014}
+\date{2015}
 
 \department{Katedra Informatyki Stosowanej}
 %\department{Department of Applied Computer Science}

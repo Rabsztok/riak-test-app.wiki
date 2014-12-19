@@ -1,12 +1,14 @@
 \documentclass[11pt]{aghdpl}
 \usepackage[polish]{babel}
-%\usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 % dodatkowe pakiety
 \usepackage{enumerate}
 \usepackage{listings}
 \usepackage[parfill]{parskip}
 \lstloadlanguages{TeX}
+\usepackage{tikz}
+
+\let\cleardoublepage\clearpage
 
 \lstset{
   literate={ą}{{\k{a}}}1
@@ -29,6 +31,10 @@
            {Ż}{{\.Z}}1
 }
 
+\lstset{
+	breaklines=true
+}
+
 \setkeys{Gin}{width=\linewidth}
 
 \author{Maciej Walusiak, Paweł Drożański}
@@ -49,7 +55,7 @@
 \degreeprogramme{Informatyka}
 %\degreeprogramme{Computer Science}
 
-\date{2014}
+\date{2015}
 
 \department{Katedra Informatyki Stosowanej}
 %\department{Department of Applied Computer Science}
@@ -112,29 +118,39 @@ sieciowych. Rozdział zamykają wyniki testów. W rozdziale 7 przedstawiamy
 praktyczną~część pracy -- instalacja i konfiguracja bazy Riak,
 tworzenie, oraz operacje na węzłach bazy Riak. W rozdziale 8
 podsumowujemy oraz formułujemy wnioski dotyczące stosowania baz danych
-jako sposób przechowywania plików audio. \# Organizacja pracy
+jako sposób przechowywania plików audio.
+
+\chapter{Organizacja pracy}\label{organizacja-pracy}
 
 \section{Podział pracy}\label{podziaux142-pracy}
 
 Nasz projekt rozpoczęliśmy od przedyskutowania zakresu obowiązków
 podczas tworzenia aplikacji oraz jej testowania. Ostatecznie podział
-pracy wyglądał następująco:
+pracy przedstawiamy poniżej.
 
 Maciej Walusiak:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  udostępnienie platformy sprzętowej,
+  udostępnienie platformy sprzętowej;
 \item
-  stworzenie oraz konfiguracja środowiska systemowego,
+  stworzenie oraz konfiguracja środowiska systemowego;
 \item
-  utworzenie aplikacji Ruby on Rails wraz z integracją baz danych,
+  utworzenie aplikacji Ruby on Rails wraz z integracją baz danych;
 \item
-  zaprojektowanie i skonfigurowanie baz danych,
+  zaprojektowanie i skonfigurowanie baz danych;
 \item
   organizacja pracy poprzez utworzenie projektu na platformie github
-  oraz trello.
+  oraz trello;
+\item
+  literatura;
+\item
+  architektura;
+\item
+  instalacja i konfiguracja;
+\item
+  podsumowanie i wnioski.
 \end{itemize}
 
 Paweł Drożański:
@@ -142,23 +158,31 @@ Paweł Drożański:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  napisanie wstępu do pracy inżynierskiej,
+  napisanie wstępu do pracy inżynierskiej;
 \item
   zbadanie możliwości testowania wydajności aplikacji w zależności od
-  wybranej bazy danych,
+  wybranej bazy danych;
 \item
-  zaimplementowanie skryptów testujących aplikację,
+  zaimplementowanie skryptów testujących aplikację;
 \item
-  wykonanie testów porównujących wydajność baz danych,
+  wykonanie testów porównujących wydajność baz danych;
 \item
-  sporządzenie raportu z wykonanych testów,
+  sporządzenie raportu z wykonanych testów;
 \item
-  skład pracy.
+  skład pracy;
+\item
+  literatura;
+\item
+  geneza problemu;
+\item
+  podstawy teoretyczne;
+\item
+  aplikacja testująca bazy danych;
+\item
+  testowanie.
 \end{itemize}
 
 \section{Użyte narzędzia}\label{uux17cyte-narzux119dzia}
-
-\subsection{Github}\label{github}
 
 Platformę Github wykorzystywaliśmy przede wszystkim jako system kontroli
 wersji. Pozwoliło to nam na bieżąco kontrolować jakość kodu. Ponadto
@@ -166,25 +190,13 @@ Strony Wiki utworzonego repozytorium posłużyły jako miejsce, w którym na
 bieżąco pisaliśmy kolejne fragmenty dokumentacji oraz pracy
 inżynierskiej.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics{images/github.png}
-\caption{strona repozytorium w serwisie github.com}
-\end{figure}
-
-\subsection{Trello}\label{trello}
-
 Od początku projektu postęp naszej pracy śledziliśmy korzystając z
 platformy Trello, pozwalało to w prosty i klarowny sposób śledzić
 stopień zaawansowania prac w trakcie trwania projektu.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics{images/trello.png}
-\caption{zadania przydzielone na platformie Trello}
-\end{figure}
-
 \chapter{Geneza Problemu}\label{geneza-problemu}
+
+\section{Opis platformy 8Merch.com}\label{opis-platformy-8merch.com}
 
 8Merch.com jest serwisem internetowym umożliwiającym niezależnym muzykom
 stworzenie sklepu internetowego wraz z obsługą serwisów
@@ -213,11 +225,11 @@ dostarczać:
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   bezpieczne przechowywanie plików audio wraz z możliwością tworzenia
-  cyklicznych kopii zapasowych,
+  cyklicznych kopii zapasowych;
 \item
-  spójną bazę danych współdzieloną pomiędzy wieloma serwerami,
+  spójną bazę danych współdzieloną pomiędzy wieloma serwerami;
 \item
-  skalowalność na wysokim poziomie
+  skalowalność na wysokim poziomie.
 \end{itemize}
 
 Ponadto:
@@ -226,10 +238,10 @@ Ponadto:
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   oprogramowanie powinno być dostępne dla systemu Debian, będące
-  aktywnie wspierane uaktualnieniami,
+  aktywnie wspierane uaktualnieniami;
 \item
   wymagane oprogramowanie musi być w pełni bezpłatne dla rozwiązań
-  komercyjnych
+  komercyjnych.
 \end{itemize}
 
 \section{Przykłady wykorzystania nierelacyjnych baz danych do
@@ -238,7 +250,7 @@ plików}\label{przykux142ady-wykorzystania-nierelacyjnych-baz-danych-do-przechow
 
 W dzisiejszych czasach istnieje bardzo duży problem z dostępnością do
 danych, zarówno pod kątem niezawodności jak i czasu dostępu. Platforma
-blogowa EklaBlog, umożliwiająca użytkownikom zakładanie blogów,
+blogowa EklaBlog {[}1{]}, umożliwiająca użytkownikom zakładanie blogów,
 wgrywanie plików muzycznych oraz ich pobieranie przez innych
 użytkowników, bardzo szybko zaczęła dostrzegać problemy z wydajnością
 przy wzrastającej ilości danych. Programiści EklaBlog zauważyli, że
@@ -257,23 +269,15 @@ i Riak:
 \item
   Moz -- dostarcza oprogramowanie analityczne do śledzenia ruchu
   wewnątrz i do wewnątrz portali internetowych (11 wezłów w klastrze,
-  27000 klientów, pojemność klastra 8 TB, 700 GB na węzeł),
+  27000 klientów, pojemność klastra 8 TB, 700 GB na węzeł){[}2{]}.
 \item
   ooVoo -- webinaria przez sieć (85 mln unikalnych użytkowników na
   świecie, z których 2.5 mln użytkowników produkuje 300 milionów minut
-  materiałów wideo każdego dnia i 1000 wiadomości na sekundę),
+  materiałów wideo każdego dnia i 1000 wiadomości na sekundę){[}3{]},
 \item
   Superfeedr -- dostarcza API do odczytu danych RSS w czasie
   rzeczywistym (23 miliardy wiadomości, milion wiadomości publikowanych
-  codziennie i 6 wezłów w klastrze),
-\item
-  Rovio -- producent gier komputerowych, autorzy gry Angry Birds (na
-  dzień 1 marca 2013, ich gry zostały ściągnięte 1.7 miliarda razy przez
-  miliony aktywnych użytkowników),
-\item
-  Flywheel -- platforma mobilna, z której korzysta ponad połowa taksówek
-  w San Francisco oraz Los Angeles (8 węzłów w każdym klastrze,
-  25000--30000 żądań zapisu i 50000--60000 odczytu każdego dnia).
+  codziennie i 6 wezłów w klastrze){[}4{]}.
 \end{itemize}
 
 \chapter{Podstawy teoretyczne}\label{podstawy-teoretyczne}
@@ -293,7 +297,7 @@ podwaliny skalowalności i niezawodności bazy Riak.
 Używa on prostego modelu klucz/wartość do przechowywania obiektów. Można
 w niej przechowywać zarówno tekst jak i pliki.
 
-Baza danych cechuje się przede wszystkim:
+Baza danych cechuje się przede wszystkim{[}5{]}:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
@@ -405,16 +409,16 @@ systemy bazodanowe. Aby ocenić wydajność baz danych w izolowanym
 Debian Wheezy. Każdy kontener zapisany został na własnym systemie plików
 o formacie ext4.
 
-Wydzieliliśmy następujące kontenery (Rys. 4.1):
+Wydzieliliśmy następujące kontenery (Rys. 5.1):
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  application - kontener zawierający testową aplikację Ruby on Rails,
+  application - kontener zawierający testową aplikację Ruby on Rails;
 \item
-  riak - kontener zawierający klaster bazy danych Riak,
+  riak - kontener zawierający klaster bazy danych Riak;
 \item
-  mongodb - kontener zawierający bazę danych MongoDB,
+  mongodb - kontener zawierający bazę danych MongoDB;
 \item
   mysql - kontener zawierający bazę danych MySQL oraz przetwarzane pliki
   audio.
@@ -450,34 +454,35 @@ danych}\label{aplikacja-testujux105ca-bazy-danych}
 
 Stworzony przez nas test składa się z aplikacji napisanej w Ruby On
 Rails, posiadającej interfejs pozwalający przeglądać, odsłuchiwać oraz
-pobierać pliki audio. Aplikacja zbudowana została w standardzie REST,
-posiada ona trzy zasoby reprezentujące pliki audio, każdy odpowiadający
-odrębnej metodzie ich przechowywania:
+pobierać pliki audio (Rys. 6.1). Aplikacja zbudowana została w
+standardzie REST, posiada ona trzy zasoby reprezentujące pliki audio,
+każdy odpowiadający odrębnej metodzie ich przechowywania:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   MysqlAudio -- Pliki, do których dostęp jest realizowany poprzez
-  pobranie ścieżki pliku bezpośrednio z rekordu w bazie MySQL,
+  pobranie ścieżki pliku bezpośrednio z rekordu w bazie MySQL;
 \item
   RiakAudio -- Pliki przechowywane bezpośrednio w bazie danych Riak,
-  klucz do zasobu otrzymujemy poprzez odpytanie rekordu w bazie MySQL,
+  klucz do zasobu otrzymujemy poprzez odpytanie rekordu w bazie MySQL;
 \item
   MongodbAudio -- Pliki przechowywane bezpośrednio w bazie danych
   MongoDB, podobnie jak w Riak, klucz do zasobu otrzymujemy z rekordu
-  MySQL
+  MySQL.
 \end{itemize}
 
 \section{Obsługa plików}\label{obsux142uga-plikuxf3w}
 
-Za obsługę wysyłania plików w aplikacji odpowiada gem Carrierwave. Jego
-niezaprzeczalną zaletą jest wsparcie dla dużej ilości metod składowania
-danych, co pozwoliło na ujednolicenie metody zapisu plików przez
-aplikację na serwerze. Każdy typ bazy danych posiada Uploader -- warstwę
-abstrakcji posiadającą konfigurację metody wysyłania przypisanego
-zasobu. Dzięki temu rozwiązaniu istnieje możliwość korzystania w pełni z
-poszczególnych zalet testowanych baz danych, jednocześnie udostępniając
-publicznie jednolite metody dostępu do danych.
+Za obsługę wysyłania plików w aplikacji odpowiada gem
+\textbf{Carrierwave}. Jego niezaprzeczalną zaletą jest wsparcie dla
+dużej ilości metod składowania danych, co pozwoliło na ujednolicenie
+metody zapisu plików przez aplikację na serwerze. Każdy typ bazy danych
+posiada Uploader -- warstwę abstrakcji posiadającą konfigurację metody
+wysyłania przypisanego zasobu. Dzięki temu rozwiązaniu istnieje
+możliwość korzystania w pełni z poszczególnych zalet testowanych baz
+danych, jednocześnie udostępniając publicznie jednolite metody dostępu
+do danych.
 
 \section{Architektura}\label{architektura}
 
@@ -525,13 +530,19 @@ rozpiszemy architekturę aplikacji:
   \end{itemize}
 \end{itemize}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics{images/system.eps}
+\caption{Schemat systemu}
+\end{figure}
+
 Zgodnie z konwencją Don't Repeat Yourself, wszystkie modele zawarte w
 aplikacji korzystają z wspólnego modułu o nazwie Generator, który
 rozszerza je o możliwość generowania unikalnych plików audio. Dzięki
 wykorzystaniu dedykowanych gemów integrujących wykorzystane bazy danych
 z ActiveRecord, ograniczyliśmy do minimum zbędny rozrost modeli.
 Aplikacja, głównie ze względu na kompatybilność z architekturą obecną na
-8merch.com, korzysta z bazy MySQL (Rys. 5.1) do przechowywania
+8merch.com, korzysta z bazy MySQL (Rys. 6.2) do przechowywania
 informacji o ścieżce dostępu do kolejnych plików, gdy dostęp do nich
 odbywa się bezpośrednio, lub klucza dostępu w przypadku przechowania
 plików w bazach NoSQL.
@@ -545,11 +556,11 @@ plików w bazach NoSQL.
 \section{Zadania w tle}\label{zadania-w-tle}
 
 Do wykonywania obciążających zadań takich jak testowanie aplikacji, czy
-generowanie plików audio użyliśmy gema Sidekiq. To rozwiązanie, oparte o
-bazę danych Redis, pozwala na kolejkowanie zadań a następnie ich
-asynchroniczne wykonanie w miarę dostępności zasobów obliczeniowych,
+generowanie plików audio użyliśmy gema \textbf{Sidekiq}. To rozwiązanie,
+oparte o bazę danych Redis, pozwala na kolejkowanie zadań a następnie
+ich asynchroniczne wykonanie w miarę dostępności zasobów obliczeniowych,
 skutkując kilkukrotnym zwiększeniem tempa zapełniania bazy danych
-generowanymi utworami.
+generowanymi utworami{[}6{]}.
 
 \section{Interfejs użytkownika}\label{interfejs-uux17cytkownika}
 
@@ -566,7 +577,7 @@ modyfikacji.
 
 Do stworzenia estetycznych widoków użyliśmy frameworku Twitter
 Bootstrap. Co pozwoliło osiągnąć w niedługim czasie zadowalający efekt
-wizualny (Rys. 6.1).
+wizualny (Rys. 6.3).
 
 \begin{figure}[htbp]
 \centering
@@ -593,7 +604,7 @@ następujące problemy:
 \item
   możliwość utraty danych w wypadku nagłej awarii,
 \item
-  ograniczenia wynikające z ograniczonego miejsca na dysku twardym.
+  ograniczone miejsce na dysku twardym.
 \end{itemize}
 
 Problem z zarządzaniem plikami spowodowany jest potrzebą utrzymania
@@ -636,13 +647,13 @@ pliku:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  dysponując relatywną ścieżką do pliku, odczytujemy go bezpośrednio z
-  dysku twardego,
+  Dysponując relatywną ścieżką do pliku, odczytujemy go bezpośrednio z
+  dysku twardego.
 \item
-  dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych
-  MongoDB
+  Dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych
+  MongoDB.
 \item
-  dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych Riak
+  Dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych Riak.
 \end{itemize}
 
 W celu sprawdzenia bezwzględnej wydajności poszczególnych baz danych,
@@ -655,8 +666,7 @@ jednym z poniższych czynników:
 \item
   prędkość łącza internetowego do kontenera z bazami,
 \item
-  narzut związany z dostępem do systemu plików, w którym przechowywane
-  były pliki wg. starego modelu,
+  narzut wydajnościowy związany z wirtualizacją,
 \item
   czas dostępu do interfejsu sieciowego hosta baz.
 \end{itemize}
@@ -679,7 +689,7 @@ wywołania polecenia w powłoce UNIX:
 
 Polecenie to przekazuje wygenerowany tekst do syntezatora mowy espeak.
 Opcja \textbf{-s} odwołuje się do prędkości z jaką wyczytywany jest
-tekst przez lektora, natomiast \textbf{-{}-stdout} powoduje
+tekst przez lektora, natomiast \textbf{-\/-stdout} powoduje
 przekierowanie wyjścia z~programu do powłoki systemu. Polecenie jest
 tworzone w oparciu o dwie zmienne aplikacji. \textbf{lyrics} oznacza
 wygenerowany wcześniej tekst utworu, \textbf{file.path} ścieżkę do
@@ -700,48 +710,39 @@ Scenariusze testowe dzielimy na dwie grupy:
   testy niefunkcjonalne.
 \end{enumerate}
 
-\subsection{Testy funkcjonalne}\label{testy-funkcjonalne}
-
-Możliwe są dwie sytuacje, którym poddana jest nasza aplikacja. Pierwsza,
-gdy pod wpływem sytuacji losowej, takiej jak chwilowy brak zasilania dla
-serwera, ograniczony jest dostęp do bazy danych. W przypadku braku
-dostępu do hosta z plikami przechowywanymi bezpośrednio w systemie
-plików, oraz hosta z danymi przechowywanymi w bazie MongoDB, aplikacja
-zgłasza błąd dostępu. Użytkownik końcowy nie może otrzymać pliku.
-Sytuacja ta powoduje poważne ograniczenie głównych funkcjonalności, co
-prowadzi do zatrzymania całej aplikacji. Istnieje oprogramowanie
-monitorujące hosty aplikacji, w celu raportowania ich dostępności co
-może przyspieszyć proces weryfikacji takich przypadków, lecz wciąż nie
-zapobiega problemom wynikającym nawet z powodu bardzo krótkiej awarii. W
-przypadku rozproszonej bazy danych Riak, nie mamy problemu w momencie
-gdy jeden z węzłów przestanie działać. Dzieje się~tak ponieważ dane
-ulegają replikacji, to znaczy, że te same dane są przechowywane w kilku
-węzłach naraz, niemalże uniemożliwiając ryzyko ich utraty. Sytuację tą
-symulujemy ręcznie wyłączając jeden z węzłów bazy Riak. Jest to
-odpowiednikiem utraty zasilania w jednym z hostów.
-
+Podzczas testów funkcjonalnych, możliwe są dwie sytuacje, którym poddana
+jest nasza aplikacja. Pierwsza, gdy pod wpływem sytuacji losowej, takiej
+jak chwilowy brak zasilania dla serwera, ograniczony jest dostęp do bazy
+danych. W przypadku braku dostępu do serwera z plikami przechowywanymi
+bezpośrednio w systemie plików, oraz serwera z danymi przechowywanymi w
+bazie MongoDB, aplikacja zgłasza błąd dostępu. Użytkownik końcowy nie
+może otrzymać pliku. Sytuacja ta powoduje poważne ograniczenie głównych
+funkcjonalności, co prowadzi do zatrzymania całej aplikacji. Istnieje
+oprogramowanie monitorujące dostępność serwerów, w celu raportowania ich
+dostępności co może przyspieszyć proces weryfikacji takich przypadków,
+lecz wciąż nie zapobiega problemom wynikającym nawet z powodu bardzo
+krótkiej awarii. W przypadku rozproszonej bazy danych Riak, nie mamy
+problemu w momencie gdy jeden z węzłów przestanie działać. Dzieje
+się~tak ponieważ dane ulegają replikacji, to znaczy, że te same dane są
+przechowywane w kilku węzłach naraz, niemalże uniemożliwiając ryzyko ich
+utraty. Sytuację tą symulujemy ręcznie wyłączając jeden z węzłów bazy
+Riak. Jest to odpowiednikiem utraty zasilania w jednym z serwerów.
 Kolejnym testem było przetestowanie jaki wpływ na wydajność całego
 klastra ma dołączenie kolejnego węzła do replikacji danych.
 Sprawdziliśmy także czy w momencie włączenia dodatkowego węzła nastąpiło
 znaczące zaburzenie pracy w pozostałych węzłach.
 
-\subsection{Testy niefunkcjonalne}\label{testy-niefunkcjonalne}
-
 Podczas testów niefunkcjonalnych testowane są cechy jakościowe części
-lub całości systemu. Przetestowaliśmy wydajność aplikacji pod kątem
-obsłużenia 100 równoległych żądań różnych adresów plików w naszej
+lub całości systemu{[}7{]}. Przetestowaliśmy wydajność aplikacji pod
+kątem obsłużenia 100 równoległych żądań różnych adresów plików w naszej
 aplikacji. Testy te możliwe są gdy cała architektura systemu działa
-poprawnie.
-
-Testy niefunkcjonalne symulujemy tworząc równoległe zapytania do bazy. W
-każdej iteracji tworzonych jest po 100 wątków. Każdy z wątków tworzy
-zapytanie `GET' pod adresem losowej piosenki w naszej aplikacji. Tym
-sposobem symulujemy obciążenie przy pomocy akcji najczęściej
+poprawnie. Testy niefunkcjonalne symulujemy tworząc równoległe zapytania
+do bazy. W każdej iteracji tworzonych jest po 100 wątków. Każdy z wątków
+tworzy zapytanie `GET' pod adresem losowej piosenki w naszej aplikacji.
+Tym sposobem symulujemy obciążenie przy pomocy akcji najczęściej
 użytkowanych przez przeciętnego użytkownika, czyli odtwarzaniu oraz
 pobieraniu muzyki. Dzięki zastosowaniu wzorca architektury
 oprogramowania `REST', zachowanie jest to bardzo proste w symulacji.
-
-\section{Dane wynikowe}\label{dane-wynikowe}
 
 Dane jakie nas interesują to czas uzyskania odpowiedzi aplikacji podczas
 równoległego odczytu piosenek z bazy przez wiele wątków. Pozwoli nam to
@@ -767,7 +768,7 @@ następujące problemy:
   lepsze zarządzanie aplikacją, poprzez usunięcie warstwy abstrakcji
   zarządzającej dostępem do plików na dysku,
 \item
-  brak problemu wynikającego z ograniczeń w pojemności dyskowej serwera
+  brak problemu wynikającego z ograniczeń w pojemności dyskowej serwera.
 \end{itemize}
 
 Spodziewamy się, że do pewnego poziomu obciążenia, najlepszą wydajność
@@ -780,10 +781,8 @@ Istnieje kilka narzędzi do testowania aplikacji sieciowych. W niniejszej
 pracy przedstawimy kilka z nich opisując także ich główne cechy.
 
 \textbf{Siege} i \textbf{Httperf} to narzędzia do testowania serwerów
-www. Poddają one serwer dużemu obciążeniu, co pozwala nam sprawdzić jak
-zachowuje się nasza aplikacja w takich warunkach.
-
-\subsection{Siege}\label{siege}
+www{[}8{]}. Poddają one serwer dużemu obciążeniu, co pozwala nam
+sprawdzić jak zachowuje się nasza aplikacja w takich warunkach.
 
 \textbf{Siege} to \textbf{jednowątkowa} aplikacja mierząca parametry
 określające jego wydajność. Przykładowe wywołanie z linii komend:
@@ -794,73 +793,9 @@ siege --time=60S http://localhost/strona/
 
 Powyższa komenda uruchomi przeprowadzenie 60 sekundowego testu
 polegającego na wysyłaniu żądań i odbieranie odpowiedzi z danego adresu
-URL. W efekcie otrzymamy wynik w postaci:
-
-\begin{verbatim}
-Transactions:                   1666 hits
-Availability:                 100.00 %
-Elapsed time:                  59.94 secs
-Data transferred:               8.59 MB
-Response time:                  0.03 secs
-Transaction rate:              27.79 trans/sec
-Throughput:                     0.14 MB/sec
-Concurrency:                    0.80
-Successful transactions:        1666
-Failed transactions:               0
-Longest transaction:           0.43
-Shortest transaction:           0.01
-\end{verbatim}
-
-Gdzie:
-
-\begin{itemize}
-\itemsep1pt\parskip0pt\parsep0pt
-\item
-  Transactions - ilość wywołań serwera,
-\item
-  Availability - procentowy udział połączeń w gnieździe, które zostały
-  poprawnie obsłużone przez serwer. Nie uwzględnia błędów 400 i 500
-  (uwzględniane w ``Failed transactions''),
-\item
-  Elapsed time - czas trwania testu,
-\item
-  Data transferred - ilość danych odebranych przez każdego symulowanego
-  użytkownika,
-\item
-  Response time - Średni czas odpowiedzi serwera na żądanie.
-\end{itemize}
-
-\subsection{Httperf}\label{httperf}
+URL.
 
 \textbf{Httperf} pozwala na uzyskanie bardziej szczegółowych informacji.
-Oto przykładowy wynik:
-
-\begin{verbatim}
-httperf --client=0/1 --server=localhost --port=80 --uri=/ --send-buffer=4096 --recv-buffer=16384 --num-conns=1 --num-calls=100
-Maximum connect burst length: 0
-
-Total: connections 1 requests 100 replies 100 test-duration 4.117 s
-
-Connection rate: 0.2 conn/s (4116.9 ms/conn, <=1 concurrent connections)
-Connection time [ms]: min 4116.9 avg 4116.9 max 4116.9 median 4116.5 stddev 0.0
-Connection time [ms]: connect 0.1
-Connection length [replies/conn]: 100.000
-
-**Request rate: 24.3 req/s (41.2 ms/req)**
-Request size [B]: 60.0
-
-Reply rate [replies/s]: min 0.0 avg 0.0 max 0.0 stddev 0.0 (0 samples)
-Reply time [ms]: response 41.2 transfer 0.0
-Reply size [B]: header 154.0 content 5405.0 footer 2.0 (total 5561.0)
-Reply status: 1xx=0 2xx=100 3xx=0 4xx=0 5xx=0
-
-CPU time [s]: user 0.50 system 1.10 (user 12.3% system 26.8% total 39.0%)
-Net I/O: 133.3 KB/s (1.1*10^6 bps)
-
-Errors: total 0 client-timo 0 socket-timo 0 connrefused 0 connreset 0
-Errors: fd-unavail 0 addrunavail 0 ftab-full 0 other 0
-\end{verbatim}
-
 Typowe uruchomienie programu wygląda następująco:
 
 \begin{verbatim}
@@ -869,25 +804,32 @@ httperf --server=localhost --port=80 --uri=/ --num-conns=X --num-calls=Y
 
 Gdzie:
 
-\begin{verbatim}
---server=localhost - oznacza nazwę (host/domena) serwera
---port=80 - określa port na jakim serwer działa (80 domyślnie)
---uri=/ - odnośnik w obrębie serwera, który ma być żądany
---num-conns=X - Określa liczbę połączeń jaka zostanie stworzona w czasie testu. Dla każdego połączenia zostanie wykonanych --num-calls wywołań (żądań)
---num-calls=Y - Ile wywołań (żądań) wykonać dla każdego połączenia
-\end{verbatim}
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  server=localhost -- oznacza nazwę (host/domena) serwera,
+\item
+  port=80 -- określa port na jakim serwer działa (80 domyślnie),
+\item
+  uri=/ -- odnośnik w obrębie serwera, który ma być żądany,
+\item
+  num-conns=X -- liczbę połączeń jaka zostanie stworzona w czasie testu,
+\item
+  --num-calls -- ilość połączeń dla każdego żądania,
+\item
+  num-calls=Y -- ilość wywołań (żądań) dla każdego połączenia.
+\end{itemize}
 
 HTTPerf bardzo dobrze radzi sobie z nawiązywaniem połączeń, ale gromadzi
 dane dopiero po 5 sekundach. Program swoją charakterystykę zawdzięcza
-serwerom mającym problemy ze startem od oraz alokacją pamięci. Powoduje
-to, że istotne dane są pominięte, a wyniki zaburzone. Ponieważ dane
-testowe są bardzo często `intensywnymi', ale krótkimi seriami żądań.
-Niestety HTTPerf wskazał na wydajność odczytu jednego adresu na poziomie
-24.3 zapytania/s, co zdecydowanie odstaje od rzeczywistych rezultatów.
+implementacji, która powoduje problemy ze startem aplikacji oraz
+alokacją pamięci. Powoduje to, że istotne dane są pominięte, a wyniki
+zaburzone. Ponieważ dane testowe są bardzo często `intensywnymi', ale
+krótkimi seriami żądań. Niestety HTTPerf wskazał na wydajność odczytu
+jednego adresu na poziomie 24.3 zapytania/s, co zdecydowanie odstaje od
+rzeczywistych rezultatów.
 
-\subsection{ApacheBench (AB)}\label{apachebench-ab}
-
-ApacheBench wchodzi w skład pakietu \textbf{apache2-utils}
+\textbf{ApacheBench} wchodzi w skład pakietu \textbf{apache2-utils}
 (Ubuntu/Debian). Program można wywołać z lini komend w następujący
 sposób:
 
@@ -900,13 +842,13 @@ Gdzie:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  n - liczba żądań HTTP
+  n -- liczba żądań HTTP,
 \item
-  c - liczba współbieżnych połączeń
+  c -- liczba współbieżnych połączeń,
 \item
-  k - włącz opcję \emph{HTTP keep-alives}
+  k -- włącz opcję \emph{HTTP keep-alives},
 \item
-  t - czas trwania połączeń (w sekundach)
+  t -- czas trwania połączeń (w sekundach).
 \end{itemize}
 
 Narzędzie ApacheBench jest godne uwagi i proste w użyciu. Niestety
@@ -925,18 +867,20 @@ dwa główne problemy:
 \def\labelenumi{\arabic{enumi}.}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  aplikacje testujące przerywały działanie z bliżej nieokreślonego
-  powodu, a wyjątki były słabo opisane,
+  Aplikacje testujące przerywały działanie z bliżej nieokreślonego
+  powodu, a wyjątki były słabo opisane.
 \item
-  jednowątkowe aplikacje nie są w stanie dać rzetelnych wyników testów.
+  Jednowątkowe aplikacje nie są w stanie dać rzetelnych wyników testów.
 \end{enumerate}
 
 \section{Skrypty testujące
 wydajność}\label{skrypty-testujux105ce-wydajnoux15bux107}
 
 Gotowe narzędzia opisane powyżej nie dały satysfakcjonujących wyników.
-Postanowiliśmy napisać skrypt w języku Ruby. Zasada działania skryptu
-jest prosta:
+Postanowiliśmy napisać skrypt w języku Ruby z użyciem gema
+\textbf{Typhoeus} -- klienta HTTP o wysokiej wydajności, którą uzyskuje
+dzięki bezpośrednim odwołaniom do biblioteki systemowej libcurl. Zasada
+działania skryptu jest prosta:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -958,12 +902,29 @@ Symulujemy w ten sposób próbę uzyskania dostępu do plików przez wielu
 użytkowników w jednym momencie. Obliczane są czasy przeprowadzenia
 pełnej operacji od stworzenia do zakończenia działania działań w
 wątkach. W ten sposób potrafimy prześledzić zachowanie aplikacji w
-reakcji na stałe, duże obciążenie,
+reakcji na stałe, duże obciążenie. Skrypt wykonywany jest bezpośrednio z
+poziomu teminala. Przyjmuje jeden parametr - ilość wątków generujących
+zapytania. Pojedyńczy plik audio waży w zależności od czasu trwania
+utworu, od 5 do 10 megabajtów. W celu wykluczenia działania czynników
+zewnętrznych na relatywny wynik przeprowadzonych testów, postanowiliśmy
+wykonać je na kilka sposobów:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  skrypt wykonywany jest w kontenerze z aplikacją testową,
+\item
+  skrypt wykonywany jest z komputera znajdującego się w innej sieci,
+\item
+  skypt wykonywany jest lokalnie na komputerze domowym, z pominięciem
+  wirtualizacji.
+\end{enumerate}
+
+Każdy z wymienionych testów został przeprowadzony kilkukrotnie w celu
+zwiększenia ich wiarygodności.
 
 \section{Wyniki testów}\label{wyniki-testuxf3w}
-
-\subsection{Wyłączanie i włączanie węzłów bazy
-Riak}\label{wyux142ux105czanie-i-wux142ux105czanie-wux119zux142uxf3w-bazy-riak}
 
 Przetestowaliśmy zachowanie bazy w przypadku wyłączenia oraz jego
 dołączenia do klastra. Okazało się, że dostęp do plików z poziomu
@@ -971,55 +932,48 @@ aplikacji nie został zakłócony pomimo braku odpowiedzi z jednego z
 węzłów. W takim przypadku użytkownicy nie odczują żadnych problemów, co
 daje cenny czas na spokojne naprawienie usterki.
 
-\subsection{Pomiary za pomocą
-skryptu}\label{pomiary-za-pomocux105-skryptu}
-
-Podane zestawienie ukazuje ilość zapytań o pobranie pliku audio,
-obsłużonych poprawnie przez aplikację testową:
+Testy przeprowadzone za pomocą stworzonych przez nas skryptów cechowały
+się podobnym stosunkiem wydajności we wszystkich wymienionych przez nas
+wyżej przypadkach. Podane zestawienie ukazuje ilość zapytań o pobranie
+pliku audio, obsłużonych poprawnie przez aplikację testową:
 
 Pliki przechowywane bezpośrednio w systemie plików:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  50 wątków - 836 req/s
+  50 wątków -- 836 zapytań na sekundę,
 \item
-  100 wątków - 566 req/s
+  100 wątków -- 566 zapytań na sekundę,
 \item
-  200 wątków - 30 req/s
+  200 wątków -- 30 zapytań na sekundę.
 \end{itemize}
 
-Pliki przechowywane w bazie danych MongoDB
+Pliki przechowywane w bazie danych MongoDB:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  50 wątków - 815 req/s
+  50 wątków -- 815 zapytań na sekundę,
 \item
-  100 wątków - 776 req/s
+  100 wątków -- 776 zapytań na sekundę,
 \item
-  200 wątków - 43 req/s
+  200 wątków -- 43 zapytań na sekundę.
 \end{itemize}
 
-Pliki przechowywane w bazie danych Riak
+Pliki przechowywane w bazie danych Riak:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  50 wątków - 796 req/s
+  50 wątków -- 796 zapytań na sekundę,
 \item
-  100 wątków - 773 req/s
+  100 wątków -- 773 zapytań na sekundę,
 \item
-  200 wątków - 10 req/s
+  200 wątków -- 10 zapytań na sekundę.
 \end{itemize}
 
-Aplikacja podczas prób obsługi żądań generowanych za pomocą 200 wątków,
-znacząco obniżyła swoją wydajność. Obciążenie procesora nie przekraczało
-poziomu~10\%, co wskazuje że problemem nie jest wydajność procesora.
-Program `iostat' także pokazał wykorzystanie dysku na bardzo niskim
-poziomie.
-
-\textbf{Podsumowanie}
+\section{Podsumowanie}\label{podsumowanie}
 
 Przechowywanie danych w bazach danych Riak oraz MongoDB pozwala na
 obsługę większego obciążenia dzięki lepszej skalowalności bazy danych.
@@ -1032,18 +986,58 @@ bezpieczeństwo oraz niezawodność dostępu do plików. Mając to na uwadze,
 jesteśmy pewni, że rozwiązanie oparte o wykorzystanie bazy danych Riak
 najlepiej spełnia wymagania projektowe w opisanym przez nas przypadku.
 
+Aplikacja podczas prób obsługi żądań generowanych za pomocą 200 wątków,
+znacząco obniżyła swoją wydajność. Obciążenie procesora nie przekraczało
+poziomu~10\%, co wskazuje że problemem nie jest wydajność procesora.
+Program `iostat' także pokazał wykorzystanie dysku na bardzo niskim
+poziomie. Zamierzamy poświęcić temu zagadnieniu więcej czasu w przyszłej
+pracy.
+
 \chapter{Instalacja oraz
 konfiguracja}\label{instalacja-oraz-konfiguracja}
 
-Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu,
-instrukcje instalacji na innych systemach operacyjnych są szczegółowo
-opisane na stronie http://docs.basho.com/riak/latest/
+Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu.
+
+\section{Instalacja aplikacji Ruby on
+Rails}\label{instalacja-aplikacji-ruby-on-rails}
+
+Najpierw musimy utworzyć aplikację przy użyciu polecenia \textbf{rails}:
+
+\begin{verbatim}
+$ rails new 8MerchThesisApplication
+\end{verbatim}
+
+Polecenie to stworzy nam bazową aplikację. Kolejnymi krokami będą
+konfiguracja bazy danych, oraz utworzenie szkieletu klas. Plik
+konfiguracyjny do bazy danych \textbf{database.yml} wygląda następująco:
+
+development: adapter: mysql2 database: riak-benchmark encoding: utf8
+username: root password: host: localhost test: adapter: mysql2 database:
+riak-benchmark-test encoding: utf8 username: root password: host:
+localhost
+
+production: adapter: mysql2 database: riak-benchmark encoding: utf8
+username: root password: host: localhost
+
+Następnie trzeba utworzyć modele, kontrolery i widoki dla poszczególnych
+baz danych:
+
+\begin{verbatim}
+$ rails generate scaffold MysqlAudio name:string attachment:string
+$ rails generate scaffold RiakAudio name:string attachment:string
+$ rails generate scaffold MongodbAudio name:string attachment:string
+\end{verbatim}
+
+Polecenia \textbf{rails generate scaffold ModelName} utworzy nam klasy
+dla każdej z warstw wzorca MVC. Generator rusztowania (scaffold) jest
+dostarczany przez bibliotekę Ruby On Rails, co w znaczny sposób
+upraszcza tworzenie aplikacji na początkowym jej etapie.
 
 \section{Instalacja bazy Riak}\label{instalacja-bazy-riak}
 
 Pierwszym krokiem instalacji projektu jest zainstalowanie pakietów
 niezbędnych do używania bazy Riak. Do ich instalacji użyty został
-menedżer pakietów systemu debian apt-get:
+menedżer pakietów systemu debian apt-get{[}9{]}:
 
 \begin{verbatim}
 $ sudo apt-get install erlang build-essential libc6-dev-i386 git
@@ -1053,7 +1047,6 @@ Samą bazę danych postanowiliśmy skompilować ze źródła używając
 następującyh kroków:
 
 \begin{verbatim}
-$ wget http://s3.amazonaws.com/downloads.basho.com/riak/1.4/1.4.2/riak-1.4.2.tar.gz
 $ tar zxvf riak-1.4.2.tar.gz
 $ cd riak-1.4.2
 $ make rel
@@ -1072,7 +1065,7 @@ $ riak ping
 
 Konfigurację przeprowadzamy w katalogu w którym wcześniej kompilowaliśmy
 Riaka, korzystając z programu Rebar stworzymy klaster składający się z 5
-węzłów.
+węzłów{[}10{]}.
 
 Tworzymy węzły:
 
@@ -1080,7 +1073,7 @@ Tworzymy węzły:
 $ make devrel DEVNODES=5
 \end{verbatim}
 
-Powyższa komenda stworzyła w obecnym katalowu folder dev zawierający
+Powyższa komenda stworzyła w obecnym katalogu folder dev zawierający
 nowo utworzone węzły:
 
 \begin{verbatim}
@@ -1145,7 +1138,7 @@ Po włączeniu węzła, może być on dodany do klastra. Ten krok może być
 pominięty dla pierwszego węzła w klastrze, ponieważ na nim bazuje
 klaster. Po wybraniu dowolnego węzła, trzeba użyć polecenia
 \emph{riak-admin cluster join}, żeby umożliwić dołączenie go do klastra.
-Realizuje się to poprzez dodanie węzła do \emph{planu klastra}.
+Realizuje się to poprzez dodanie węzła do \emph{planu klastra}{[}11{]}.
 
 Polecenie
 
@@ -1165,47 +1158,13 @@ klastra.
 \section{Łączenie węzłów w
 klaster}\label{ux142ux105czenie-wux119zux142uxf3w-w-klaster}
 
-Proces łączenia węzłów w klaster jest złożony z kilku kroków.
-
-Po dodaniu węzła do planu klastra, przy uzyciu polecenia
-\emph{riak-admin cluster join}, następnym krokiem w tworzeniu klastra
-jest sprawdzenie planu klastra. Realizowane jest to przez polecenie
+Proces łączenia węzłów w klaster jest złożony z kilku kroków. Po dodaniu
+węzła do planu klastra, przy uzyciu polecenia \emph{riak-admin cluster
+join}, następnym krokiem w tworzeniu klastra jest sprawdzenie planu
+klastra. Realizowane jest to przez polecenie
 
 \begin{verbatim}
 riak-admin cluster plan
-
-=============================== Staged Changes ================================
-Action         Nodes(s)
--------------------------------------------------------------------------------
-join           'riak@192.168.2.2'
-join           'riak@192.168.2.2'
-join           'riak@192.168.2.2'
-join           'riak@192.168.2.2'
--------------------------------------------------------------------------------
-
-
-NOTE: Applying these changes will result in 1 cluster transition
-
-###############################################################################
-After cluster transition 1/1
-###############################################################################
-
-================================= Membership ==================================
-Status     Ring    Pending    Node
--------------------------------------------------------------------------------
-valid     100.0%     20.3%    'riak@192.168.2.2'
-valid       0.0%     20.3%    'riak@192.168.2.3'
-valid       0.0%     20.3%    'riak@192.168.2.4'
-valid       0.0%     20.3%    'riak@192.168.2.5'
-valid       0.0%     18.8%    'riak@192.168.2.6'
--------------------------------------------------------------------------------
-Valid:5 / Leaving:0 / Exiting:0 / Joining:0 / Down:0
-
-Transfers resulting from cluster changes: 51
-12 transfers from 'riak@192.168.2.2' to 'riak@192.168.2.3'
-13 transfers from 'riak@192.168.2.2' to 'riak@192.168.2.4'
-13 transfers from 'riak@192.168.2.2' to 'riak@192.168.2.5'
-13 transfers from 'riak@192.168.2.2' to 'riak@192.168.2.6'
 \end{verbatim}
 
 Jeżeli wprowadzony plan jest poprawny, musimy zgłosić zmiany, używając
@@ -1217,7 +1176,7 @@ riak-admin cluster commit
 
 \chapter{Podsumowanie i wnioski}\label{podsumowanie-i-wnioski}
 
-\section{Podsumowanie}\label{podsumowanie}
+\section{Podsumowanie}\label{podsumowanie-1}
 
 Przechowywanie i obsługa dużej ilości plików przez aplikację sieciową
 jest zagadnieniem błahym do momentu napotkania problemu skalowalności
@@ -1244,8 +1203,8 @@ Co więcej, wszystkie zalety systemu Riak, które poddaliśmy testom,
 zaprezentowały się znakomicie. Podczas symulacji awarii jednego z
 serwerów przechowujących dane zaobserwowaliśmy brak przestojów w
 dostępie do plików. Konfiguracja dodatkowych hostów jest niezwykle
-prosta a dokumentacja na stronie internetowej Basho Technologies jest
-kompletna i przystępnie napisana.
+prosta a dokumentacja na stronie internetowej Basho Technologies --
+twórcy Riaka -- jest kompletna i przystępnie napisana.
 
 Rozwiązanie tego typu w połączeniu z własnym serwerem dedykowanym
 przejawia się dodatkową zaletą -- ceną. Wynajem dedykowanych serwerów o
@@ -1272,28 +1231,39 @@ witalną częścią aplikacji.
 \def\labelenumi{\arabic{enumi}.}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Basho Technologies. Riak for Operators.
-  http://docs.basho.com/riak/latest/
+  Blogging Platform EklaBlog Selects Riak for Image, Music, and Document
+  Storage.
+  http://basho.com/blogging-platform-eklablog-selects-riak-for-image-music-and-document-storage/
 \item
-  Basho Technologies. Riak on Rails. http://vimeo.com/13924929 Sierpień
-  2010
+  Moz Selected Riak Because Cassandra Simply Could Not Keep Up.
+  http://basho.com/moz-selected-riak-because-cassandra-simply-could-not-keep-up/
 \item
-  Basho Technologies. Schema Design in Riak -- Introduction.
-  http://basho.com/schema-design-in-riak-introduction/ Marzec 2010
+  Scaling with Riak at ooVoo.
+  http://basho.com/scaling-with-riak-at-oovoo/
 \item
-  Harold Hannon. Riak Performance Analysis: Bare Metal v. Virtual.
-  http://blog.softlayer.com/2013/riak-performance-analysis-bare-metal-v-virtual
-  Lipiec 2013
+  Superfeedr Deploys Riak for ``The Cave''.
+  http://basho.com/superfeedr-deploys-riak-for-the-cave/
 \item
-  Harold Hannon. MongoDB Performance Analysis: Bare Metal v. Virtual.
-  http://blog.softlayer.com/2012/mongodb-performance-analysis-bare-metal-v-virtual/
-  Grudzień 2012
+  Riak \textbar{} Basho Technologies. http://basho.com/riak/
 \item
-  Dave Martorana. Taking the Riak plunge.
-  http://tech.flyclops.com/taking-the-riak-plunge-356 Lipiec 2013
+  Sidekiq - The Basics
+  https://github.com/mperham/sidekiq/wiki/The-Basics
 \item
-  Suhail Doshi. How do Riak and MongoDB compare?
-  http://www.quora.com/How-do-Riak-and-MongoDB-compare Luty 2011
+  What is Non-functional testing (Testing of software product
+  characteristics)?
+  http://istqbexamcertification.com/what-is-non-functional-testing-testing-of-software-product-characteristics/
+\item
+  Siege i Httperf - testowanie serwerów.
+  http://www.linux.rk.edu.pl/w/p/siege-i-httperf-testowanie-serwerw/
+\item
+  Installing on Debian and Ubuntu.
+  http://docs.basho.com/riak/latest/ops/building/installing/debian-ubuntu/
+\item
+  Basic Cluster Setup.
+  http://docs.basho.com/riak/latest/ops/building/basic-cluster-setup/
+\item
+  Adding and Removing Nodes
+  http://docs.basho.com/riak/latest/ops/running/nodes/adding-removing/
 \end{enumerate}
 
 
