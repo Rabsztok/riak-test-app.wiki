@@ -1,4 +1,3 @@
-\select@language {polish}
 \contentsline {chapter}{\numberline {1}Wst\IeC {\k e}p}{7}
 \contentsline {chapter}{\numberline {2}Organizacja pracy}{9}
 \contentsline {section}{\numberline {2.1}Podzia\IeC {\l } pracy}{9}
@@ -8,7 +7,7 @@
 \contentsline {section}{\numberline {3.2}Przyk\IeC {\l }ady wykorzystania nierelacyjnych baz danych do przechowywania plik\IeC {\'o}w}{12}
 \contentsline {chapter}{\numberline {4}Podstawy teoretyczne}{13}
 \contentsline {section}{\numberline {4.1}Riak}{13}
-\contentsline {section}{\numberline {4.2}Ruby on Rails}{13}
+\contentsline {section}{\numberline {4.2}Ruby on Rails}{14}
 \contentsline {section}{\numberline {4.3}LXC}{14}
 \contentsline {chapter}{\numberline {5}Architektura serwera}{15}
 \contentsline {section}{\numberline {5.1}Specyfikacja sprz\IeC {\k e}towa}{15}
@@ -23,17 +22,17 @@
 \contentsline {section}{\numberline {5.10}Frontend aplikacji}{19}
 \contentsline {chapter}{\numberline {6}Testowanie}{21}
 \contentsline {section}{\numberline {6.1}Problem}{21}
-\contentsline {section}{\numberline {6.2}\IeC {\'S}rodowisko testowe}{21}
+\contentsline {section}{\numberline {6.2}\IeC {\'S}rodowisko testowe}{22}
 \contentsline {section}{\numberline {6.3}Generowanie zawarto\IeC {\'s}ci}{22}
-\contentsline {section}{\numberline {6.4}Scenariusze testowe}{22}
-\contentsline {section}{\numberline {6.5}Hipoteza}{23}
+\contentsline {section}{\numberline {6.4}Scenariusze testowe}{23}
+\contentsline {section}{\numberline {6.5}Hipoteza}{24}
 \contentsline {section}{\numberline {6.6}Gotowe narz\IeC {\k e}dzia}{24}
 \contentsline {section}{\numberline {6.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{25}
 \contentsline {section}{\numberline {6.8}Wyniki test\IeC {\'o}w}{26}
 \contentsline {section}{\numberline {6.9}Podsumowanie}{27}
 \contentsline {chapter}{\numberline {7}Instalacja oraz konfiguracja}{28}
 \contentsline {section}{\numberline {7.1}Instalacja aplikacji Ruby on Rails}{28}
-\contentsline {section}{\numberline {7.2}Instalacja bazy Riak}{29}
+\contentsline {section}{\numberline {7.2}Instalacja bazy Riak}{28}
 \contentsline {section}{\numberline {7.3}Konfiguracja bazy Riak}{29}
 \contentsline {section}{\numberline {7.4}Tworzenie klastra}{30}
 \contentsline {section}{\numberline {7.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{30}

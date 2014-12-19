@@ -35,6 +35,24 @@
 	breaklines=true
 }
 
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{30\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 20\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{30\p@}%
+  {\parindent \z@ \raggedright
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries  #1\par\nobreak
+    \vskip 20\p@
+  }}
+\makeatother
+
 \setkeys{Gin}{width=\linewidth}
 
 \author{Maciej Walusiak, Paweł Drożański}
@@ -69,10 +87,6 @@ naszych najbliższych za cierpliwość i wsparcie w dążeniu do celu.}
 
 \setlength{\cftsecnumwidth}{10mm}
 
-\begin{document}
-\titlepages
-\tableofcontents
-\clearpage
 \chapter{Wstęp}\label{wstux119p}
 
 Dzisiejszy internet stawia przed dostawcami usług sieciowych o wiele
@@ -275,7 +289,8 @@ i Riak:
   świecie, z których 2.5 mln użytkowników produkuje 300 milionów minut
   materiałów wideo każdego dnia i 1000 wiadomości na sekundę){[}3{]},
 \item
-  Superfeedr -- dostarcza API do odczytu danych RSS w czasie
+  Superfeedr -- dostarcza API do odczytu
+  danych RSS w czasie
   rzeczywistym (23 miliardy wiadomości, milion wiadomości publikowanych
   codziennie i 6 wezłów w klastrze){[}4{]}.
 \end{itemize}
@@ -993,42 +1008,33 @@ pracy.
 \chapter{Instalacja oraz
 konfiguracja}\label{instalacja-oraz-konfiguracja}
 
-Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu.
-
 \section{Instalacja aplikacji Ruby on
 Rails}\label{instalacja-aplikacji-ruby-on-rails}
 
-Najpierw musimy utworzyć aplikację przy użyciu polecenia \textbf{rails}:
+W katalogu głównym aplikacji, uruchamiamy następujące polecenie,
+aby automatycznie pobrać i zainstalować  brakujące biblioteki:
 
 \begin{verbatim}
-$ rails new 8MerchThesisApplication
+$ bundle install
 \end{verbatim}
 
-Polecenie to stworzy nam bazową aplikację. Kolejnymi krokami będą
-konfiguracja bazy danych, oraz utworzenie szkieletu klas. Plik
-konfiguracyjny do bazy danych \textbf{database.yml} wygląda następująco:
-
-development: adapter: mysql2 database: riak-benchmark encoding: utf8
-username: root password: host: localhost test: adapter: mysql2 database:
-riak-benchmark-test encoding: utf8 username: root password: host:
-localhost
-
-production: adapter: mysql2 database: riak-benchmark encoding: utf8
-username: root password: host: localhost
-
-Następnie trzeba utworzyć modele, kontrolery i widoki dla poszczególnych
-baz danych:
+Kolejnymi krokami będą konfiguracja połączeń z bazami danych.
+Wprowadzamy własną konfigurację w pliku \textbf{config/database.yml}
+w przypadku bazy MySQL, \textbf{config/ripple.yml} dla Riak, oraz \textbf{config/mongoid.yml} dla MongoDB.
+Każdy plik konfiguracyjny posiada skojarzony oraz wersjonowany plik tekstowy o rozszerzeniu \textbf{.sample},
+który zawiera przykładową konfigurację do wykorzystania jako referencja.
+Posiadając poprawnie skonfigurowany dostęp do baz danych, należy stworzyć odpowiednie tabele bazy MySQL stosując komendę:
 
 \begin{verbatim}
-$ rails generate scaffold MysqlAudio name:string attachment:string
-$ rails generate scaffold RiakAudio name:string attachment:string
-$ rails generate scaffold MongodbAudio name:string attachment:string
+$ rake db:migrate
 \end{verbatim}
 
-Polecenia \textbf{rails generate scaffold ModelName} utworzy nam klasy
-dla każdej z warstw wzorca MVC. Generator rusztowania (scaffold) jest
-dostarczany przez bibliotekę Ruby On Rails, co w znaczny sposób
-upraszcza tworzenie aplikacji na początkowym jej etapie.
+Aplikacja w tym momencie jest skonfigurowana oraz gotowa do użycia.
+Pozostaje jedynie ją uruchomić, korzystając z polecenia:
+
+\begin{verbatim}
+$ rails server
+\end{verbatim}
 
 \section{Instalacja bazy Riak}\label{instalacja-bazy-riak}
 
