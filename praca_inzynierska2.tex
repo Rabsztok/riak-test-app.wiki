@@ -191,7 +191,7 @@ bieżąco pisaliśmy kolejne fragmenty dokumentacji oraz pracy
 inżynierskiej.
 
 Od początku projektu postęp naszej pracy śledziliśmy korzystając z
-platformy Trello, pozwalało to w prosty i klarowny sposób śledzić
+platformy Trello, pozwalało to w~prosty i klarowny sposób śledzić
 stopień zaawansowania prac w trakcie trwania projektu.
 
 \chapter{Geneza Problemu}\label{geneza-problemu}
@@ -205,15 +205,15 @@ platformę jest możliwość strumieniowania plików audio w sklepach
 muzyków.
 
 W związku z powstawaniem kolejnych sklepów, zostajemy postawieni przed
-problemem wymagającym zastosowania skalowalej infrastruktury. Pociąga to
-za sobą zwiększanie bazy plików audio i problem z ich przechowywaniem.
-Obecne rozwiązanie oparte o przechowywanie plików bezpośrednio w
-systemie plików jest rozwiązaniem prostym, lecz mało skalowalnym.
-Nieuchronne osiągnięcie limitu dostępnego miejsca w systemie plików
-spowoduje wymóg zmiany architektury serwera lub w skrajnym wypadku
-migrację na serwer oferujący większą pojemność dyskową. Obawy budzi
-także wydajność z jaką obecna architektura będzie sobie radzić, gdy ruch
-w aplikacji wielokrotnie się zwiększy.
+problemem wymagającym zastosowania skalowalnej infrastruktury. Pociąga
+to za sobą zwiększanie bazy plików audio i problem z~ich
+przechowywaniem. Obecne rozwiązanie oparte o przechowywanie plików
+bezpośrednio w systemie plików jest rozwiązaniem prostym, lecz mało
+skalowalnym. Nieuchronne osiągnięcie limitu dostępnego miejsca w
+systemie plików spowoduje wymóg zmiany architektury serwera lub w
+skrajnym wypadku migrację na serwer oferujący większą pojemność dyskową.
+Obawy budzi także wydajność z jaką obecna architektura będzie sobie
+radzić, gdy ruch w aplikacji wielokrotnie się zwiększy.
 
 Problem jaki należy rozwiązać, to stworzenie rozwiązania które zapewnia
 ciągłą dostępność zapisu i odczytu danych, odporność na awarie węzłów z
@@ -268,7 +268,7 @@ i Riak:
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   Moz -- dostarcza oprogramowanie analityczne do śledzenia ruchu
-  wewnątrz i do wewnątrz portali internetowych (11 wezłów w klastrze,
+  wewnątrz i do wewnątrz portali internetowych (11 węzłów w klastrze,
   27000 klientów, pojemność klastra 8 TB, 700 GB na węzeł){[}2{]}.
 \item
   ooVoo -- webinaria przez sieć (85 mln unikalnych użytkowników na
@@ -285,12 +285,12 @@ i Riak:
 \section{Riak}\label{riak}
 
 Riak jest rozproszoną, otwartą bazą danych napisaną w języku Erlang.
-Został on stworzony z myślą o zapewnieniu możliwie najwyższej
+Został on stworzony z myślą o~zapewnieniu możliwie najwyższej
 dostępności do danych. Możliwe jest to dzięki architekturze klastrów --
 gdy jeden z połączonych ze sobą węzłów przechowujących dane przestanie
 odpowiadać, użytkownik uzyska te same dane, z jednego z pozostałych
 węzłów klastra. Klaster, to zbiór węzłów współdzielących ze sobą ten sam
-zbiór danych. Węzeł to pojedyńcza kopia bazy danych, połączone ze sobą w
+zbiór danych. Węzeł to pojedyncza kopia bazy danych, połączone ze sobą w
 klaster są wobec siebie równe i niezależne. Ta jednorodność stanowi
 podwaliny skalowalności i niezawodności bazy Riak.
 
@@ -318,8 +318,8 @@ Baza danych cechuje się przede wszystkim{[}5{]}:
 
 \section{Ruby on Rails}\label{ruby-on-rails}
 
-Ruby on Rails jest otwartym frameworkiem webowym, stworzonym w oparciu o
-język skryptowy Ruby oraz architekturę MVC. Dzięki intensywnemu
+Ruby on Rails jest otwartym framework'iem webowym, stworzonym w oparciu
+o język skryptowy Ruby oraz architekturę MVC. Dzięki intensywnemu
 rozwojowi bibliotek dostępnych na wolnych licencjach, Ruby on Rails
 oferuje wsparcie dla niemal każdego rodzaju aplikacji internetowych. Z
 powodzeniem można w nim tworzyć nie tylko serwisy internetowe, lecz
@@ -342,7 +342,7 @@ założenia to:
 \end{itemize}
 
 Główną zaletą Ruby on Rails jest prostota w rozszerzaniu aplikacji o
-dodatkowe, gotowe komponenty i narzędzia. Wystarczy zdefiniować listę
+dodatkowe, gotowe komponenty i~narzędzia. Wystarczy zdefiniować listę
 Gemów z których chcemy skorzystać w aplikacji w pliku konfiguracyjnym
 Gemfile, a następnie uruchomić narzędzie Bundler, które automatycznie
 pobierze wszelkie niezbędne paczki oprogramowania.
@@ -352,10 +352,10 @@ Do komunikacji z bazą danych, domyślnie wykorzystywany jest ActiveRecord
 interfejs komunikacji z bazami danych poprzez modele -- obiekty
 reprezentujące zasoby przechowywane w bazie danych. Ciekawym
 rozwiązaniem w ActiveRecord jest także mechanizm migracji. Bazę danych
-tworzy się z pomocą tak zwanych migracji -- pojedyńczych zbiorów poleceń
+tworzy się z pomocą tak zwanych migracji -- pojedynczych zbiorów poleceń
 modyfikujących strukturę bazy danych, które wykonywane sekwencyjnie
 doprowadzają do utworzenia lub zaktualizowania bazy danych. Mechanizm
-tego typu pozwala w prosty sposób cofnąć nieporządane zmiany w bazie
+tego typu pozwala w prosty sposób cofnąć niepożądane zmiany w bazie
 danych w razie konieczności oraz gwarantuje, że baza danych użyta przez
 aplikację jest zawsze aktualna i zgodna z założeniami programisty.
 
@@ -445,17 +445,14 @@ operacyjny serwera oraz przejrzystość architektury.
 Kontener z bazą danych spełniającą najlepiej nasze oczekiwania,
 pozostanie na serwerze. Pozostałe dwa kontenery zostaną usunięte a
 zwolnione przez nie miejsce na dysku twardym zostanie przydzielone
-wybranej bazie danych.
-
-\chapter{Aplikacja testująca bazy
-danych}\label{aplikacja-testujux105ca-bazy-danych}
+wybranej bazie danych. \# Aplikacja testująca bazy danych
 
 \section{Założenia ogólne}\label{zaux142oux17cenia-oguxf3lne}
 
 Stworzony przez nas test składa się z aplikacji napisanej w Ruby On
 Rails, posiadającej interfejs pozwalający przeglądać, odsłuchiwać oraz
-pobierać pliki audio (Rys. 6.1). Aplikacja zbudowana została w
-standardzie REST, posiada ona trzy zasoby reprezentujące pliki audio,
+pobierać pliki audio (Rys. 5.2). Aplikacja zbudowana została
+w~standardzie REST, posiada ona trzy zasoby reprezentujące pliki audio,
 każdy odpowiadający odrębnej metodzie ich przechowywania:
 
 \begin{itemize}
@@ -468,7 +465,7 @@ każdy odpowiadający odrębnej metodzie ich przechowywania:
   klucz do zasobu otrzymujemy poprzez odpytanie rekordu w bazie MySQL;
 \item
   MongodbAudio -- Pliki przechowywane bezpośrednio w bazie danych
-  MongoDB, podobnie jak w Riak, klucz do zasobu otrzymujemy z rekordu
+  MongoDB, podobnie jak w~Riak, klucz do zasobu otrzymujemy z rekordu
   MySQL.
 \end{itemize}
 
@@ -542,7 +539,7 @@ rozszerza je o możliwość generowania unikalnych plików audio. Dzięki
 wykorzystaniu dedykowanych gemów integrujących wykorzystane bazy danych
 z ActiveRecord, ograniczyliśmy do minimum zbędny rozrost modeli.
 Aplikacja, głównie ze względu na kompatybilność z architekturą obecną na
-8merch.com, korzysta z bazy MySQL (Rys. 6.2) do przechowywania
+8merch.com, korzysta z bazy MySQL (Rys. 5.3) do przechowywania
 informacji o ścieżce dostępu do kolejnych plików, gdy dostęp do nich
 odbywa się bezpośrednio, lub klucza dostępu w przypadku przechowania
 plików w bazach NoSQL.
@@ -569,15 +566,15 @@ on Rails, uzyskując niewielkim nakładem czasu funkcjonalny interfejs
 zgodny z wzorcem architektury REST. Po ukończeniu prac związanych z
 generowaniem plików audio oraz obsługą wszystkich testowanych baz
 danych, uporządkowaliśmy widoki pozostawiając jedynie paginowany widok
-listy plików. Odpowiadający dzięki odpowiedniemu routingowi na
+listy plików. Odpowiadający dzięki odpowiedniemu routing'owi na
 jednoczesną obsługę wszystkich trzech zasobów aplikacji bez znaczących
 modyfikacji.
 
 \section{Frontend aplikacji}\label{frontend-aplikacji}
 
-Do stworzenia estetycznych widoków użyliśmy frameworku Twitter
+Do stworzenia estetycznych widoków użyliśmy framework'u Twitter
 Bootstrap. Co pozwoliło osiągnąć w niedługim czasie zadowalający efekt
-wizualny (Rys. 6.3).
+wizualny (Rys. 5.4).
 
 \begin{figure}[htbp]
 \centering
@@ -677,7 +674,7 @@ jednego dysku twardego.
 \section{Generowanie zawartości}\label{generowanie-zawartoux15bci}
 
 Do stworzenia plików audio wykorzystywanych w testach użyliśmy skryptu,
-wykonywanego asynchronicznie przy pomocy opisanego wcześniej gemu
+wykonywanego asynchronicznie przy pomocy opisanego wcześniej gem'u
 Sidekiq. Pozwoliło to na generowanie dowolnie dużego zbioru danych w
 formacie wav, w zależności od chwilowej potrzeby. Skrypt polega na
 generowaniu losowego tekstu o długości sześciu zdań a następnie
@@ -693,7 +690,7 @@ tekst przez lektora, natomiast \textbf{-\/-stdout} powoduje
 przekierowanie wyjścia z~programu do powłoki systemu. Polecenie jest
 tworzone w oparciu o dwie zmienne aplikacji. \textbf{lyrics} oznacza
 wygenerowany wcześniej tekst utworu, \textbf{file.path} ścieżkę do
-tymczasowego pliku audio w którym zostanie zapisany utwór. W rezultacie
+tymczasowego pliku audio w~którym zostanie zapisany utwór. W rezultacie
 wykonania skryptu otrzymujemy obiekt jednego z modeli testowej aplikacji
 wraz z załączonym do niego plikiem audio w formacie wav.
 
@@ -710,7 +707,7 @@ Scenariusze testowe dzielimy na dwie grupy:
   testy niefunkcjonalne.
 \end{enumerate}
 
-Podzczas testów funkcjonalnych, możliwe są dwie sytuacje, którym poddana
+Podczas testów funkcjonalnych, możliwe są dwie sytuacje, którym poddana
 jest nasza aplikacja. Pierwsza, gdy pod wpływem sytuacji losowej, takiej
 jak chwilowy brak zasilania dla serwera, ograniczony jest dostęp do bazy
 danych. W przypadku braku dostępu do serwera z plikami przechowywanymi
@@ -858,7 +855,7 @@ wielowątkowych zarządców. Opcja ``liczba współbieżnych połączeń'', nie
 jest rzeczywistą liczbą współbieżnych połączeń, ponieważ program AB, jak
 i wiele innych, m.in. Siege, używają tylko jednego wątku oraz
 przestarzałego trybu polling. AB został napisany przed erą procesorów
-wielordzeniowych (przed 2001), co sprawia, że wyniki są niedojkładne.
+wielordzeniowych (przed 2001), co sprawia, że wyniki są niedokładne.
 
 Podczas testowania gotowych narzędzi napotkaliśmy przede wszystkim na
 dwa główne problemy:
@@ -903,8 +900,8 @@ użytkowników w jednym momencie. Obliczane są czasy przeprowadzenia
 pełnej operacji od stworzenia do zakończenia działania działań w
 wątkach. W ten sposób potrafimy prześledzić zachowanie aplikacji w
 reakcji na stałe, duże obciążenie. Skrypt wykonywany jest bezpośrednio z
-poziomu teminala. Przyjmuje jeden parametr - ilość wątków generujących
-zapytania. Pojedyńczy plik audio waży w zależności od czasu trwania
+poziomu terminala. Przyjmuje jeden parametr - ilość wątków generujących
+zapytania. Pojedynczy plik audio waży w zależności od czasu trwania
 utworu, od 5 do 10 megabajtów. W celu wykluczenia działania czynników
 zewnętrznych na relatywny wynik przeprowadzonych testów, postanowiliśmy
 wykonać je na kilka sposobów:
@@ -1064,7 +1061,7 @@ $ riak ping
 \section{Konfiguracja bazy Riak}\label{konfiguracja-bazy-riak}
 
 Konfigurację przeprowadzamy w katalogu w którym wcześniej kompilowaliśmy
-Riaka, korzystając z programu Rebar stworzymy klaster składający się z 5
+Riaka, korzystając z~programu Rebar stworzymy klaster składający się z 5
 węzłów{[}10{]}.
 
 Tworzymy węzły:

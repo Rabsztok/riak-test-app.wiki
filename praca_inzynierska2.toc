@@ -15,32 +15,31 @@
 \contentsline {section}{\numberline {5.2}Obecna architektura}{15}
 \contentsline {section}{\numberline {5.3}Architektura testowa}{15}
 \contentsline {section}{\numberline {5.4}Architektura docelowa}{16}
-\contentsline {chapter}{\numberline {6}Aplikacja testuj\IeC {\k a}ca bazy danych}{17}
-\contentsline {section}{\numberline {6.1}Za\IeC {\l }o\IeC {\.z}enia og\IeC {\'o}lne}{17}
-\contentsline {section}{\numberline {6.2}Obs\IeC {\l }uga plik\IeC {\'o}w}{17}
-\contentsline {section}{\numberline {6.3}Architektura}{17}
-\contentsline {section}{\numberline {6.4}Zadania w tle}{19}
-\contentsline {section}{\numberline {6.5}Interfejs u\IeC {\.z}ytkownika}{19}
-\contentsline {section}{\numberline {6.6}Frontend aplikacji}{20}
-\contentsline {chapter}{\numberline {7}Testowanie}{21}
-\contentsline {section}{\numberline {7.1}Problem}{21}
-\contentsline {section}{\numberline {7.2}\IeC {\'S}rodowisko testowe}{21}
-\contentsline {section}{\numberline {7.3}Generowanie zawarto\IeC {\'s}ci}{22}
-\contentsline {section}{\numberline {7.4}Scenariusze testowe}{22}
-\contentsline {section}{\numberline {7.5}Hipoteza}{23}
-\contentsline {section}{\numberline {7.6}Gotowe narz\IeC {\k e}dzia}{24}
-\contentsline {section}{\numberline {7.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{25}
-\contentsline {section}{\numberline {7.8}Wyniki test\IeC {\'o}w}{26}
-\contentsline {section}{\numberline {7.9}Podsumowanie}{27}
-\contentsline {chapter}{\numberline {8}Instalacja oraz konfiguracja}{28}
-\contentsline {section}{\numberline {8.1}Instalacja aplikacji Ruby on Rails}{28}
-\contentsline {section}{\numberline {8.2}Instalacja bazy Riak}{29}
-\contentsline {section}{\numberline {8.3}Konfiguracja bazy Riak}{29}
-\contentsline {section}{\numberline {8.4}Tworzenie klastra}{30}
-\contentsline {section}{\numberline {8.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{30}
-\contentsline {section}{\numberline {8.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{30}
-\contentsline {section}{\numberline {8.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{31}
-\contentsline {chapter}{\numberline {9}Podsumowanie i wnioski}{32}
-\contentsline {section}{\numberline {9.1}Podsumowanie}{32}
-\contentsline {section}{\numberline {9.2}Wnioski}{33}
-\contentsline {chapter}{\numberline {10}Bibliografia}{34}
+\contentsline {section}{\numberline {5.5}Za\IeC {\l }o\IeC {\.z}enia og\IeC {\'o}lne}{17}
+\contentsline {section}{\numberline {5.6}Obs\IeC {\l }uga plik\IeC {\'o}w}{17}
+\contentsline {section}{\numberline {5.7}Architektura}{17}
+\contentsline {section}{\numberline {5.8}Zadania w tle}{19}
+\contentsline {section}{\numberline {5.9}Interfejs u\IeC {\.z}ytkownika}{19}
+\contentsline {section}{\numberline {5.10}Frontend aplikacji}{19}
+\contentsline {chapter}{\numberline {6}Testowanie}{21}
+\contentsline {section}{\numberline {6.1}Problem}{21}
+\contentsline {section}{\numberline {6.2}\IeC {\'S}rodowisko testowe}{21}
+\contentsline {section}{\numberline {6.3}Generowanie zawarto\IeC {\'s}ci}{22}
+\contentsline {section}{\numberline {6.4}Scenariusze testowe}{22}
+\contentsline {section}{\numberline {6.5}Hipoteza}{23}
+\contentsline {section}{\numberline {6.6}Gotowe narz\IeC {\k e}dzia}{24}
+\contentsline {section}{\numberline {6.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{25}
+\contentsline {section}{\numberline {6.8}Wyniki test\IeC {\'o}w}{26}
+\contentsline {section}{\numberline {6.9}Podsumowanie}{27}
+\contentsline {chapter}{\numberline {7}Instalacja oraz konfiguracja}{28}
+\contentsline {section}{\numberline {7.1}Instalacja aplikacji Ruby on Rails}{28}
+\contentsline {section}{\numberline {7.2}Instalacja bazy Riak}{29}
+\contentsline {section}{\numberline {7.3}Konfiguracja bazy Riak}{29}
+\contentsline {section}{\numberline {7.4}Tworzenie klastra}{30}
+\contentsline {section}{\numberline {7.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{30}
+\contentsline {section}{\numberline {7.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{30}
+\contentsline {section}{\numberline {7.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{31}
+\contentsline {chapter}{\numberline {8}Podsumowanie i wnioski}{32}
+\contentsline {section}{\numberline {8.1}Podsumowanie}{32}
+\contentsline {section}{\numberline {8.2}Wnioski}{33}
+\contentsline {chapter}{\numberline {9}Bibliografia}{34}
