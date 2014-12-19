@@ -35,24 +35,6 @@
 	breaklines=true
 }
 
-\makeatletter
-\def\@makechapterhead#1{%
-  \vspace*{30\p@}%
-  {\parindent \z@ \raggedright \normalfont
-    \interlinepenalty\@M
-    \Huge \bfseries #1\par\nobreak
-    \vskip 20\p@
-  }}
-\def\@makeschapterhead#1{%
-  \vspace*{30\p@}%
-  {\parindent \z@ \raggedright
-    \normalfont
-    \interlinepenalty\@M
-    \Huge \bfseries  #1\par\nobreak
-    \vskip 20\p@
-  }}
-\makeatother
-
 \setkeys{Gin}{width=\linewidth}
 
 \author{Maciej Walusiak, Paweł Drożański}
@@ -87,6 +69,10 @@ naszych najbliższych za cierpliwość i wsparcie w dążeniu do celu.}
 
 \setlength{\cftsecnumwidth}{10mm}
 
+\begin{document}
+\titlepages
+\tableofcontents
+\clearpage
 \chapter{Wstęp}\label{wstux119p}
 
 Dzisiejszy internet stawia przed dostawcami usług sieciowych o wiele
@@ -153,18 +139,19 @@ Maciej Walusiak:
 \item
   utworzenie aplikacji Ruby on Rails wraz z integracją baz danych;
 \item
-  zaprojektowanie i skonfigurowanie baz danych;
+  zaprojektowanie i skonfiguracja baz danych;
 \item
-  organizacja pracy poprzez utworzenie projektu na platformie github
-  oraz trello;
+  Utworzenie skryptu generującego pliki testowe;
 \item
-  literatura;
+  organizacja pracy na platformie github oraz trello;
 \item
-  architektura;
+  opisanie architektury systemu;
 \item
-  instalacja i konfiguracja;
+  opisanie aplikacji testującej bazy danych;
 \item
-  podsumowanie i wnioski.
+  opisanie instalacji i konfiguracji;
+\item
+  opisanie podsumowania i wniosków.
 \end{itemize}
 
 Paweł Drożański:
@@ -185,15 +172,13 @@ Paweł Drożański:
 \item
   skład pracy;
 \item
-  literatura;
+  opisanie organizacji pracy;
 \item
-  geneza problemu;
+  opisanie genezy problemu;
 \item
-  podstawy teoretyczne;
+  opisianie podstaw teoretycznych;
 \item
-  aplikacja testująca bazy danych;
-\item
-  testowanie.
+  opisanie testowania
 \end{itemize}
 
 \section{Użyte narzędzia}\label{uux17cyte-narzux119dzia}
@@ -289,8 +274,7 @@ i Riak:
   świecie, z których 2.5 mln użytkowników produkuje 300 milionów minut
   materiałów wideo każdego dnia i 1000 wiadomości na sekundę){[}3{]},
 \item
-  Superfeedr -- dostarcza API do odczytu
-  danych RSS w czasie
+  Superfeedr -- dostarcza API do odczytu danych RSS w czasie
   rzeczywistym (23 miliardy wiadomości, milion wiadomości publikowanych
   codziennie i 6 wezłów w klastrze){[}4{]}.
 \end{itemize}
@@ -701,7 +685,7 @@ wywołania polecenia w powłoce UNIX:
 
 Polecenie to przekazuje wygenerowany tekst do syntezatora mowy espeak.
 Opcja \textbf{-s} odwołuje się do prędkości z jaką wyczytywany jest
-tekst przez lektora, natomiast \textbf{-\/-stdout} powoduje
+tekst przez lektora, natomiast \textbf{-{}-stdout} powoduje
 przekierowanie wyjścia z~programu do powłoki systemu. Polecenie jest
 tworzone w oparciu o dwie zmienne aplikacji. \textbf{lyrics} oznacza
 wygenerowany wcześniej tekst utworu, \textbf{file.path} ścieżkę do
@@ -1008,33 +992,42 @@ pracy.
 \chapter{Instalacja oraz
 konfiguracja}\label{instalacja-oraz-konfiguracja}
 
+Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu.
+
 \section{Instalacja aplikacji Ruby on
 Rails}\label{instalacja-aplikacji-ruby-on-rails}
 
-W katalogu głównym aplikacji, uruchamiamy następujące polecenie,
-aby automatycznie pobrać i zainstalować  brakujące biblioteki:
+Najpierw musimy utworzyć aplikację przy użyciu polecenia \textbf{rails}:
 
 \begin{verbatim}
-$ bundle install
+$ rails new 8MerchThesisApplication
 \end{verbatim}
 
-Kolejnymi krokami będą konfiguracja połączeń z bazami danych.
-Wprowadzamy własną konfigurację w pliku \textbf{config/database.yml}
-w przypadku bazy MySQL, \textbf{config/ripple.yml} dla Riak, oraz \textbf{config/mongoid.yml} dla MongoDB.
-Każdy plik konfiguracyjny posiada skojarzony oraz wersjonowany plik tekstowy o rozszerzeniu \textbf{.sample},
-który zawiera przykładową konfigurację do wykorzystania jako referencja.
-Posiadając poprawnie skonfigurowany dostęp do baz danych, należy stworzyć odpowiednie tabele bazy MySQL stosując komendę:
+Polecenie to stworzy nam bazową aplikację. Kolejnymi krokami będą
+konfiguracja bazy danych, oraz utworzenie szkieletu klas. Plik
+konfiguracyjny do bazy danych \textbf{database.yml} wygląda następująco:
+
+development: adapter: mysql2 database: riak-benchmark encoding: utf8
+username: root password: host: localhost test: adapter: mysql2 database:
+riak-benchmark-test encoding: utf8 username: root password: host:
+localhost
+
+production: adapter: mysql2 database: riak-benchmark encoding: utf8
+username: root password: host: localhost
+
+Następnie trzeba utworzyć modele, kontrolery i widoki dla poszczególnych
+baz danych:
 
 \begin{verbatim}
-$ rake db:migrate
+$ rails generate scaffold MysqlAudio name:string attachment:string
+$ rails generate scaffold RiakAudio name:string attachment:string
+$ rails generate scaffold MongodbAudio name:string attachment:string
 \end{verbatim}
 
-Aplikacja w tym momencie jest skonfigurowana oraz gotowa do użycia.
-Pozostaje jedynie ją uruchomić, korzystając z polecenia:
-
-\begin{verbatim}
-$ rails server
-\end{verbatim}
+Polecenia \textbf{rails generate scaffold ModelName} utworzy nam klasy
+dla każdej z warstw wzorca MVC. Generator rusztowania (scaffold) jest
+dostarczany przez bibliotekę Ruby On Rails, co w znaczny sposób
+upraszcza tworzenie aplikacji na początkowym jej etapie.
 
 \section{Instalacja bazy Riak}\label{instalacja-bazy-riak}
 
