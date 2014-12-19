@@ -34,7 +34,7 @@
 \contentsline {section}{\numberline {7.1}Instalacja aplikacji Ruby on Rails}{28}
 \contentsline {section}{\numberline {7.2}Instalacja bazy Riak}{28}
 \contentsline {section}{\numberline {7.3}Konfiguracja bazy Riak}{29}
-\contentsline {section}{\numberline {7.4}Tworzenie klastra}{30}
+\contentsline {section}{\numberline {7.4}Tworzenie klastra}{29}
 \contentsline {section}{\numberline {7.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{30}
 \contentsline {section}{\numberline {7.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{30}
 \contentsline {section}{\numberline {7.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{31}
