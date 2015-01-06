@@ -7,6 +7,8 @@
 \usepackage[parfill]{parskip}
 \lstloadlanguages{TeX}
 \usepackage{tikz}
+\usepackage{longtable}
+\usepackage{booktabs}
 
 \let\cleardoublepage\clearpage
 
@@ -102,21 +104,21 @@ porównanie tego rozwiązania z innymi silnikami baz danych. Część opisowa
 będzie zawierała opis użytego języka programowania, baz danych oraz
 biblioteki.
 
-W rozdziale 1 opisana zastała organizacja pracy, z wyszczególnieniem
-prac każdego z autorów. W rozdziale 2 opisujemy genezę problemu oraz
+W rozdziale 2 opisana zastała organizacja pracy, z wyszczególnieniem
+prac każdego z autorów. W rozdziale 3 opisujemy genezę problemu oraz
 stawiamy wymagania rozwiązaniu, które jest celem poniższej pracy
-inżynierskiej. Rozdział 3 zawiera opis teoretyczny języka Ruby,
+inżynierskiej. Rozdział 4 zawiera opis teoretyczny języka Ruby,
 wykorzystanych baz danych i bibliotek oraz rozwiązań programowych i
-sprzętowych użytych w pracy. W rozdziale 4 opisujemy obecną, testową i
-docelową architekturę użytą w pracy inżynierskiej. W rozdziale 5
-opisujemy aplikację~testującą bazy danych. Przedstawiamy algorytm
+sprzętowych użytych w pracy. W rozdziale 5 opisujemy obecną, testową i
+docelową architekturę użytą w pracy inżynierskiej. W rozdziale 6
+opisujemy aplikację testującą bazy danych. Przedstawiamy algorytm
 generowania plików muzycznych do testów, procesowania zadań w tle oraz
-opisujemy interfejs użytkownika. Rozdział 6 poświęcony jest testom.
+opisujemy interfejs użytkownika. Rozdział 7 poświęcony jest testom.
 Opisujemy środowisko testowe, scenariusze, rodzaje testów. Część
 rozdziału poświęcamy opisom dostępnych narzędzi do testowania aplikacji
-sieciowych. Rozdział zamykają wyniki testów. W rozdziale 7 przedstawiamy
-praktyczną~część pracy -- instalacja i konfiguracja bazy Riak,
-tworzenie, oraz operacje na węzłach bazy Riak. W rozdziale 8
+sieciowych. Rozdział zamykają wyniki testów. W rozdziale 8 przedstawiamy
+praktyczną część pracy -- instalacja i konfiguracja bazy Riak,
+tworzenie, oraz operacje na węzłach bazy Riak. W rozdziale 9
 podsumowujemy oraz formułujemy wnioski dotyczące stosowania baz danych
 jako sposób przechowywania plików audio.
 
@@ -886,7 +888,8 @@ działania skryptu jest prosta:
 \item
   Na podstawie gotowej listy adresów URL tworzone są wątki.
 \item
-  Każdy wątek tworzy 100 równoległych żądań `GET' do naszej aplikacji.
+  Każdy wątek odpowiada za pobranie zawartości przechowywanej pod
+  przekazanym adresem URL.
 \item
   Skrypt oczekuje, aż wszystkie wątki skończą działanie.
 \item
@@ -899,11 +902,12 @@ użytkowników w jednym momencie. Obliczane są czasy przeprowadzenia
 pełnej operacji od stworzenia do zakończenia działania działań w
 wątkach. W ten sposób potrafimy prześledzić zachowanie aplikacji w
 reakcji na stałe, duże obciążenie. Skrypt wykonywany jest bezpośrednio z
-poziomu terminala. Przyjmuje jeden parametr - ilość wątków generujących
-zapytania. Pojedynczy plik audio waży w zależności od czasu trwania
-utworu, od 5 do 10 megabajtów. W celu wykluczenia działania czynników
-zewnętrznych na relatywny wynik przeprowadzonych testów, postanowiliśmy
-wykonać je na kilka sposobów:
+poziomu terminala. Przyjmuje dwa parametry - ilość wątków generujących
+zapytania oraz opcjonalnie liczbę zapytań wykonywanych w wątku.
+Pojedynczy plik audio waży w zależności od czasu trwania utworu, od 8 do
+10 megabajtów. W celu wykluczenia działania czynników zewnętrznych na
+relatywny wynik przeprowadzonych testów, postanowiliśmy wykonać je na
+kilka sposobów:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -928,53 +932,55 @@ aplikacji nie został zakłócony pomimo braku odpowiedzi z jednego z
 węzłów. W takim przypadku użytkownicy nie odczują żadnych problemów, co
 daje cenny czas na spokojne naprawienie usterki.
 
-Testy przeprowadzone za pomocą stworzonych przez nas skryptów cechowały
+Testy przeprowadzone za pomocą stworzonego przez nas skryptu cechowały
 się podobnym stosunkiem wydajności we wszystkich wymienionych przez nas
-wyżej przypadkach. Podane zestawienie ukazuje ilość zapytań o pobranie
-pliku audio, obsłużonych poprawnie przez aplikację testową:
+wyżej sytuacjach. W trakcie jednego przebiegu testu pobieranych było 256
+plików audio. Podane zestawienie ukazuje wydajność poszczególnych
+rozwiązań w liczbie pobranych plików na sekundę.
 
-Pliki przechowywane bezpośrednio w systemie plików:
+\begin{longtable}[c]{@{}llll@{}}
+\toprule\addlinespace
+liczba wątków & system plików & mongodb & riak
+\\\addlinespace
+\midrule\endhead
+4 & 22,76 & 13,30 & 14,32
+\\\addlinespace
+8 & 35,01 & 22,76 & 15,75
+\\\addlinespace
+16 & 32,00 & 20,28 & 13,93
+\\\addlinespace
+32 & 49,95 & 14,71 & 14,03
+\\\addlinespace
+64 & 16,27 & 8,95 & 6,90
+\\\addlinespace
+128 & 17,74 & 6,66 & 6,20
+\\\addlinespace
+256 & 18,17 & 5,68 & 7,98
+\\\addlinespace
+\bottomrule
+\end{longtable}
 
-\begin{itemize}
-\itemsep1pt\parskip0pt\parsep0pt
-\item
-  50 wątków -- 836 zapytań na sekundę,
-\item
-  100 wątków -- 566 zapytań na sekundę,
-\item
-  200 wątków -- 30 zapytań na sekundę.
-\end{itemize}
+Jak można zauważyć, zarówno Riak jak i MongoDB posiadają zbliżoną
+wydajność, naturalnie niższą od rozwiązania opierającego się wyłącznie
+na obsłudze plików bezpośrednio z poziomu systemu plików. Pozytywnym
+aspektem tych rozwiązań jest fakt, że pomimo znaczącego wzrostu
+obciążenia w ostatnich testach, ich wydajność utrzymywała się na stałym
+poziomie (Rys. 7.1).
 
-Pliki przechowywane w bazie danych MongoDB:
-
-\begin{itemize}
-\itemsep1pt\parskip0pt\parsep0pt
-\item
-  50 wątków -- 815 zapytań na sekundę,
-\item
-  100 wątków -- 776 zapytań na sekundę,
-\item
-  200 wątków -- 43 zapytań na sekundę.
-\end{itemize}
-
-Pliki przechowywane w bazie danych Riak:
-
-\begin{itemize}
-\itemsep1pt\parskip0pt\parsep0pt
-\item
-  50 wątków -- 796 zapytań na sekundę,
-\item
-  100 wątków -- 773 zapytań na sekundę,
-\item
-  200 wątków -- 10 zapytań na sekundę.
-\end{itemize}
+\begin{figure}[htbp]
+\centering
+\includegraphics{images/wydajnosc.png}
+\caption{Wydajność baz danych}
+\end{figure}
 
 \section{Podsumowanie}\label{podsumowanie}
 
 Przechowywanie danych w bazach danych Riak oraz MongoDB pozwala na
-obsługę większego obciążenia dzięki lepszej skalowalności bazy danych.
-Biorąc pod uwagę wydajność, każde z rozwiązań prezentuje zadowalającą
-wydajność, z delikatną przewagą baz MongoDB oraz Riak.
+obsługę dużego obciążenia dzięki dobrej skalowalności. Biorąc pod uwagę
+wydajność, Bazy danych MongoDB oraz Riak okażą się pomocne przede
+wszystkim gdy obciążenie aplikacji będzie bardzo wysokie. W wypadku
+lekkiego obciążenia, standardowe rozwiązanie problemu dostępu do pliku
+potrafi być niemal dwukrotnie szybsze.
 
 Riak poza zadowalającą wydajnością oferuje także wiele rozwiązań
 ułatwiających zarządzanie bazą plików oraz znacząco zwiększa
@@ -982,12 +988,12 @@ bezpieczeństwo oraz niezawodność dostępu do plików. Mając to na uwadze,
 jesteśmy pewni, że rozwiązanie oparte o wykorzystanie bazy danych Riak
 najlepiej spełnia wymagania projektowe w opisanym przez nas przypadku.
 
-Aplikacja podczas prób obsługi żądań generowanych za pomocą 200 wątków,
-znacząco obniżyła swoją wydajność. Obciążenie procesora nie przekraczało
-poziomu~10\%, co wskazuje że problemem nie jest wydajność procesora.
-Program `iostat' także pokazał wykorzystanie dysku na bardzo niskim
-poziomie. Zamierzamy poświęcić temu zagadnieniu więcej czasu w przyszłej
-pracy.
+Podczas testowania wydajnościowego, Aplikacja pochłaniała niemal
+całkowicie zasoby 8-rdzeniowego procesora. Wykorzystanie pamięci ram nie
+było nadmierne, nie dochodziło także do wycieków pamięci lub sytuacji
+braku dostępu do serwera. Serwer zachowywał się stabilnie oraz
+prawidłowo spełniał wszystkie żądania dostępu podczas każdego przebiegu
+testowego.
 
 \chapter{Instalacja oraz
 konfiguracja}\label{instalacja-oraz-konfiguracja}
@@ -1207,10 +1213,10 @@ niezawodność w stosunku do istniejącej konfiguracji.
 
 Wszystkie nasze wątpliwości dotyczące bezpośredniego przechowywania
 plików w bazie danych zostały rozwiane wraz z otrzymaniem wyników
-przeprowadzonych testów. Bazy danych Riak oraz MongoDB pomimo dodania
-kolejnej warstwy abstrakcji pomiędzy aplikacją a systemem plików,
-oferowały w większości przypadków lepszą wydajność od dotychczas
-zaimplementowanego rozwiązania.
+przeprowadzonych testów. Bazy danych Riak oraz MongoDB nie posiadały tak
+wysokiej wydajności jak dotychczasowe rozwiązanie, lecz zapewniały
+stabilny dostęp do plików z przyzwoitym czasem dostępu do każdego z
+nich.
 
 Co więcej, wszystkie zalety systemu Riak, które poddaliśmy testom,
 zaprezentowały się znakomicie. Podczas symulacji awarii jednego z
@@ -1232,13 +1238,18 @@ projektu.
 Według nas, baza danych Riak jest godnym polecenia rozwiązaniem dla
 programistów pragnących stworzyć własną architekturę chmurową. Jeżeli
 rozmiar danych nie przekroczy pojemności dostępnej dla jednej maszyny,
-użycie MongoDB również może być dobrym wyborem. Baza ta zachowywała się
-najlepiej w testach wydajnościowych oraz jest łatwa w konfiguracji.
-Standardowe rozwiązanie oparte na przechowywaniu plików poza bazą
-danych, powinno być stosowane jedynie, gdy przechowywane pliki nie są
-witalną częścią aplikacji.
-
-\chapter{Bibliografia}\label{bibliografia}
+najlepszym rozwiązaniem będzie serwowanie plików bezpośrednio z poziomu
+systemu plików. Podobna sytuacja dotyczy też sytuacji, gdzie czas
+dostępu do pliku jest niezmiernie ważny i powinien być jak najniższy,
+ponieważ rozwiązania bazodanowe oferowały narzut wydajnościowy, związany
+z dodaniem kolejnej warstwy abstrakcji. Baza danych Riak okazuje się
+niezwykle przydatna dopiero w wypadku natrafienia na granicę pojemności
+serwera przechowywującego pliki. Zainwestowanie w skalowalność tego typu
+bazy danych może być także trafnym rozwiązaniem jeśli przechowywanie i
+serwowanie plików jest witalną częścią aplikacji. Bezpieczeństwo
+związane z możliwością dowolnego rozszerzania pojemności klastrów Riak
+oraz niezawodność wynikająca z redundancji danych sprawiają, że tego
+typu rozwiązanie jest w tym wypadku niezmiernie pomocne. \# Bibliografia
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}

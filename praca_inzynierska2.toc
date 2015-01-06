@@ -21,7 +21,7 @@
 \contentsline {section}{\numberline {6.3}Architektura}{17}
 \contentsline {section}{\numberline {6.4}Zadania w tle}{19}
 \contentsline {section}{\numberline {6.5}Interfejs u\IeC {\.z}ytkownika}{19}
-\contentsline {section}{\numberline {6.6}Frontend aplikacji}{20}
+\contentsline {section}{\numberline {6.6}Frontend aplikacji}{19}
 \contentsline {chapter}{\numberline {7}Testowanie}{21}
 \contentsline {section}{\numberline {7.1}Problem}{21}
 \contentsline {section}{\numberline {7.2}\IeC {\'S}rodowisko testowe}{21}
@@ -43,4 +43,3 @@
 \contentsline {chapter}{\numberline {9}Podsumowanie i wnioski}{32}
 \contentsline {section}{\numberline {9.1}Podsumowanie}{32}
 \contentsline {section}{\numberline {9.2}Wnioski}{33}
-\contentsline {chapter}{\numberline {10}Bibliografia}{34}
