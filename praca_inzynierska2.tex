@@ -65,9 +65,9 @@
 \faculty{Wydział Elektrotechniki, Automatyki,\protect\\[-1mm] Informatyki i Inżynierii Biomedycznej}
 %\faculty{Faculty of Electrical Engineering, Automatics, Computer Science and Biomedical Engineering}
 
-\acknowledgements{Serderczne dziękujemy dr.\ inż.\ Igorowi Wojnickiemu za
-poświęcony czas oraz wskazówki merytoryczne. \\ \\ Szczególne podziękowania dla
-naszych najbliższych za cierpliwość i wsparcie w dążeniu do celu.}
+\acknowledgements{Serdercznie dziękujemy dr. inż. Igorowi \mbox{Wojnickiemu} za
+poświęcony czas oraz \mbox{wskazówki} merytoryczne. \\ \\ Szczególne podziękowania dla
+naszych \mbox{najbliższych} za cierpliwość i wsparcie \mbox{w dążeniu} do celu.}
 
 \setlength{\cftsecnumwidth}{10mm}
 
@@ -110,15 +110,15 @@ stawiamy wymagania rozwiązaniu, które jest celem poniższej pracy
 inżynierskiej. Rozdział 4 zawiera opis teoretyczny języka Ruby,
 wykorzystanych baz danych i bibliotek oraz rozwiązań programowych i
 sprzętowych użytych w pracy. W rozdziale 5 opisujemy obecną, testową i
-docelową architekturę użytą w pracy inżynierskiej. W rozdziale 6
-opisujemy aplikację testującą bazy danych. Przedstawiamy algorytm
+docelową architekturę użytą w pracy inżynierskiej. W rozdziale 6 opisana
+została aplikacja testująca bazy danych. Przedstawiamy algorytm
 generowania plików muzycznych do testów, procesowania zadań w tle oraz
 opisujemy interfejs użytkownika. Rozdział 7 poświęcony jest testom.
 Opisujemy środowisko testowe, scenariusze, rodzaje testów. Część
 rozdziału poświęcamy opisom dostępnych narzędzi do testowania aplikacji
 sieciowych. Rozdział zamykają wyniki testów. W rozdziale 8 przedstawiamy
 praktyczną część pracy -- instalacja i konfiguracja bazy Riak,
-tworzenie, oraz operacje na węzłach bazy Riak. W rozdziale 9
+tworzenie, oraz operacje na węzłach bazy Riak. W~rozdziale 9
 podsumowujemy oraz formułujemy wnioski dotyczące stosowania baz danych
 jako sposób przechowywania plików audio.
 
@@ -196,7 +196,7 @@ Od początku projektu postęp naszej pracy śledziliśmy korzystając z
 platformy Trello, pozwalało to w~prosty i klarowny sposób śledzić
 stopień zaawansowania prac w trakcie trwania projektu.
 
-\chapter{Geneza Problemu}\label{geneza-problemu}
+\chapter{Geneza problemu}\label{geneza-problemu}
 
 \section{Opis platformy 8Merch.com}\label{opis-platformy-8merch.com}
 
@@ -275,7 +275,7 @@ i Riak:
 \item
   ooVoo -- webinaria przez sieć (85 mln unikalnych użytkowników na
   świecie, z których 2.5 mln użytkowników produkuje 300 milionów minut
-  materiałów wideo każdego dnia i 1000 wiadomości na sekundę){[}3{]},
+  materiałów wideo każdego dnia i 1000 wiadomości na sekundę){[}3{]}.
 \item
   Superfeedr -- dostarcza API do odczytu danych RSS w czasie
   rzeczywistym (23 miliardy wiadomości, milion wiadomości publikowanych
@@ -290,11 +290,11 @@ Riak jest rozproszoną, otwartą bazą danych napisaną w języku Erlang.
 Został on stworzony z myślą o~zapewnieniu możliwie najwyższej
 dostępności do danych. Możliwe jest to dzięki architekturze klastrów --
 gdy jeden z połączonych ze sobą węzłów przechowujących dane przestanie
-odpowiadać, użytkownik uzyska te same dane, z jednego z pozostałych
-węzłów klastra. Klaster, to zbiór węzłów współdzielących ze sobą ten sam
-zbiór danych. Węzeł to pojedyncza kopia bazy danych, połączone ze sobą w
-klaster są wobec siebie równe i niezależne. Ta jednorodność stanowi
-podwaliny skalowalności i niezawodności bazy Riak.
+odpowiadać, użytkownik uzyska te same dane z jednego z pozostałych
+węzłów klastra. Klaster to zbiór węzłów współdzielących ze sobą ten sam
+zbiór danych. Węzeł to pojedyncza kopia bazy danych. Węzły połączone ze
+sobą w klaster są wobec siebie równe i niezależne. Ta jednorodność
+stanowi podwaliny skalowalności i niezawodności bazy Riak.
 
 Używa on prostego modelu klucz/wartość do przechowywania obiektów. Można
 w niej przechowywać zarówno tekst jak i pliki.
@@ -311,7 +311,7 @@ Baza danych cechuje się przede wszystkim{[}5{]}:
   zostaną utracone w wypadku fizycznej awarii części węzłów,
 \item
   prostotą rozbudowy -- dodanie kolejnej maszyny z węzłem bazy danych do
-  klastra Riak jest niezwykle proste.
+  klastra Riak jest niezwykle proste,
 \item
   skalowalnością -- Riak automatycznie dystrybuuje dane w utworzonym
   klastrze, utrzymując niemal liniowy przyrost wydajności wraz ze
@@ -324,7 +324,7 @@ Ruby on Rails to otwarty framework webowy, stworzony w oparciu o język
 skryptowy Ruby oraz architekturę MVC. Dzięki intensywnemu rozwojowi
 bibliotek dostępnych na wolnych licencjach, Ruby on Rails oferuje
 wsparcie dla niemal każdego rodzaju aplikacji internetowych. Z
-powodzeniem można w nim tworzyć nie tylko serwisy internetowe, lecz
+powodzeniem można w~nim tworzyć nie tylko serwisy internetowe, lecz
 także zaplecze dla aplikacji mobilnych, czy aplikacje SASS. Framework
 ten jest obecnie jednym z wiodących narzędzi do tworzenia aplikacji
 internetowych oraz główną siłą napędową samego języka Ruby. Jego główne
@@ -333,11 +333,11 @@ założenia to:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  szybkość i łatwość pisania kodu,
+  szybkość i łatwość pisania kodu;
 \item
   zgodność z wieloma konwencjami, takimi jak reguła DRY - ``Don't repeat
   yourself'' czy ``Convention over Configuration'', zachęcającej do
-  użycia gotowych, zalecanych wzorców,
+  użycia gotowych i zalecanych wzorców;
 \item
   korzystanie z gotowych rozwiązań w postaci Gemów -- bibliotek języka
   Ruby.
@@ -345,31 +345,52 @@ założenia to:
 
 Główną zaletą Ruby on Rails jest prostota w rozszerzaniu aplikacji o
 dodatkowe, gotowe komponenty i~narzędzia. Wystarczy zdefiniować listę
-Gemów z których chcemy skorzystać w aplikacji w pliku konfiguracyjnym
-Gemfile, a następnie uruchomić narzędzie Bundler, które automatycznie
-pobierze wszelkie niezbędne paczki oprogramowania.
+Gemów, z których chcemy skorzystać w aplikacji w pliku konfiguracyjnym
+Gemfile. Następnie należy uruchomić narzędzie Bundler, które
+automatycznie pobierze wszelkie niezbędne paczki oprogramowania.
 
 Do komunikacji z bazą danych, domyślnie wykorzystywany jest ActiveRecord
--- mechanizm ORM (Object-Relational Mapping), który dostarcza jednorodny
+-- mechanizm ORM (Object-Relational Mapping). Dostarcza on jednorodny
 interfejs komunikacji z bazami danych poprzez modele -- obiekty
 reprezentujące zasoby przechowywane w bazie danych. Ciekawym
 rozwiązaniem w ActiveRecord jest także mechanizm migracji. Bazę danych
-tworzy się z pomocą tak zwanych migracji -- pojedynczych zbiorów poleceń
-modyfikujących strukturę bazy danych, które wykonywane sekwencyjnie
-doprowadzają do utworzenia lub zaktualizowania bazy danych. Mechanizm
-tego typu pozwala w prosty sposób cofnąć niepożądane zmiany w bazie
-danych w razie konieczności oraz gwarantuje, że baza danych użyta przez
-aplikację jest zawsze aktualna i zgodna z założeniami programisty.
+tworzy się za pomocą tak zwanych migracji -- pojedynczych zbiorów
+poleceń modyfikujących strukturę bazy danych. Migracje wykonywane są
+sekwencyjnie i doprowadzają do utworzenia lub zaktualizowania bazy
+danych. Mechanizm tego typu pozwala w prosty sposób cofnąć niepożądane
+zmiany w bazie danych w razie konieczności. Gwarantuje też, że baza
+danych użyta przez aplikację jest zawsze aktualna i zgodna z założeniami
+programisty.
 
 \section{LXC}\label{lxc}
 
-Kontenery LXC (LinuX Containers), są lekką metodą wirtualizacji. W
+Kontenery LXC (LinuX Containers) są lekką metodą wirtualizacji. W
 przeciwieństwie do pełnej wirtualizacji jak w przypadku użycia VMware,
 LXC korzysta z tego samego systemu na którym jest uruchomiony oraz nie
 emuluje sprzętu. Rozwiązanie to pozwala na utworzenie wielu izolowanych
 instancji systemu, mogących różnić się przeznaczeniem, konfiguracją lub
 zainstalowanym oprogramowaniem. Technologia ta pozwala także na użycie
 tego samego kontenera na różnych maszynach.
+
+\section{REST}\label{rest}
+
+Wzorzec architektoniczny REST (Representational State Transfer) używany
+jest w aplikacjach sieciowych. REST łączy dwie maszyny za pomocą
+protokołu HTTP{[}6{]}. Framework Ruby on Rails pozwala za~pomocą
+routingu definiować interfejsy REST. Routing mapuje metody HTTP na akcje
+kontrolera:
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  metoda GET -- akcje index, new, edit;
+\item
+  metoda POST -- akcja create;
+\item
+  metody PATCH i PUT -- akcja update;
+\item
+  metoda DELETE -- akcja destroy.
+\end{itemize}
 
 \chapter{Architektura serwera}\label{architektura-serwera}
 
@@ -379,7 +400,7 @@ oraz platformą docelową.
 
 \section{Specyfikacja sprzętowa}\label{specyfikacja-sprzux119towa}
 
-Serwer dedykowany Hetzner EX40 z systemem operacyjnym Debian 7 wheezy.
+Serwer dedykowany Hetzner EX40 z systemem operacyjnym Debian 7 Wheezy.
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
@@ -398,10 +419,11 @@ Serwer dedykowany Hetzner EX40 z systemem operacyjnym Debian 7 wheezy.
 Aplikacja Ruby on Rails obsługująca system sklepów 8Merch.com jest
 umiejscowiona w izolowanym kontenerze LXC (Linux Container). LXC jest
 metodą wirtualizacji pozwalającą na uruchomienie wielu instancji
-systemów linuksowych na jednym fizycznym hoście. Kontener ten posiada
-zamontowany system plików zawierający pliki dźwiękowe udostępniane
-następnie przez aplikację jej użytkownikom. Pliki te są także cyklicznie
-archiwizowane z pomocą programu Rsync na dysku serwera zastępczego.
+systemów linuksowych na jednym fizycznym hoście. Kontener posiada
+zamontowany system plików zawierający pliki dźwiękowe. Pliki te
+udostępniane są jej użytkownikom przez aplikację. Pliki dźwiękowe są
+także cyklicznie archiwizowane za pomocą programu Rsync na dysku serwera
+zastępczego.
 
 \section{Architektura testowa}\label{architektura-testowa}
 
@@ -444,8 +466,8 @@ operacyjny serwera oraz przejrzystość architektury.
 
 \section{Architektura docelowa}\label{architektura-docelowa}
 
-Kontener z bazą danych spełniającą najlepiej nasze oczekiwania,
-pozostanie na serwerze. Pozostałe dwa kontenery zostaną usunięte a
+Kontener z bazą danych spełniającą najlepiej nasze oczekiwania
+pozostanie na serwerze. Pozostałe dwa kontenery zostaną usunięte, a
 zwolnione przez nie miejsce na dysku twardym zostanie przydzielone
 wybranej bazie danych.
 
@@ -455,44 +477,43 @@ danych}\label{aplikacja-testujux105ca-bazy-danych}
 \section{Założenia ogólne}\label{zaux142oux17cenia-oguxf3lne}
 
 Stworzony przez nas test składa się z aplikacji napisanej w Ruby On
-Rails, posiadającej interfejs pozwalający przeglądać, odsłuchiwać oraz
-pobierać pliki audio (Rys. 5.2). Aplikacja zbudowana została
+Rails. Aplikacja oosiada interfejs pozwalający przeglądać, odsłuchiwać
+oraz pobierać pliki audio (Rys. 5.2). Aplikacja zbudowana została
 w~standardzie REST, posiada ona trzy zasoby reprezentujące pliki audio,
 każdy odpowiadający odrębnej metodzie ich przechowywania:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  MysqlAudio -- Pliki, do których dostęp jest realizowany poprzez
+  MysqlAudio -- pliki, do których dostęp jest realizowany poprzez
   pobranie ścieżki pliku bezpośrednio z rekordu w bazie MySQL;
 \item
-  RiakAudio -- Pliki przechowywane bezpośrednio w bazie danych Riak,
+  RiakAudio -- pliki przechowywane bezpośrednio w bazie danych Riak,
   klucz do zasobu otrzymujemy poprzez odpytanie rekordu w bazie MySQL;
 \item
-  MongodbAudio -- Pliki przechowywane bezpośrednio w bazie danych
+  MongodbAudio -- pliki przechowywane bezpośrednio w bazie danych
   MongoDB, podobnie jak w~Riak, klucz do zasobu otrzymujemy z rekordu
   MySQL.
 \end{itemize}
 
 \section{Obsługa plików}\label{obsux142uga-plikuxf3w}
 
-Za obsługę wysyłania plików w aplikacji odpowiada gem
-\textbf{Carrierwave}. Jego niezaprzeczalną zaletą jest wsparcie dla
-dużej ilości metod składowania danych, co pozwoliło na ujednolicenie
-metody zapisu plików przez aplikację na serwerze. Każdy typ bazy danych
-posiada Uploader -- warstwę abstrakcji posiadającą konfigurację metody
-wysyłania przypisanego zasobu. Dzięki temu rozwiązaniu istnieje
-możliwość korzystania w pełni z poszczególnych zalet testowanych baz
-danych, jednocześnie udostępniając publicznie jednolite metody dostępu
-do danych.
+Za obsługę wysyłania plików w aplikacji odpowiada gem Carrierwave. Jego
+niezaprzeczalną zaletą jest wsparcie dla dużej ilości metod składowania
+danych. Pozwoliło to na ujednolicenie metody zapisu plików przez
+aplikację na serwerze. Każdy typ bazy danych posiada Uploader -- warstwę
+abstrakcji posiadającą konfigurację metody wysyłania przypisanego
+zasobu. Dzięki temu rozwiązaniu istnieje możliwość korzystania w pełni z
+poszczególnych zalet testowanych baz danych. Jednocześnie udostępnia
+publicznie jednolite metody dostępu do danych.
 
 \section{Architektura}\label{architektura}
 
-Dzięki temu rozwiązaniu możliwym stała się obsługa wszystkich trzech
-modeli danych za pomocą jednego kontrolera. Rozwiązanie to wynika z
-założeń DRY -- zasoby które odzwierciedlają ten sam typ danych zostały
-ujednolicone wprowadzając nowy poziom abstrakcji. Doskonale widać to gdy
-rozpiszemy architekturę aplikacji:
+Dzięki takiej budowie aplikacji możliwa stała się obsługa wszystkich
+trzech modeli danych za pomocą jednego kontrolera. Rozwiązanie to wynika
+z założeń DRY -- zasoby które odzwierciedlają ten sam typ danych zostały
+ujednolicone wprowadzając nowy poziom abstrakcji. Doskonale widać to,
+gdy rozpiszemy architekturę aplikacji:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
@@ -539,15 +560,15 @@ rozpiszemy architekturę aplikacji:
 \end{figure}
 
 Zgodnie z konwencją Don't Repeat Yourself, wszystkie modele zawarte w
-aplikacji korzystają z wspólnego modułu o nazwie Generator, który
-rozszerza je o możliwość generowania unikalnych plików audio. Dzięki
+aplikacji korzystają z wspólnego modułu o nazwie Generator. Rozszerza
+modele o możliwość generowania unikalnych plików audio. Dzięki
 wykorzystaniu dedykowanych gemów integrujących wykorzystane bazy danych
 z ActiveRecord, ograniczyliśmy do minimum zbędny rozrost modeli.
-Aplikacja, głównie ze względu na kompatybilność z architekturą obecną na
-8merch.com, korzysta z bazy MySQL (Rys. 5.3) do przechowywania
+Aplikacja, ze względu na kompatybilność z aktualną architekturą,
+korzysta z bazy MySQL (Rys. 5.3). Baza ta służy do przechowywania
 informacji o ścieżce dostępu do kolejnych plików, gdy dostęp do nich
-odbywa się bezpośrednio, lub klucza dostępu w przypadku przechowania
-plików w bazach NoSQL.
+odbywa się bezpośrednio. Natomiast w bazach NoSQL przechowywane są
+klucze dostępu do plików.
 
 \begin{figure}[htbp]
 \centering
@@ -559,9 +580,9 @@ plików w bazach NoSQL.
 
 Do wykonywania obciążających zadań takich jak testowanie aplikacji, czy
 generowanie plików audio użyliśmy gema \textbf{Sidekiq}. To rozwiązanie,
-oparte o bazę danych Redis, pozwala na kolejkowanie zadań a następnie
-ich asynchroniczne wykonanie w miarę dostępności zasobów obliczeniowych,
-skutkując kilkukrotnym zwiększeniem tempa zapełniania bazy danych
+oparte o bazę danych Redis, pozwala na kolejkowanie zadań. Następnie ich
+asynchroniczne wykonanie w miarę dostępności zasobów obliczeniowych.
+Skutkuje to kilkukrotnym zwiększeniem tempa zapełniania bazy danych
 generowanymi utworami{[}6{]}.
 
 \section{Interfejs użytkownika}\label{interfejs-uux17cytkownika}
@@ -618,10 +639,9 @@ zapasowej. Gdy miejsce na kontenerze do przechowywania danych się
 skończy, potrzebna jest skomplikowana i czasochłonna operacja migracji
 danych na nowy kontener.
 
-Wobec problemów jakie dotyczą obecnej konfiguracji serwerów 8merch.com,
-stoimy przed problemem migracji danych z dysku do bardziej wydajnego,
-stabilnego i łatwego do przenoszenia sposobu przechowywania danych
-muzycznych.
+W wyniki obecnej konfiguracji serwerów 8merch.com, powstał problem
+migracji danych z dysku do bardziej wydajnego, stabilnego i łatwego do
+przenoszenia sposobu przechowywania danych muzycznych.
 
 \section{Środowisko testowe}\label{ux15brodowisko-testowe}
 
@@ -649,19 +669,19 @@ pliku:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Dysponując relatywną ścieżką do pliku, odczytujemy go bezpośrednio z
-  dysku twardego.
+  dysponując relatywną ścieżką do pliku, odczytujemy go bezpośrednio z
+  dysku twardego;
 \item
-  Dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych
-  MongoDB.
+  dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych
+  MongoDB;
 \item
-  Dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych Riak.
+  dysponując kluczem, odczytujemy plik bezpośrednio z bazy danych Riak.
 \end{itemize}
 
 W celu sprawdzenia bezwzględnej wydajności poszczególnych baz danych,
-pliki są umieszczone w bazach MongoDB oraz Riak jako BLOB. Przez
-bezwzględną wydajność rozumiemy, wydajność która nie jest zaburzona
-jednym z poniższych czynników:
+pliki są umieszczone w bazach MongoDB oraz Riak jako BLOB. Bezwzględną
+wydajność to wydajność, która nie jest zaburzona jednym z poniższych
+czynników:
 
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
@@ -673,8 +693,8 @@ jednym z poniższych czynników:
   czas dostępu do interfejsu sieciowego hosta baz.
 \end{itemize}
 
-Generowanie ruchu, oraz odczyt danych z bazy odbywa się w obrębie
-jednego dysku twardego.
+Generowanie ruchu oraz odczyt danych z bazy odbywa się w obrębie jednego
+dysku twardego.
 
 \section{Generowanie zawartości}\label{generowanie-zawartoux15bci}
 
@@ -693,11 +713,20 @@ Polecenie to przekazuje wygenerowany tekst do syntezatora mowy espeak.
 Opcja \textbf{-s} odwołuje się do prędkości z jaką wyczytywany jest
 tekst przez lektora, natomiast \textbf{-\/-stdout} powoduje
 przekierowanie wyjścia z~programu do powłoki systemu. Polecenie jest
-tworzone w oparciu o dwie zmienne aplikacji. \textbf{lyrics} oznacza
-wygenerowany wcześniej tekst utworu, \textbf{file.path} ścieżkę do
-tymczasowego pliku audio w~którym zostanie zapisany utwór. W rezultacie
-wykonania skryptu otrzymujemy obiekt jednego z modeli testowej aplikacji
-wraz z załączonym do niego plikiem audio w formacie wav.
+tworzone w oparciu o dwie zmienne aplikacji:
+
+\begin{itemize}
+\itemsep1pt\parskip0pt\parsep0pt
+\item
+  \textbf{lyrics} oznacza wygenerowany wcześniej tekst utworu,
+\item
+  \textbf{file.path} ścieżkę do tymczasowego pliku audio, w którym
+  zostanie zapisany utwór.
+\end{itemize}
+
+W rezultacie wykonania skryptu otrzymujemy obiekt jednego z modeli
+testowej aplikacji wraz z załączonym do niego plikiem audio w formacie
+wav.
 
 \section{Scenariusze testowe}\label{scenariusze-testowe}
 
@@ -724,12 +753,12 @@ oprogramowanie monitorujące serwery, w celu raportowania ich dostępności
 co może przyspieszyć proces weryfikacji takich przypadków, lecz wciąż
 nie zapobiega problemom wynikającym nawet z powodu bardzo krótkiej
 awarii. W przypadku rozproszonej bazy danych Riak, nie mamy problemu w
-momencie gdy jeden z węzłów przestanie działać. Dzieje się~tak ponieważ
+momencie gdy jeden z~węzłów przestanie działać. Dzieje się~tak ponieważ
 dane ulegają replikacji, to znaczy, że te same dane są przechowywane w
 kilku węzłach naraz, niemalże uniemożliwiając ryzyko ich utraty.
 Sytuację tą symulujemy ręcznie wyłączając jeden z węzłów bazy Riak. Jest
-to odpowiednikiem utraty zasilania w jednym z serwerów. Kolejnym testem
-było przetestowanie jaki wpływ na wydajność całego klastra ma dołączenie
+to odpowiednikiem utraty zasilania w jednym z~serwerów. Kolejnym testem
+było sprawdzenie jaki wpływ na wydajność całego klastra ma dołączenie
 kolejnego węzła do replikacji danych. Sprawdziliśmy także czy w momencie
 włączenia dodatkowego węzła nastąpiło znaczące zaburzenie pracy w
 pozostałych węzłach.
@@ -760,15 +789,15 @@ następujące problemy:
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   zarządzanie plikami będzie o wiele łatwiejsze, ze względu na
-  ujednolicony interfejs do przechowywania plików,
+  ujednolicony interfejs do przechowywania plików;
 \item
-  odporność na utratę danych, przez replikację danych w klastrze Riak,
+  odporność na utratę danych, przez replikację danych w klastrze Riak;
 \item
   lepsza skalowalność w czasie dostępu do plików przy dużym obciążeniu
-  serwera,
+  serwera;
 \item
   lepsze zarządzanie aplikacją, poprzez usunięcie warstwy abstrakcji
-  zarządzającej dostępem do plików na dysku,
+  zarządzającej dostępem do plików na dysku;
 \item
   brak problemu wynikającego z ograniczeń w pojemności dyskowej serwera.
 \end{itemize}
@@ -786,8 +815,8 @@ pracy przedstawimy kilka z nich opisując także ich główne cechy.
 www{[}8{]}. Poddają one serwer dużemu obciążeniu, co pozwala nam
 sprawdzić jak zachowuje się nasza aplikacja w takich warunkach.
 
-\textbf{Siege} to \textbf{jednowątkowa} aplikacja mierząca parametry
-określające jego wydajność. Przykładowe wywołanie z linii komend:
+\textbf{Siege} to jednowątkowa aplikacja mierząca parametry określające
+jego wydajność. Przykładowe wywołanie z linii komend:
 
 \begin{verbatim}
 siege --time=60S http://localhost/strona/
@@ -809,13 +838,13 @@ Gdzie:
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  server=localhost -- oznacza nazwę (host/domena) serwera,
+  server=localhost -- oznacza nazwę (host/domena) serwera;
 \item
-  port=80 -- określa port na jakim serwer działa (80 domyślnie),
+  port=80 -- określa port na jakim serwer działa (80 domyślnie);
 \item
-  uri=/ -- odnośnik w obrębie serwera, który ma być żądany,
+  uri=/ -- odnośnik w obrębie serwera, który ma być żądany;
 \item
-  num-conns=X -- liczbę połączeń jaka zostanie stworzona w czasie testu,
+  num-conns=X -- liczbę połączeń jaka zostanie stworzona w czasie testu;
 \item
   num-calls=Y -- ilość wywołań (żądań) dla każdego połączenia.
 \end{itemize}
@@ -826,11 +855,11 @@ implementacji, która powoduje problemy ze startem aplikacji oraz
 alokacją pamięci. Powoduje to, że istotne dane są pominięte, a wyniki
 zaburzone. Ponieważ dane testowe są bardzo często `intensywnymi', ale
 krótkimi seriami żądań. Niestety HTTPerf wskazał na wydajność odczytu
-jednego adresu na poziomie 24.3 zapytania/s, co zdecydowanie odstaje od
-rzeczywistych rezultatów.
+jednego adresu na poziomie 24.3 zapytań na sekundę, co zdecydowanie
+odstaje od rzeczywistych rezultatów.
 
 \textbf{ApacheBench} wchodzi w skład pakietu \textbf{apache2-utils}
-(Ubuntu/Debian). Program można wywołać z linii komend w następujący
+(Ubuntu/Debian). Program można wywołać z~linii komend w następujący
 sposób:
 
 \begin{verbatim}
@@ -854,11 +883,11 @@ Gdzie:
 Narzędzie ApacheBench jest godne uwagi i proste w użyciu. Niestety
 posiada znaczącą wady w postaci dużego zużycia zasobów oraz braku
 możliwości skorzystania z architektur SMP lub CMP, które korzystają z
-wielowątkowych zarządców. Opcja ``liczba współbieżnych połączeń'', nie
-jest rzeczywistą liczbą współbieżnych połączeń, ponieważ program AB, jak
-i wiele innych, m.in. Siege, używają tylko jednego wątku oraz
-przestarzałego trybu polling. AB został napisany przed erą procesorów
-wielordzeniowych (przed 2001), co sprawia, że wyniki są niedokładne.
+wielowątkowych zarządców. Opcja ``liczba współbieżnych połączeń'' nie
+jest rzeczywistą liczbą współbieżnych połączeń. Program AB jak i wiele
+innych, m.in. Siege, używa tylko jednego wątku oraz przestarzałego trybu
+polling. AB został napisany przed erą procesorów wielordzeniowych (przed
+2001), co sprawia, że wyniki są niedokładne.
 
 Podczas testowania gotowych narzędzi napotkaliśmy przede wszystkim na
 dwa główne problemy:
@@ -988,8 +1017,8 @@ bezpieczeństwo oraz niezawodność dostępu do plików. Mając to na uwadze,
 jesteśmy pewni, że rozwiązanie oparte o wykorzystanie bazy danych Riak
 najlepiej spełnia wymagania projektowe w opisanym przez nas przypadku.
 
-Podczas testowania wydajnościowego, Aplikacja pochłaniała niemal
-całkowicie zasoby 8-rdzeniowego procesora. Wykorzystanie pamięci ram nie
+Podczas testowania wydajnościowego aplikacja pochłaniała niemal
+całkowicie zasoby 8-rdzeniowego procesora. Wykorzystanie pamięci RAM nie
 było nadmierne, nie dochodziło także do wycieków pamięci lub sytuacji
 braku dostępu do serwera. Serwer zachowywał się stabilnie oraz
 prawidłowo spełniał wszystkie żądania dostępu podczas każdego przebiegu
@@ -1159,13 +1188,13 @@ klaster. Po wybraniu dowolnego węzła, trzeba użyć polecenia
 \emph{riak-admin cluster join}, żeby umożliwić dołączenie go do klastra.
 Realizuje się to poprzez dodanie węzła do \emph{planu klastra}{[}11{]}.
 
-Polecenie
+Polecenie:
 
 \begin{verbatim}
 riak-admin cluster join riak@192.168.2.2
 \end{verbatim}
 
-spowoduje wyświetlenie komunikatu następującej treści
+spowoduje wyświetlenie komunikatu następującej treści:
 
 \begin{verbatim}
 Success: staged join request for 'riak@192.168.2.5' to 'riak@192.168.2.2'
@@ -1180,14 +1209,14 @@ klaster}\label{ux142ux105czenie-wux119zux142uxf3w-w-klaster}
 Proces łączenia węzłów w klaster jest złożony z kilku kroków. Po dodaniu
 węzła do planu klastra, przy uzyciu polecenia \emph{riak-admin cluster
 join}, następnym krokiem w tworzeniu klastra jest sprawdzenie planu
-klastra. Realizowane jest to przez polecenie
+klastra. Realizowane jest to przez polecenie:
 
 \begin{verbatim}
 riak-admin cluster plan
 \end{verbatim}
 
 Jeżeli wprowadzony plan jest poprawny, musimy zgłosić zmiany, używając
-polecenia
+polecenia:
 
 \begin{verbatim}
 riak-admin cluster commit
@@ -1204,12 +1233,12 @@ systemie plików, ryzykując przepełnienie dysku twardego oraz powierzając
 bezpieczeństwo danych cyklicznie wykonywanym kopiom zapasowym. Od
 dłuższego czasu, w branżowym środowisku, popularnym zagadnieniem jest
 przechowywanie danych w chmurze. Możemy rozwiązać problem skalowalności
-gotowymi usługami, takimi jak Amazon S3, lub Dropbox. W naszej pracy
-staraliśmy się przekonać, czy istnieje sposób na stworzenie własnej
+gotowymi usługami, takimi jak Amazon S3 lub Dropbox. W naszej pracy
+staraliśmy się sprawdzić, czy istnieje sposób na stworzenie własnej
 architektury, która będzie mogła korzystać z przestrzeni dyskowej
 własnego serwera oraz zaoferuje zarówno możliwość transparentnego
-przechowywania danych na kilku serwerach jednocześnie, jak i większą
-niezawodność w stosunku do istniejącej konfiguracji.
+przechowywania danych na kilku serwerach jednocześnie. Jak również
+większą niezawodność w stosunku do istniejącej konfiguracji.
 
 Wszystkie nasze wątpliwości dotyczące bezpośredniego przechowywania
 plików w bazie danych zostały rozwiane wraz z otrzymaniem wyników
@@ -1240,16 +1269,18 @@ programistów pragnących stworzyć własną architekturę chmurową. Jeżeli
 rozmiar danych nie przekroczy pojemności dostępnej dla jednej maszyny,
 najlepszym rozwiązaniem będzie serwowanie plików bezpośrednio z poziomu
 systemu plików. Podobna sytuacja dotyczy też sytuacji, gdzie czas
-dostępu do pliku jest niezmiernie ważny i powinien być jak najniższy,
+dostępu do pliku jest niezmiernie ważny i~powinien być jak najniższy,
 ponieważ rozwiązania bazodanowe oferowały narzut wydajnościowy, związany
 z dodaniem kolejnej warstwy abstrakcji. Baza danych Riak okazuje się
 niezwykle przydatna dopiero w wypadku natrafienia na granicę pojemności
 serwera przechowywującego pliki. Zainwestowanie w skalowalność tego typu
-bazy danych może być także trafnym rozwiązaniem jeśli przechowywanie i
-serwowanie plików jest witalną częścią aplikacji. Bezpieczeństwo
+bazy danych może być także trafnym rozwiązaniem jeśli przechowywanie
+i~serwowanie plików jest witalną częścią aplikacji. Bezpieczeństwo
 związane z możliwością dowolnego rozszerzania pojemności klastrów Riak
 oraz niezawodność wynikająca z redundancji danych sprawiają, że tego
-typu rozwiązanie jest w tym wypadku niezmiernie pomocne. \# Bibliografia
+typu rozwiązanie jest w tym wypadku niezmiernie pomocne.
+
+\chapter{Bibliografia}\label{bibliografia}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1269,6 +1300,8 @@ typu rozwiązanie jest w tym wypadku niezmiernie pomocne. \# Bibliografia
   http://basho.com/superfeedr-deploys-riak-for-the-cave/
 \item
   Riak \textbar{} Basho Technologies. http://basho.com/riak/
+\item
+  REST - http://rest.elkstein.org/
 \item
   Sidekiq - The Basics
   https://github.com/mperham/sidekiq/wiki/The-Basics

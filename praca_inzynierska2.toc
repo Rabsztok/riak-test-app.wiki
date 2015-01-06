@@ -3,43 +3,45 @@
 \contentsline {chapter}{\numberline {2}Organizacja pracy}{9}
 \contentsline {section}{\numberline {2.1}Podzia\IeC {\l } pracy}{9}
 \contentsline {section}{\numberline {2.2}U\IeC {\.z}yte narz\IeC {\k e}dzia}{10}
-\contentsline {chapter}{\numberline {3}Geneza Problemu}{11}
+\contentsline {chapter}{\numberline {3}Geneza problemu}{11}
 \contentsline {section}{\numberline {3.1}Opis platformy 8Merch.com}{11}
 \contentsline {section}{\numberline {3.2}Przyk\IeC {\l }ady wykorzystania nierelacyjnych baz danych do przechowywania plik\IeC {\'o}w}{12}
 \contentsline {chapter}{\numberline {4}Podstawy teoretyczne}{13}
 \contentsline {section}{\numberline {4.1}Riak}{13}
 \contentsline {section}{\numberline {4.2}Ruby on Rails}{13}
 \contentsline {section}{\numberline {4.3}LXC}{14}
-\contentsline {chapter}{\numberline {5}Architektura serwera}{15}
-\contentsline {section}{\numberline {5.1}Specyfikacja sprz\IeC {\k e}towa}{15}
-\contentsline {section}{\numberline {5.2}Obecna architektura}{15}
-\contentsline {section}{\numberline {5.3}Architektura testowa}{15}
-\contentsline {section}{\numberline {5.4}Architektura docelowa}{16}
-\contentsline {chapter}{\numberline {6}Aplikacja testuj\IeC {\k a}ca bazy danych}{17}
-\contentsline {section}{\numberline {6.1}Za\IeC {\l }o\IeC {\.z}enia og\IeC {\'o}lne}{17}
-\contentsline {section}{\numberline {6.2}Obs\IeC {\l }uga plik\IeC {\'o}w}{17}
-\contentsline {section}{\numberline {6.3}Architektura}{17}
-\contentsline {section}{\numberline {6.4}Zadania w tle}{19}
-\contentsline {section}{\numberline {6.5}Interfejs u\IeC {\.z}ytkownika}{19}
-\contentsline {section}{\numberline {6.6}Frontend aplikacji}{19}
-\contentsline {chapter}{\numberline {7}Testowanie}{21}
-\contentsline {section}{\numberline {7.1}Problem}{21}
-\contentsline {section}{\numberline {7.2}\IeC {\'S}rodowisko testowe}{21}
-\contentsline {section}{\numberline {7.3}Generowanie zawarto\IeC {\'s}ci}{22}
-\contentsline {section}{\numberline {7.4}Scenariusze testowe}{22}
-\contentsline {section}{\numberline {7.5}Hipoteza}{23}
-\contentsline {section}{\numberline {7.6}Gotowe narz\IeC {\k e}dzia}{24}
-\contentsline {section}{\numberline {7.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{25}
-\contentsline {section}{\numberline {7.8}Wyniki test\IeC {\'o}w}{26}
-\contentsline {section}{\numberline {7.9}Podsumowanie}{27}
-\contentsline {chapter}{\numberline {8}Instalacja oraz konfiguracja}{28}
-\contentsline {section}{\numberline {8.1}Instalacja aplikacji Ruby on Rails}{28}
-\contentsline {section}{\numberline {8.2}Instalacja bazy Riak}{29}
-\contentsline {section}{\numberline {8.3}Konfiguracja bazy Riak}{29}
-\contentsline {section}{\numberline {8.4}Tworzenie klastra}{30}
-\contentsline {section}{\numberline {8.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{30}
-\contentsline {section}{\numberline {8.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{31}
-\contentsline {section}{\numberline {8.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{31}
-\contentsline {chapter}{\numberline {9}Podsumowanie i wnioski}{32}
-\contentsline {section}{\numberline {9.1}Podsumowanie}{32}
-\contentsline {section}{\numberline {9.2}Wnioski}{33}
+\contentsline {section}{\numberline {4.4}REST}{14}
+\contentsline {chapter}{\numberline {5}Architektura serwera}{16}
+\contentsline {section}{\numberline {5.1}Specyfikacja sprz\IeC {\k e}towa}{16}
+\contentsline {section}{\numberline {5.2}Obecna architektura}{16}
+\contentsline {section}{\numberline {5.3}Architektura testowa}{16}
+\contentsline {section}{\numberline {5.4}Architektura docelowa}{17}
+\contentsline {chapter}{\numberline {6}Aplikacja testuj\IeC {\k a}ca bazy danych}{18}
+\contentsline {section}{\numberline {6.1}Za\IeC {\l }o\IeC {\.z}enia og\IeC {\'o}lne}{18}
+\contentsline {section}{\numberline {6.2}Obs\IeC {\l }uga plik\IeC {\'o}w}{18}
+\contentsline {section}{\numberline {6.3}Architektura}{18}
+\contentsline {section}{\numberline {6.4}Zadania w tle}{20}
+\contentsline {section}{\numberline {6.5}Interfejs u\IeC {\.z}ytkownika}{20}
+\contentsline {section}{\numberline {6.6}Frontend aplikacji}{20}
+\contentsline {chapter}{\numberline {7}Testowanie}{22}
+\contentsline {section}{\numberline {7.1}Problem}{22}
+\contentsline {section}{\numberline {7.2}\IeC {\'S}rodowisko testowe}{22}
+\contentsline {section}{\numberline {7.3}Generowanie zawarto\IeC {\'s}ci}{23}
+\contentsline {section}{\numberline {7.4}Scenariusze testowe}{24}
+\contentsline {section}{\numberline {7.5}Hipoteza}{24}
+\contentsline {section}{\numberline {7.6}Gotowe narz\IeC {\k e}dzia}{25}
+\contentsline {section}{\numberline {7.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{26}
+\contentsline {section}{\numberline {7.8}Wyniki test\IeC {\'o}w}{27}
+\contentsline {section}{\numberline {7.9}Podsumowanie}{28}
+\contentsline {chapter}{\numberline {8}Instalacja oraz konfiguracja}{29}
+\contentsline {section}{\numberline {8.1}Instalacja aplikacji Ruby on Rails}{29}
+\contentsline {section}{\numberline {8.2}Instalacja bazy Riak}{30}
+\contentsline {section}{\numberline {8.3}Konfiguracja bazy Riak}{30}
+\contentsline {section}{\numberline {8.4}Tworzenie klastra}{31}
+\contentsline {section}{\numberline {8.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{31}
+\contentsline {section}{\numberline {8.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{32}
+\contentsline {section}{\numberline {8.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{32}
+\contentsline {chapter}{\numberline {9}Podsumowanie i wnioski}{33}
+\contentsline {section}{\numberline {9.1}Podsumowanie}{33}
+\contentsline {section}{\numberline {9.2}Wnioski}{34}
+\contentsline {chapter}{\numberline {10}Bibliografia}{35}
