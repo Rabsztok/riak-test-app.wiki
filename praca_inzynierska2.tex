@@ -73,7 +73,6 @@ naszych najbliższych za cierpliwość i wsparcie w dążeniu do celu.}
 \titlepages
 \tableofcontents
 \clearpage
-
 \chapter{Wstęp}\label{wstux119p}
 
 Dzisiejszy internet stawia przed dostawcami usług sieciowych o wiele
@@ -140,18 +139,19 @@ Maciej Walusiak:
 \item
   utworzenie aplikacji Ruby on Rails wraz z integracją baz danych;
 \item
-  zaprojektowanie i skonfigurowanie baz danych;
+  zaprojektowanie i skonfiguracja baz danych;
 \item
-  organizacja pracy poprzez utworzenie projektu na platformie github
-  oraz trello;
+  Utworzenie skryptu generującego pliki testowe;
 \item
-  literatura;
+  organizacja pracy na platformie github oraz trello;
 \item
-  architektura;
+  opisanie architektury systemu;
 \item
-  instalacja i konfiguracja;
+  opisanie aplikacji testującej bazy danych;
 \item
-  podsumowanie i wnioski.
+  opisanie instalacji i konfiguracji;
+\item
+  opisanie podsumowania i wniosków.
 \end{itemize}
 
 Paweł Drożański:
@@ -172,15 +172,13 @@ Paweł Drożański:
 \item
   skład pracy;
 \item
-  literatura;
+  opisanie organizacji pracy;
 \item
-  geneza problemu;
+  opisanie genezy problemu;
 \item
-  podstawy teoretyczne;
+  opisianie podstaw teoretycznych;
 \item
-  aplikacja testująca bazy danych;
-\item
-  testowanie.
+  opisanie testowania
 \end{itemize}
 
 \section{Użyte narzędzia}\label{uux17cyte-narzux119dzia}
@@ -276,8 +274,7 @@ i Riak:
   świecie, z których 2.5 mln użytkowników produkuje 300 milionów minut
   materiałów wideo każdego dnia i 1000 wiadomości na sekundę){[}3{]},
 \item
-  Superfeedr -- dostarcza API do odczytu
-  danych RSS w czasie
+  Superfeedr -- dostarcza API do odczytu danych RSS w czasie
   rzeczywistym (23 miliardy wiadomości, milion wiadomości publikowanych
   codziennie i 6 wezłów w klastrze){[}4{]}.
 \end{itemize}
@@ -320,10 +317,10 @@ Baza danych cechuje się przede wszystkim{[}5{]}:
 
 \section{Ruby on Rails}\label{ruby-on-rails}
 
-Ruby on Rails jest otwartym framework'iem webowym, stworzonym w oparciu
-o język skryptowy Ruby oraz architekturę MVC. Dzięki intensywnemu
-rozwojowi bibliotek dostępnych na wolnych licencjach, Ruby on Rails
-oferuje wsparcie dla niemal każdego rodzaju aplikacji internetowych. Z
+Ruby on Rails to otwarty framework webowy, stworzony w oparciu o język
+skryptowy Ruby oraz architekturę MVC. Dzięki intensywnemu rozwojowi
+bibliotek dostępnych na wolnych licencjach, Ruby on Rails oferuje
+wsparcie dla niemal każdego rodzaju aplikacji internetowych. Z
 powodzeniem można w nim tworzyć nie tylko serwisy internetowe, lecz
 także zaplecze dla aplikacji mobilnych, czy aplikacje SASS. Framework
 ten jest obecnie jednym z wiodących narzędzi do tworzenia aplikacji
@@ -416,14 +413,14 @@ Wydzieliliśmy następujące kontenery (Rys. 5.1):
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  application - kontener zawierający testową aplikację Ruby on Rails;
+  application -- kontener zawierający testową aplikację Ruby on Rails;
 \item
-  riak - kontener zawierający klaster bazy danych Riak;
+  riak -- kontener zawierający klaster bazy danych Riak;
 \item
-  mongodb - kontener zawierający bazę danych MongoDB;
+  mongodb -- kontener zawierający bazę danych MongoDB;
 \item
-  mysql - kontener zawierający bazę danych MySQL oraz przetwarzane pliki
-  audio.
+  mysql -- kontener zawierający bazę danych MySQL oraz przetwarzane
+  pliki audio.
 \end{itemize}
 
 Poza kontenerem application o rozmiarze 20GB, każdy kontener zawierający
@@ -447,7 +444,10 @@ operacyjny serwera oraz przejrzystość architektury.
 Kontener z bazą danych spełniającą najlepiej nasze oczekiwania,
 pozostanie na serwerze. Pozostałe dwa kontenery zostaną usunięte a
 zwolnione przez nie miejsce na dysku twardym zostanie przydzielone
-wybranej bazie danych. \# Aplikacja testująca bazy danych
+wybranej bazie danych.
+
+\chapter{Aplikacja testująca bazy
+danych}\label{aplikacja-testujux105ca-bazy-danych}
 
 \section{Założenia ogólne}\label{zaux142oux17cenia-oguxf3lne}
 
@@ -568,13 +568,13 @@ on Rails, uzyskując niewielkim nakładem czasu funkcjonalny interfejs
 zgodny z wzorcem architektury REST. Po ukończeniu prac związanych z
 generowaniem plików audio oraz obsługą wszystkich testowanych baz
 danych, uporządkowaliśmy widoki pozostawiając jedynie paginowany widok
-listy plików. Odpowiadający dzięki odpowiedniemu routing'owi na
+listy plików. Odpowiadający dzięki odpowiedniemu routingowi na
 jednoczesną obsługę wszystkich trzech zasobów aplikacji bez znaczących
 modyfikacji.
 
 \section{Frontend aplikacji}\label{frontend-aplikacji}
 
-Do stworzenia estetycznych widoków użyliśmy framework'u Twitter
+Do stworzenia estetycznych widoków użyliśmy frameworku Twitter
 Bootstrap. Co pozwoliło osiągnąć w niedługim czasie zadowalający efekt
 wizualny (Rys. 5.4).
 
@@ -717,19 +717,19 @@ bezpośrednio w systemie plików, oraz serwera z danymi przechowywanymi w
 bazie MongoDB, aplikacja zgłasza błąd dostępu. Użytkownik końcowy nie
 może otrzymać pliku. Sytuacja ta powoduje poważne ograniczenie głównych
 funkcjonalności, co prowadzi do zatrzymania całej aplikacji. Istnieje
-oprogramowanie monitorujące dostępność serwerów, w celu raportowania ich
-dostępności co może przyspieszyć proces weryfikacji takich przypadków,
-lecz wciąż nie zapobiega problemom wynikającym nawet z powodu bardzo
-krótkiej awarii. W przypadku rozproszonej bazy danych Riak, nie mamy
-problemu w momencie gdy jeden z węzłów przestanie działać. Dzieje
-się~tak ponieważ dane ulegają replikacji, to znaczy, że te same dane są
-przechowywane w kilku węzłach naraz, niemalże uniemożliwiając ryzyko ich
-utraty. Sytuację tą symulujemy ręcznie wyłączając jeden z węzłów bazy
-Riak. Jest to odpowiednikiem utraty zasilania w jednym z serwerów.
-Kolejnym testem było przetestowanie jaki wpływ na wydajność całego
-klastra ma dołączenie kolejnego węzła do replikacji danych.
-Sprawdziliśmy także czy w momencie włączenia dodatkowego węzła nastąpiło
-znaczące zaburzenie pracy w pozostałych węzłach.
+oprogramowanie monitorujące serwery, w celu raportowania ich dostępności
+co może przyspieszyć proces weryfikacji takich przypadków, lecz wciąż
+nie zapobiega problemom wynikającym nawet z powodu bardzo krótkiej
+awarii. W przypadku rozproszonej bazy danych Riak, nie mamy problemu w
+momencie gdy jeden z węzłów przestanie działać. Dzieje się~tak ponieważ
+dane ulegają replikacji, to znaczy, że te same dane są przechowywane w
+kilku węzłach naraz, niemalże uniemożliwiając ryzyko ich utraty.
+Sytuację tą symulujemy ręcznie wyłączając jeden z węzłów bazy Riak. Jest
+to odpowiednikiem utraty zasilania w jednym z serwerów. Kolejnym testem
+było przetestowanie jaki wpływ na wydajność całego klastra ma dołączenie
+kolejnego węzła do replikacji danych. Sprawdziliśmy także czy w momencie
+włączenia dodatkowego węzła nastąpiło znaczące zaburzenie pracy w
+pozostałych węzłach.
 
 Podczas testów niefunkcjonalnych testowane są cechy jakościowe części
 lub całości systemu{[}7{]}. Przetestowaliśmy wydajność aplikacji pod
@@ -814,8 +814,6 @@ Gdzie:
 \item
   num-conns=X -- liczbę połączeń jaka zostanie stworzona w czasie testu,
 \item
-  --num-calls -- ilość połączeń dla każdego żądania,
-\item
   num-calls=Y -- ilość wywołań (żądań) dla każdego połączenia.
 \end{itemize}
 
@@ -885,15 +883,13 @@ działania skryptu jest prosta:
 \def\labelenumi{\arabic{enumi}.}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  Posiadając gotową listę adresów URL, pod którymi są przechowywane
-  piosenki w bazie danych,
+  Na podstawie gotowej listy adresów URL tworzone są wątki.
 \item
-  tworzone są wątki, które tworzą 100 równoległych żądań `GET' do naszej
-  aplikacji,
+  Każdy wątek tworzy 100 równoległych żądań `GET' do naszej aplikacji.
 \item
-  skrypt oczekuje, aż wszystkie wątki skończą działanie,
+  Skrypt oczekuje, aż wszystkie wątki skończą działanie.
 \item
-  skrypt liczy czas między początkiem tworzenia wątków, a zakończeniem
+  Skrypt liczy czas między początkiem tworzenia wątków, a zakończeniem
   ostatniego z nich.
 \end{enumerate}
 
@@ -995,33 +991,42 @@ pracy.
 \chapter{Instalacja oraz
 konfiguracja}\label{instalacja-oraz-konfiguracja}
 
+Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu.
+
 \section{Instalacja aplikacji Ruby on
 Rails}\label{instalacja-aplikacji-ruby-on-rails}
 
-W katalogu głównym aplikacji, uruchamiamy następujące polecenie,
-aby automatycznie pobrać i zainstalować  brakujące biblioteki:
+Najpierw musimy utworzyć aplikację przy użyciu polecenia \textbf{rails}:
 
 \begin{verbatim}
-$ bundle install
+$ rails new 8MerchThesisApplication
 \end{verbatim}
 
-Kolejnymi krokami będą konfiguracja połączeń z bazami danych.
-Wprowadzamy własną konfigurację w pliku \textbf{config/database.yml}
-w przypadku bazy MySQL, \textbf{config/ripple.yml} dla Riak, oraz \textbf{config/mongoid.yml} dla MongoDB.
-Każdy plik konfiguracyjny posiada skojarzony oraz wersjonowany plik tekstowy o rozszerzeniu \textbf{.sample},
-który zawiera przykładową konfigurację do wykorzystania jako referencja.
-Posiadając poprawnie skonfigurowany dostęp do baz danych, należy stworzyć odpowiednie tabele bazy MySQL stosując komendę:
+Polecenie to stworzy nam bazową aplikację. Kolejnymi krokami będą
+konfiguracja bazy danych, oraz utworzenie szkieletu klas. Plik
+konfiguracyjny do bazy danych \textbf{database.yml} wygląda następująco:
+
+development: adapter: mysql2 database: riak-benchmark encoding: utf8
+username: root password: host: localhost test: adapter: mysql2 database:
+riak-benchmark-test encoding: utf8 username: root password: host:
+localhost
+
+production: adapter: mysql2 database: riak-benchmark encoding: utf8
+username: root password: host: localhost
+
+Następnie trzeba utworzyć modele, kontrolery i widoki dla poszczególnych
+baz danych:
 
 \begin{verbatim}
-$ rake db:migrate
+$ rails generate scaffold MysqlAudio name:string attachment:string
+$ rails generate scaffold RiakAudio name:string attachment:string
+$ rails generate scaffold MongodbAudio name:string attachment:string
 \end{verbatim}
 
-Aplikacja w tym momencie jest skonfigurowana oraz gotowa do użycia.
-Pozostaje jedynie ją uruchomić, korzystając z polecenia:
-
-\begin{verbatim}
-$ rails server
-\end{verbatim}
+Polecenia \textbf{rails generate scaffold ModelName} utworzy nam klasy
+dla każdej z warstw wzorca MVC. Generator rusztowania (scaffold) jest
+dostarczany przez bibliotekę Ruby On Rails, co w znaczny sposób
+upraszcza tworzenie aplikacji na początkowym jej etapie.
 
 \section{Instalacja bazy Riak}\label{instalacja-bazy-riak}
 
