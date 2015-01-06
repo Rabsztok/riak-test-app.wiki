@@ -139,11 +139,12 @@ Maciej Walusiak:
 \item
   utworzenie aplikacji Ruby on Rails wraz z integracją baz danych;
 \item
-  zaprojektowanie i skonfiguracja baz danych;
+  zaprojektowanie i skonfigurowanie baz danych;
 \item
-  Utworzenie skryptu generującego pliki testowe;
+  utworzenie skryptu generującego pliki testowe;
 \item
-  organizacja pracy na platformie github oraz trello;
+  organizacja pracy poprzez utworzenie projektu na platformie Github
+  oraz Trello;
 \item
   opisanie architektury systemu;
 \item
@@ -176,9 +177,9 @@ Paweł Drożański:
 \item
   opisanie genezy problemu;
 \item
-  opisianie podstaw teoretycznych;
+  opisanie podstaw teoretycznych;
 \item
-  opisanie testowania
+  opisanie testowania.
 \end{itemize}
 
 \section{Użyte narzędzia}\label{uux17cyte-narzux119dzia}
@@ -276,7 +277,7 @@ i Riak:
 \item
   Superfeedr -- dostarcza API do odczytu danych RSS w czasie
   rzeczywistym (23 miliardy wiadomości, milion wiadomości publikowanych
-  codziennie i 6 wezłów w klastrze){[}4{]}.
+  codziennie i 6 węzłów w klastrze){[}4{]}.
 \end{itemize}
 
 \chapter{Podstawy teoretyczne}\label{podstawy-teoretyczne}
@@ -628,7 +629,7 @@ próbom wydajnościowym, składa się z następujących komponentów
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  aplikacja testowa napisana przy użyciu framework'a Ruby on Rails w
+  aplikacja testowa napisana przy użyciu frameworka Ruby on Rails w
   wersji 4.1.0,
 \item
   bazy danych MySQL,
@@ -827,7 +828,7 @@ jednego adresu na poziomie 24.3 zapytania/s, co zdecydowanie odstaje od
 rzeczywistych rezultatów.
 
 \textbf{ApacheBench} wchodzi w skład pakietu \textbf{apache2-utils}
-(Ubuntu/Debian). Program można wywołać z lini komend w następujący
+(Ubuntu/Debian). Program można wywołać z linii komend w następujący
 sposób:
 
 \begin{verbatim}
@@ -908,11 +909,11 @@ wykonać je na kilka sposobów:
 \def\labelenumi{\arabic{enumi}.}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  skrypt wykonywany jest w kontenerze z aplikacją testową,
+  Skrypt wykonywany jest w kontenerze z aplikacją testową.
 \item
-  skrypt wykonywany jest z komputera znajdującego się w innej sieci,
+  Skrypt wykonywany jest z komputera znajdującego się w innej sieci.
 \item
-  skypt wykonywany jest lokalnie na komputerze domowym, z pominięciem
+  Skrypt wykonywany jest lokalnie na komputerze domowym, z pominięciem
   wirtualizacji.
 \end{enumerate}
 
@@ -1006,13 +1007,30 @@ Polecenie to stworzy nam bazową aplikację. Kolejnymi krokami będą
 konfiguracja bazy danych, oraz utworzenie szkieletu klas. Plik
 konfiguracyjny do bazy danych \textbf{database.yml} wygląda następująco:
 
-development: adapter: mysql2 database: riak-benchmark encoding: utf8
-username: root password: host: localhost test: adapter: mysql2 database:
-riak-benchmark-test encoding: utf8 username: root password: host:
-localhost
+\begin{verbatim}
+development:
+adapter:  mysql2
+database: riak-benchmark
+encoding: utf8
+username: root
+password:
+host:     localhost
+test:
+adapter:  mysql2
+database: riak-benchmark-test
+encoding: utf8
+username: root
+password:
+host:     localhost
 
-production: adapter: mysql2 database: riak-benchmark encoding: utf8
-username: root password: host: localhost
+production:
+adapter:  mysql2
+database: riak-benchmark
+encoding: utf8
+username: root
+password:
+host:     localhost
+\end{verbatim}
 
 Następnie trzeba utworzyć modele, kontrolery i widoki dla poszczególnych
 baz danych:
@@ -1039,7 +1057,7 @@ $ sudo apt-get install erlang build-essential libc6-dev-i386 git
 \end{verbatim}
 
 Samą bazę danych postanowiliśmy skompilować ze źródła używając
-następującyh kroków:
+następujących kroków:
 
 \begin{verbatim}
 $ tar zxvf riak-1.4.2.tar.gz
@@ -1198,8 +1216,8 @@ Co więcej, wszystkie zalety systemu Riak, które poddaliśmy testom,
 zaprezentowały się znakomicie. Podczas symulacji awarii jednego z
 serwerów przechowujących dane zaobserwowaliśmy brak przestojów w
 dostępie do plików. Konfiguracja dodatkowych hostów jest niezwykle
-prosta a dokumentacja na stronie internetowej Basho Technologies --
-twórcy Riaka -- jest kompletna i przystępnie napisana.
+prosta, a dokumentacja na stronie internetowej Basho Technologies --
+twórcy bazy danych Riak -- jest kompletna i przystępnie napisana.
 
 Rozwiązanie tego typu w połączeniu z własnym serwerem dedykowanym
 przejawia się dodatkową zaletą -- ceną. Wynajem dedykowanych serwerów o

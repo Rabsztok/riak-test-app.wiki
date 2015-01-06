@@ -38,7 +38,7 @@
 \contentsline {section}{\numberline {8.3}Konfiguracja bazy Riak}{29}
 \contentsline {section}{\numberline {8.4}Tworzenie klastra}{30}
 \contentsline {section}{\numberline {8.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{30}
-\contentsline {section}{\numberline {8.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{30}
+\contentsline {section}{\numberline {8.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{31}
 \contentsline {section}{\numberline {8.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{31}
 \contentsline {chapter}{\numberline {9}Podsumowanie i wnioski}{32}
 \contentsline {section}{\numberline {9.1}Podsumowanie}{32}
