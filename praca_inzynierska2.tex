@@ -970,7 +970,6 @@ plików audio. Podane zestawienie ukazuje wydajność poszczególnych
 rozwiązań w liczbie pobranych plików na sekundę (Tab. 7.1):
 
 \begin{longtable}[c]{@{}llll@{}}
-\caption{Liczba pobrań plików.}\\\hline
 \toprule\addlinespace
 liczba wątków & system plików & mongodb & riak
 \\\addlinespace
@@ -1035,54 +1034,33 @@ Instrukcja instalacji dotyczy systemów z rodziny Debian i Ubuntu.
 \section{Instalacja aplikacji Ruby on
 Rails}\label{instalacja-aplikacji-ruby-on-rails}
 
-Najpierw musimy utworzyć aplikację przy użyciu polecenia \textbf{rails}:
+W katalogu głównym aplikacji, uruchamiamy następujące polecenie, aby
+automatycznie pobrać i zainstalować brakujące biblioteki:
 
 \begin{verbatim}
-$ rails new 8MerchThesisApplication
+$ bundle install
 \end{verbatim}
 
-Polecenie to stworzy nam bazową aplikację. Kolejnymi krokami będą
-konfiguracja bazy danych, oraz utworzenie szkieletu klas. Plik
-konfiguracyjny do bazy danych \textbf{database.yml} wygląda następująco:
+Kolejnymi krokami będą konfiguracja połączeń z bazami danych.
+Wprowadzamy własną konfigurację w pliku \textbf{config/database.yml} w
+przypadku bazy MySQL, \textbf{config/initializers/carrierwave.yml} dla
+Riak, oraz \textbf{config/mongoid.yml} dla MongoDB. Każdy plik
+konfiguracyjny posiada skojarzony oraz wersjonowany plik tekstowy o
+rozszerzeniu \textbf{.sample}, który zawiera przykładową konfigurację do
+wykorzystania jako referencja. Posiadając poprawnie skonfigurowany
+dostęp do baz danych, należy stworzyć odpowiednie tabele bazy MySQL
+stosując komendę:
 
 \begin{verbatim}
-development:
-adapter:  mysql2
-database: riak-benchmark
-encoding: utf8
-username: root
-password:
-host:     localhost
-test:
-adapter:  mysql2
-database: riak-benchmark-test
-encoding: utf8
-username: root
-password:
-host:     localhost
-
-production:
-adapter:  mysql2
-database: riak-benchmark
-encoding: utf8
-username: root
-password:
-host:     localhost
+$ rake db:migrate
 \end{verbatim}
 
-Następnie trzeba utworzyć modele, kontrolery i widoki dla poszczególnych
-baz danych:
+Aplikacja w tym momencie jest skonfigurowana oraz gotowa do użycia.
+Pozostaje jedynie ją uruchomić, korzystając z polecenia:
 
 \begin{verbatim}
-$ rails generate scaffold MysqlAudio name:string attachment:string
-$ rails generate scaffold RiakAudio name:string attachment:string
-$ rails generate scaffold MongodbAudio name:string attachment:string
+$ rails server
 \end{verbatim}
-
-Polecenia \textbf{rails generate scaffold ModelName} utworzy nam klasy
-dla każdej z warstw wzorca MVC. Generator rusztowania (scaffold) jest
-dostarczany przez bibliotekę Ruby On Rails, co w znaczny sposób
-upraszcza tworzenie aplikacji na początkowym jej etapie.
 
 \section{Instalacja bazy Riak}\label{instalacja-bazy-riak}
 
