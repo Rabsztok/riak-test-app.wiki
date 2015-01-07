@@ -9,8 +9,6 @@
 \usepackage{tikz}
 \usepackage{longtable}
 \usepackage{booktabs}
-\usepackage[tableposition=top]{caption}
-
 
 \let\cleardoublepage\clearpage
 
@@ -67,9 +65,9 @@
 \faculty{Wydział Elektrotechniki, Automatyki,\protect\\[-1mm] Informatyki i Inżynierii Biomedycznej}
 %\faculty{Faculty of Electrical Engineering, Automatics, Computer Science and Biomedical Engineering}
 
-\acknowledgements{Serdercznie dziękujemy dr. inż. Igorowi \mbox{Wojnickiemu} za
-poświęcony czas oraz \mbox{wskazówki} merytoryczne. \\ \\ Szczególne podziękowania dla
-naszych \mbox{najbliższych} za cierpliwość i wsparcie \mbox{w dążeniu} do celu.}
+\acknowledgements{Serdecznie dziękujemy dr.\ inż.\ Igorowi Wojnickiemu za
+poświęcony czas oraz wskazówki merytoryczne. \\ \\ Szczególne podziękowania dla
+naszych najbliższych za cierpliwość i wsparcie w dążeniu do celu.}
 
 \setlength{\cftsecnumwidth}{10mm}
 
@@ -713,7 +711,7 @@ wywołania polecenia w powłoce UNIX:
 
 Polecenie to przekazuje wygenerowany tekst do syntezatora mowy espeak.
 Opcja \textbf{-s} odwołuje się do prędkości z jaką wyczytywany jest
-tekst przez lektora, natomiast \textbf{-\/-stdout} powoduje
+tekst przez lektora, natomiast \textbf{-{}-stdout} powoduje
 przekierowanie wyjścia z~programu do powłoki systemu. Polecenie jest
 tworzone w oparciu o dwie zmienne aplikacji:
 
@@ -967,7 +965,7 @@ Testy przeprowadzone za pomocą stworzonego przez nas skryptu cechowały
 się podobnym stosunkiem wydajności we wszystkich wymienionych przez nas
 wyżej sytuacjach. W trakcie jednego przebiegu testu pobieranych było 256
 plików audio. Podane zestawienie ukazuje wydajność poszczególnych
-rozwiązań w liczbie pobranych plików na sekundę (Tab. 7.1):
+rozwiązań w liczbie pobranych plików na sekundę (Tablica 7.1):
 
 \begin{longtable}[c]{@{}llll@{}}
 \toprule\addlinespace
@@ -989,6 +987,8 @@ liczba wątków & system plików & mongodb & riak
 256 & 18,17 & 5,68 & 7,98
 \\\addlinespace
 \bottomrule
+\addlinespace
+\caption{Liczba pobrań plików.}
 \end{longtable}
 
 Jak można zauważyć, zarówno Riak jak i MongoDB posiadają zbliżoną
