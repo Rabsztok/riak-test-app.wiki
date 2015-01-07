@@ -9,6 +9,8 @@
 \usepackage{tikz}
 \usepackage{longtable}
 \usepackage{booktabs}
+\usepackage[tableposition=top]{caption}
+
 
 \let\cleardoublepage\clearpage
 
@@ -78,7 +80,7 @@ naszych \mbox{najbliższych} za cierpliwość i wsparcie \mbox{w dążeniu} do c
 \chapter{Wstęp}\label{wstux119p}
 
 Dzisiejszy internet stawia przed dostawcami usług sieciowych o wiele
-większe wymagania niż jeszcze kilka lat temu. Sprzyja temu zjawisku
+większe wymagania niż jeszcze kilka lat temu. Sprzyja temu zjawisko
 zwiększenia przepustowości łącz oraz upowszechnienie się usług
 wymagających ciągłego i szybkiego dostępu do sieci -- m. in. odtwarzanie
 filmów, słuchanie muzyki, przetwarzanie dokumentów w chmurze, gry
@@ -305,13 +307,13 @@ Baza danych cechuje się przede wszystkim{[}5{]}:
 \itemsep1pt\parskip0pt\parsep0pt
 \item
   dostępnością -- Riak odbiera i replikuje dane w sposób inteligentny
-  dzięki czemu są one dostępne nawet w wypadku wystąpienia błędu,
+  dzięki czemu są one dostępne nawet w wypadku wystąpienia błędu;
 \item
   niezawodnością -- dzięki rozproszonemu charakterowi bazy, dane nie
-  zostaną utracone w wypadku fizycznej awarii części węzłów,
+  zostaną utracone w wypadku fizycznej awarii części węzłów;
 \item
   prostotą rozbudowy -- dodanie kolejnej maszyny z węzłem bazy danych do
-  klastra Riak jest niezwykle proste,
+  klastra Riak jest niezwykle proste;
 \item
   skalowalnością -- Riak automatycznie dystrybuuje dane w utworzonym
   klastrze, utrzymując niemal liniowy przyrost wydajności wraz ze
@@ -353,7 +355,7 @@ Do komunikacji z bazą danych, domyślnie wykorzystywany jest ActiveRecord
 -- mechanizm ORM (Object-Relational Mapping). Dostarcza on jednorodny
 interfejs komunikacji z bazami danych poprzez modele -- obiekty
 reprezentujące zasoby przechowywane w bazie danych. Ciekawym
-rozwiązaniem w ActiveRecord jest także mechanizm migracji. Bazę danych
+rozwiązaniem w~ActiveRecord jest także mechanizm migracji. Bazę danych
 tworzy się za pomocą tak zwanych migracji -- pojedynczych zbiorów
 poleceń modyfikujących strukturę bazy danych. Migracje wykonywane są
 sekwencyjnie i doprowadzają do utworzenia lub zaktualizowania bazy
@@ -477,8 +479,8 @@ danych}\label{aplikacja-testujux105ca-bazy-danych}
 \section{Założenia ogólne}\label{zaux142oux17cenia-oguxf3lne}
 
 Stworzony przez nas test składa się z aplikacji napisanej w Ruby On
-Rails. Aplikacja oosiada interfejs pozwalający przeglądać, odsłuchiwać
-oraz pobierać pliki audio (Rys. 5.2). Aplikacja zbudowana została
+Rails. Aplikacja posiada interfejs pozwalający przeglądać, odsłuchiwać
+oraz pobierać pliki audio (Rys. 6.1). Aplikacja zbudowana została
 w~standardzie REST, posiada ona trzy zasoby reprezentujące pliki audio,
 każdy odpowiadający odrębnej metodzie ich przechowywania:
 
@@ -565,7 +567,7 @@ modele o możliwość generowania unikalnych plików audio. Dzięki
 wykorzystaniu dedykowanych gemów integrujących wykorzystane bazy danych
 z ActiveRecord, ograniczyliśmy do minimum zbędny rozrost modeli.
 Aplikacja, ze względu na kompatybilność z aktualną architekturą,
-korzysta z bazy MySQL (Rys. 5.3). Baza ta służy do przechowywania
+korzysta z bazy MySQL (Rys. 6.2). Baza ta służy do przechowywania
 informacji o ścieżce dostępu do kolejnych plików, gdy dostęp do nich
 odbywa się bezpośrednio. Natomiast w bazach NoSQL przechowywane są
 klucze dostępu do plików.
@@ -583,7 +585,7 @@ generowanie plików audio użyliśmy gema \textbf{Sidekiq}. To rozwiązanie,
 oparte o bazę danych Redis, pozwala na kolejkowanie zadań. Następnie ich
 asynchroniczne wykonanie w miarę dostępności zasobów obliczeniowych.
 Skutkuje to kilkukrotnym zwiększeniem tempa zapełniania bazy danych
-generowanymi utworami{[}6{]}.
+generowanymi utworami{[}7{]}.
 
 \section{Interfejs użytkownika}\label{interfejs-uux17cytkownika}
 
@@ -600,7 +602,7 @@ modyfikacji.
 
 Do stworzenia estetycznych widoków użyliśmy frameworku Twitter
 Bootstrap. Co pozwoliło osiągnąć w niedługim czasie zadowalający efekt
-wizualny (Rys. 5.4).
+wizualny (Rys. 6.3).
 
 \begin{figure}[htbp]
 \centering
@@ -614,7 +616,7 @@ wizualny (Rys. 5.4).
 
 Aktualnie wszystkie utwory muzyczne przechowywane są dysku w postaci
 plików audio. Dostęp do nich odbywa się poprzez pobranie ścieżki do
-pliku zapisanej w bazie danych MySQL a następnie udostępnienie go
+pliku zapisanej w bazie danych MySQL, a następnie udostępnienie go
 użytkownikowi przy pomocy serwera NginX. Dane są zabezpieczone przy
 pomocy kopii zapasowych, przechowywanych na innym serwerze oraz
 cyklicznie synchronizowanych przy pomocy programu rsync. Generuje to
@@ -651,7 +653,7 @@ próbom wydajnościowym, składa się z następujących komponentów
 \begin{itemize}
 \itemsep1pt\parskip0pt\parsep0pt
 \item
-  aplikacja testowa napisana przy użyciu frameworka Ruby on Rails w
+  aplikacja testowa napisana przy użyciu frameworku Ruby on Rails w
   wersji 4.1.0,
 \item
   bazy danych MySQL,
@@ -679,7 +681,7 @@ pliku:
 \end{itemize}
 
 W celu sprawdzenia bezwzględnej wydajności poszczególnych baz danych,
-pliki są umieszczone w bazach MongoDB oraz Riak jako BLOB. Bezwzględną
+pliki są umieszczone w bazach MongoDB oraz Riak jako BLOB. Bezwzględna
 wydajność to wydajność, która nie jest zaburzona jednym z poniższych
 czynników:
 
@@ -699,7 +701,7 @@ dysku twardego.
 \section{Generowanie zawartości}\label{generowanie-zawartoux15bci}
 
 Do stworzenia plików audio wykorzystywanych w testach użyliśmy skryptu,
-wykonywanego asynchronicznie przy pomocy opisanego wcześniej gem'u
+wykonywanego asynchronicznie przy pomocy opisanego wcześniej gemu
 Sidekiq. Pozwoliło to na generowanie dowolnie dużego zbioru danych w
 formacie wav, w zależności od chwilowej potrzeby. Skrypt polega na
 generowaniu losowego tekstu o długości sześciu zdań a następnie
@@ -764,7 +766,7 @@ włączenia dodatkowego węzła nastąpiło znaczące zaburzenie pracy w
 pozostałych węzłach.
 
 Podczas testów niefunkcjonalnych testowane są cechy jakościowe części
-lub całości systemu{[}7{]}. Przetestowaliśmy wydajność aplikacji pod
+lub całości systemu{[}8{]}. Przetestowaliśmy wydajność aplikacji pod
 kątem obsłużenia 100 równoległych żądań różnych adresów plików w naszej
 aplikacji. Testy te możliwe są gdy cała architektura systemu działa
 poprawnie. Testy niefunkcjonalne symulujemy tworząc równoległe zapytania
@@ -812,7 +814,7 @@ Istnieje kilka narzędzi do testowania aplikacji sieciowych. W niniejszej
 pracy przedstawimy kilka z nich opisując także ich główne cechy.
 
 \textbf{Siege} i \textbf{Httperf} to narzędzia do testowania serwerów
-www{[}8{]}. Poddają one serwer dużemu obciążeniu, co pozwala nam
+www{[}9{]}. Poddają one serwer dużemu obciążeniu, co pozwala nam
 sprawdzić jak zachowuje się nasza aplikacja w takich warunkach.
 
 \textbf{Siege} to jednowątkowa aplikacja mierząca parametry określające
@@ -933,8 +935,8 @@ wątkach. W ten sposób potrafimy prześledzić zachowanie aplikacji w
 reakcji na stałe, duże obciążenie. Skrypt wykonywany jest bezpośrednio z
 poziomu terminala. Przyjmuje dwa parametry - ilość wątków generujących
 zapytania oraz opcjonalnie liczbę zapytań wykonywanych w wątku.
-Pojedynczy plik audio waży w zależności od czasu trwania utworu, od 8 do
-10 megabajtów. W celu wykluczenia działania czynników zewnętrznych na
+Pojedynczy plik audio zajmuje w zależności od czasu trwania utworu, od 8
+do 10 megabajtów. W celu wykluczenia działania czynników zewnętrznych na
 relatywny wynik przeprowadzonych testów, postanowiliśmy wykonać je na
 kilka sposobów:
 
@@ -955,9 +957,9 @@ zwiększenia ich wiarygodności.
 
 \section{Wyniki testów}\label{wyniki-testuxf3w}
 
-Przetestowaliśmy zachowanie bazy w przypadku wyłączenia oraz jego
+Przetestowaliśmy zachowanie bazy w przypadku odłączenia węzła oraz jego
 dołączenia do klastra. Okazało się, że dostęp do plików z poziomu
-aplikacji nie został zakłócony pomimo braku odpowiedzi z jednego z
+aplikacji nie został zakłócony pomimo braku odpowiedzi z~jednego z
 węzłów. W takim przypadku użytkownicy nie odczują żadnych problemów, co
 daje cenny czas na spokojne naprawienie usterki.
 
@@ -965,9 +967,10 @@ Testy przeprowadzone za pomocą stworzonego przez nas skryptu cechowały
 się podobnym stosunkiem wydajności we wszystkich wymienionych przez nas
 wyżej sytuacjach. W trakcie jednego przebiegu testu pobieranych było 256
 plików audio. Podane zestawienie ukazuje wydajność poszczególnych
-rozwiązań w liczbie pobranych plików na sekundę.
+rozwiązań w liczbie pobranych plików na sekundę (Tab. 7.1):
 
 \begin{longtable}[c]{@{}llll@{}}
+\caption{Liczba pobrań plików.}\\\hline
 \toprule\addlinespace
 liczba wątków & system plików & mongodb & riak
 \\\addlinespace
@@ -1085,7 +1088,7 @@ upraszcza tworzenie aplikacji na początkowym jej etapie.
 
 Pierwszym krokiem instalacji projektu jest zainstalowanie pakietów
 niezbędnych do używania bazy Riak. Do ich instalacji użyty został
-menedżer pakietów systemu debian apt-get{[}9{]}:
+menedżer pakietów systemu debian apt-get{[}10{]}:
 
 \begin{verbatim}
 $ sudo apt-get install erlang build-essential libc6-dev-i386 git
@@ -1113,7 +1116,7 @@ $ riak ping
 
 Konfigurację przeprowadzamy w katalogu w którym wcześniej kompilowaliśmy
 Riaka, korzystając z~programu Rebar stworzymy klaster składający się z 5
-węzłów{[}10{]}.
+węzłów{[}11{]}.
 
 Tworzymy węzły:
 
@@ -1186,7 +1189,7 @@ Po włączeniu węzła, może być on dodany do klastra. Ten krok może być
 pominięty dla pierwszego węzła w klastrze, ponieważ na nim bazuje
 klaster. Po wybraniu dowolnego węzła, trzeba użyć polecenia
 \emph{riak-admin cluster join}, żeby umożliwić dołączenie go do klastra.
-Realizuje się to poprzez dodanie węzła do \emph{planu klastra}{[}11{]}.
+Realizuje się to poprzez dodanie węzła do \emph{planu klastra}{[}12{]}.
 
 Polecenie:
 
@@ -1207,7 +1210,7 @@ klastra.
 klaster}\label{ux142ux105czenie-wux119zux142uxf3w-w-klaster}
 
 Proces łączenia węzłów w klaster jest złożony z kilku kroków. Po dodaniu
-węzła do planu klastra, przy uzyciu polecenia \emph{riak-admin cluster
+węzła do planu klastra, przy użyciu polecenia \emph{riak-admin cluster
 join}, następnym krokiem w tworzeniu klastra jest sprawdzenie planu
 klastra. Realizowane jest to przez polecenie:
 
@@ -1272,8 +1275,8 @@ systemu plików. Podobna sytuacja dotyczy też sytuacji, gdzie czas
 dostępu do pliku jest niezmiernie ważny i~powinien być jak najniższy,
 ponieważ rozwiązania bazodanowe oferowały narzut wydajnościowy, związany
 z dodaniem kolejnej warstwy abstrakcji. Baza danych Riak okazuje się
-niezwykle przydatna dopiero w wypadku natrafienia na granicę pojemności
-serwera przechowywującego pliki. Zainwestowanie w skalowalność tego typu
+niezwykle przydatna dopiero w~wypadku natrafienia na granicę pojemności
+serwera przechowującego pliki. Zainwestowanie w skalowalność tego typu
 bazy danych może być także trafnym rozwiązaniem jeśli przechowywanie
 i~serwowanie plików jest witalną częścią aplikacji. Bezpieczeństwo
 związane z możliwością dowolnego rozszerzania pojemności klastrów Riak

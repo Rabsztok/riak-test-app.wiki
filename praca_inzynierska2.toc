@@ -33,15 +33,15 @@
 \contentsline {section}{\numberline {7.7}Skrypty testuj\IeC {\k a}ce wydajno\IeC {\'s}\IeC {\'c}}{26}
 \contentsline {section}{\numberline {7.8}Wyniki test\IeC {\'o}w}{27}
 \contentsline {section}{\numberline {7.9}Podsumowanie}{28}
-\contentsline {chapter}{\numberline {8}Instalacja oraz konfiguracja}{29}
-\contentsline {section}{\numberline {8.1}Instalacja aplikacji Ruby on Rails}{29}
-\contentsline {section}{\numberline {8.2}Instalacja bazy Riak}{30}
-\contentsline {section}{\numberline {8.3}Konfiguracja bazy Riak}{30}
-\contentsline {section}{\numberline {8.4}Tworzenie klastra}{31}
-\contentsline {section}{\numberline {8.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{31}
-\contentsline {section}{\numberline {8.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{32}
-\contentsline {section}{\numberline {8.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{32}
-\contentsline {chapter}{\numberline {9}Podsumowanie i wnioski}{33}
-\contentsline {section}{\numberline {9.1}Podsumowanie}{33}
-\contentsline {section}{\numberline {9.2}Wnioski}{34}
-\contentsline {chapter}{\numberline {10}Bibliografia}{35}
+\contentsline {chapter}{\numberline {8}Instalacja oraz konfiguracja}{30}
+\contentsline {section}{\numberline {8.1}Instalacja aplikacji Ruby on Rails}{30}
+\contentsline {section}{\numberline {8.2}Instalacja bazy Riak}{31}
+\contentsline {section}{\numberline {8.3}Konfiguracja bazy Riak}{31}
+\contentsline {section}{\numberline {8.4}Tworzenie klastra}{32}
+\contentsline {section}{\numberline {8.5}W\IeC {\l }\IeC {\k a}czanie w\IeC {\k e}z\IeC {\l }a}{32}
+\contentsline {section}{\numberline {8.6}Dodanie w\IeC {\k e}z\IeC {\l }a}{33}
+\contentsline {section}{\numberline {8.7}\IeC {\L }\IeC {\k a}czenie w\IeC {\k e}z\IeC {\l }\IeC {\'o}w w klaster}{33}
+\contentsline {chapter}{\numberline {9}Podsumowanie i wnioski}{34}
+\contentsline {section}{\numberline {9.1}Podsumowanie}{34}
+\contentsline {section}{\numberline {9.2}Wnioski}{35}
+\contentsline {chapter}{\numberline {10}Bibliografia}{36}
